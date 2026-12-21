@@ -65,4 +65,5 @@ def get_llm() -> BaseChatModel:
         api_key=settings.llm_api_key,
         base_url=settings.llm_base_url,
         temperature=0.2,
+        max_retries=4,  # 免费档易限流（429），SDK 内部退避重试后再抛错
     )
