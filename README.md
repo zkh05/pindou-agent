@@ -33,7 +33,8 @@
 ```bash
 cd backend
 python -m venv .venv
-.venv/bin/pip install fastapi "uvicorn[standard]" langgraph langchain-core langchain-openai pydantic-settings pytest httpx
+.venv/bin/pip install -e . pytest httpx
+.venv/bin/pip install -e ".[embedding]"  # 可选：本地 bge-m3 / reranker（约 2GB 模型）
 .venv/bin/python -m pytest -q          # 单元测试
 .venv/bin/python ../evals/run_evals.py # 工具调用评测
 .venv/bin/uvicorn app.main:app --reload --port 8000
@@ -41,8 +42,48 @@ python -m venv .venv
 
 默认 mock 模式不用 API Key 即可跑通工具调用链路；接入真实模型时复制
 `backend/.env.example` 为 `backend/.env`，填入 Key 并把 `LLM_MOCK` 改为 `false`。
+启用本地 bge-m3 时在 `.env` 加 `EMBEDDING_MODEL=bge-m3`，国内下载模型先设
+`HF_ENDPOINT=https://hf-mirror.com`；换 embedding 模型后必须重新 ingest 重建向量库。
 
 ## 状态
 
-🚧 开发中。阶段一进行中：后端骨架 + LangGraph Agent + 色号工具已跑通（mock 模式），
-下一步接入真实大模型并实现图片转图纸。
+✅ 阶段一（工具调用主链路）与阶段二（RAG 与语义检索）已完成，阶段三 MCP 进行中。
+
+已实现：
+
+- **Agent 对话**：FastAPI + LangGraph，OpenAI 兼容抽象层（开发期智谱 GLM 免费档），
+  4 个工具：色号查询、最近色匹配、知识库检索、图纸语义搜索；另有图片转图纸接口
+  （29×29 默认、限色 24、MARD 221 匹配、用量与采购清单）。
+- **短期记忆**：可选 `session_id` 多轮上下文（LangGraph checkpointer），
+  历史裁剪、闲置过期、会话删除与隔离。
+- **请求生命周期**：`request_id`、耗时、工具轨迹、循环步数上限、错误分类
+  （限流 / 超时 / 步数超限 / 内部错误）与 429 退避重试。
+- **RAG 知识库**：7 篇自写拼豆知识文档，三种切块策略可切换（默认 heading），
+  本地 bge-m3（1024 维）向量化，Qdrant 存储，向量 + BM25 混合检索、RRF(k=60) 融合，
+  可选 bge-reranker 重排（默认关闭，见下方评测结论）。
+- **图纸库**：24 张自编种子图纸（无抓取、无 IP 图纸），语义搜索 + 分类/难度过滤 + 推荐接口。
+
+## 评测结果（24 条口语化检索问题，文档级召回）
+
+| 配置 | Recall@1 | Recall@3 | MRR |
+| --- | --- | --- | --- |
+| hash 假向量 + heading 切块（基线） | 67% | 96% | 0.806 |
+| bge-m3 + recursive 切块 | 83%（20/24） | 100% | 0.903 |
+| bge-m3 + fixed 切块 | 88%（21/24） | 100% | 0.938 |
+| **bge-m3 + heading 切块（默认）** | **92%（22/24）** | **100%** | **0.958** |
+| bge-m3 + heading + 重排 | 88%（21/24） | 96%（23/24） | 0.917 |
+
+结论（数据驱动，而非堆名词）：
+
+1. Embedding 模型是检索质量的决定因素：换 bge-m3 后 Recall@1 从 67% 升到 92%，
+   「没有熨斗能做拼豆吗」这类语义改写题被救回。
+2. heading 切块最适合本项目这种标题结构清晰的文档；递归切块的优势在无结构长文档。
+3. 重排在当前小语料（7 篇 / 46 chunk）上反而略降：混合检索已达 92% Recall@1，
+   重排没有提升空间且引入自身误差。故默认关闭（`RERANK_MODEL=none`），
+   代码与开关保留，语料变大后用同一评测集复测再决定。
+
+局限：评测集仅 24 条、7 篇文档，问题与标题用词接近，Recall@3 偏高；
+后续扩充评测集并加入更难的语义改写题。
+
+工具调用评测：8 条用例（mock 模式）选工具与参数准确率 100%；
+单元测试 23 个全过。
