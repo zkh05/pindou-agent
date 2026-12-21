@@ -63,3 +63,22 @@ async def api_pattern(file: UploadFile = File(...), size: int = 29,
 def api_delete_session(session_id: str) -> dict:
     """清空某个会话的短期记忆（用户主动删除/开始新对话）。"""
     return {"session_id": session_id, "deleted": delete_session(session_id)}
+
+
+@app.post("/api/knowledge/ingest")
+def api_ingest(strategy: str = "recursive") -> dict:
+    """把 knowledge/ 文档切块向量化入库（换切块策略后重新入库）。"""
+    from pathlib import Path
+
+    from app.rag.store import ingest
+
+    count = ingest(Path(__file__).resolve().parents[2] / "knowledge", strategy)
+    return {"strategy": strategy, "chunks": count}
+
+
+@app.get("/api/knowledge/search")
+def api_search(q: str, top_k: int = 3, hybrid: bool = True) -> list[dict]:
+    """知识库语义检索（混合检索：向量 + BM25 关键词融合）。"""
+    from app.rag.store import search
+
+    return search(q, top_k=top_k, hybrid=hybrid)

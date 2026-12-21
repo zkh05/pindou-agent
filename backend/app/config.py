@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     session_history_limit: int = 20
     # 会话闲置多久后过期清理（秒），默认 2 小时。
     session_ttl_seconds: int = 7200
+    # RAG：embedding 模型（hash=离线演示，bge-m3=本地正式模型）
+    embedding_model: str = "hash"
+    # Qdrant：留空用本地模式存目录；填 URL 则连 Docker 部署的服务
+    qdrant_url: str = ""
+    qdrant_path: str = "qdrant_data"
 
 
 settings = Settings()

@@ -38,4 +38,21 @@ def find_nearest_bead_color(hex_color: str) -> str:
     return "最接近的色号：" + "；".join(lines)
 
 
-ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color]
+
+@tool
+def search_pindou_knowledge(query: str) -> str:
+    """检索拼豆知识库。用户问拼豆技巧、熨烫、选购、品牌、保存等知识类问题时使用，
+    基于检索到的资料回答，不要凭记忆编造。
+
+    Args:
+        query: 用户的问题，如"熨斗开多少度"。
+    """
+    from app.rag.store import search
+
+    hits = search(query, top_k=3)
+    if not hits:
+        return "知识库还没有入库，请先调用 /api/knowledge/ingest。"
+    return "\n\n".join(f"【{h['source']}】{h['text']}" for h in hits)
+
+
+ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color, search_pindou_knowledge]
