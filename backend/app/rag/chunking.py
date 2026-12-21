@@ -47,8 +47,12 @@ def chunk_by_heading(text: str, source: str) -> list[Chunk]:
     return [c for c in chunks if len(c.text) > 20]
 
 
-def chunk_recursive(text: str, source: str, size: int = 300, overlap: int = 50) -> list[Chunk]:
-    """段落优先、句子兜底的递归切分，相邻块重叠防断句。"""
+def chunk_recursive(text: str, source: str, size: int = 500, overlap: int = 80) -> list[Chunk]:
+    """段落优先、句子兜底的递归切分，相邻块重叠防断句。
+
+    size 以字符计：中文约 1 字≈1~1.5 token，500 字≈500 token 量级，
+    是检索精度与上下文完整性的常见平衡点，具体值靠评测调。
+    """
     paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
     pieces: list[str] = []
     for para in paragraphs:

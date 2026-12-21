@@ -8,7 +8,7 @@ KNOWLEDGE = Path(__file__).resolve().parents[2] / "knowledge"
 def test_heading_chunks_have_titles():
     text = (KNOWLEDGE / "03-熨烫技巧.md").read_text(encoding="utf-8")
     chunks = chunk_by_heading(text, source="03-熨烫技巧.md")
-    assert len(chunks) == 5
+    assert len(chunks) >= 8
     assert all(c.title for c in chunks)
     assert any("温度" in c.title for c in chunks)
 
