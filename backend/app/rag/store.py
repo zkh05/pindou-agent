@@ -79,7 +79,8 @@ def _bm25_scores(query: str, docs: list[str]) -> list[float]:
     return scores
 
 
-def search(query: str, top_k: int = 3, hybrid: bool = True) -> list[dict]:
+def search(query: str, top_k: int = 3, hybrid: bool = True,
+           rerank: bool = True) -> list[dict]:
     """语义检索：向量召回候选，混合模式再融合 BM25 分重排。"""
     client = _get_client()
     if not client.collection_exists(COLLECTION):
@@ -99,4 +100,15 @@ def search(query: str, top_k: int = 3, hybrid: bool = True) -> list[dict]:
         for vec_rank, r in enumerate(results, start=1):  # results 已按向量分排序
             r["score"] = round(1 / (60 + vec_rank) + 1 / (60 + bm25_rank[vec_rank - 1]), 6)
         results.sort(key=lambda r: r["score"], reverse=True)
+    if rerank and results:
+        from app.rag.reranker import get_reranker
+
+        reranker = get_reranker()
+        if reranker is not None:
+            candidates = results[:10]
+            scores = reranker.rerank(query, [c["text"] for c in candidates])
+            for c, s in zip(candidates, scores):
+                c["score"] = round(s, 4)
+            candidates.sort(key=lambda r: r["score"], reverse=True)
+            return candidates[:top_k]
     return results[:top_k]

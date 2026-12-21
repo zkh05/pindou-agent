@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     # Qdrant：留空用本地模式存目录；填 URL 则连 Docker 部署的服务
     qdrant_url: str = ""
     qdrant_path: str = "qdrant_data"
+    # 重排模型：none=不重排，bge=本地 bge-reranker-base 交叉编码器
+    rerank_model: str = "none"
 
 
 settings = Settings()
