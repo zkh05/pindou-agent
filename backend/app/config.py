@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     llm_mock: bool = True
     llm_api_key: str = ""
     llm_base_url: str = "https://open.bigmodel.cn/api/paas/v4/"
-    llm_model: str = "glm-4-flash"
+    llm_model: str = "glm-4.7-flash"
 
 
 settings = Settings()
