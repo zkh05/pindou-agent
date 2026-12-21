@@ -3,12 +3,13 @@
 运行：uvicorn app.main:app --reload --port 8000
 """
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from app.agent.graph import chat
 from app.config import settings
 from app.tools.colors import lookup_color, nearest_colors
+from app.tools.pattern import image_to_pattern
 
 app = FastAPI(title="pindou-agent", description="拼豆智能助手 Agent 后端")
 
@@ -42,3 +43,16 @@ def api_nearest(hex_color: str) -> list[dict]:
         return nearest_colors(hex_color)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
+
+
+@app.post("/api/pattern")
+async def api_pattern(file: UploadFile = File(...), size: int = 29,
+                      max_colors: int = 24) -> dict:
+    """上传图片生成图纸：网格色号 + 用量 + 采购清单。"""
+    data = await file.read()
+    try:
+        return image_to_pattern(data, size=size, max_colors=max_colors)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+    except Exception as e:
+        raise HTTPException(status_code=422, detail="图片无法解析，请换一张试试") from e
