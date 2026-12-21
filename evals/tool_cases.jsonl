@@ -1,0 +1,8 @@
+{"input": "A1 是什么颜色？", "expected_tool": "lookup_bead_color", "expected_args": {"code": "A1"}}
+{"input": "H7 这个色号长什么样", "expected_tool": "lookup_bead_color", "expected_args": {"code": "H7"}}
+{"input": "帮我查一下 B12", "expected_tool": "lookup_bead_color", "expected_args": {"code": "B12"}}
+{"input": "M15 是什么色", "expected_tool": "lookup_bead_color", "expected_args": {"code": "M15"}}
+{"input": "#FF0000 用什么豆子最接近", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#FF0000"}}
+{"input": "我想拼 #00AAFF 这个颜色，选哪个色号", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#00AAFF"}}
+{"input": "你好", "expected_tool": null, "expected_args": null}
+{"input": "拼豆难吗", "expected_tool": null, "expected_args": null}

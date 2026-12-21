@@ -28,6 +28,21 @@
 - [架构决策记录](docs/adr/0001-agent-first-architecture.md)
 - [AI 协作约定](AGENTS.md)
 
+## 本地运行（后端）
+
+```bash
+cd backend
+python -m venv .venv
+.venv/bin/pip install fastapi "uvicorn[standard]" langgraph langchain-core langchain-openai pydantic-settings pytest httpx
+.venv/bin/python -m pytest -q          # 单元测试
+.venv/bin/python ../evals/run_evals.py # 工具调用评测
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+默认 mock 模式不用 API Key 即可跑通工具调用链路；接入真实模型时复制
+`backend/.env.example` 为 `backend/.env`，填入 Key 并把 `LLM_MOCK` 改为 `false`。
+
 ## 状态
 
-🚧 开发中。当前阶段：需求澄清与架构设计完成，正在搭建后端骨架。
+🚧 开发中。阶段一进行中：后端骨架 + LangGraph Agent + 色号工具已跑通（mock 模式），
+下一步接入真实大模型并实现图片转图纸。
