@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     llm_model: str = "glm-4.7-flash"
     # Agent 循环步数上限：防止模型反复调用工具烧额度。
     agent_recursion_limit: int = 10
+    # 短期记忆：每轮最多带最近多少条消息给模型（防上下文无限膨胀）。
+    session_history_limit: int = 20
+    # 会话闲置多久后过期清理（秒），默认 2 小时。
+    session_ttl_seconds: int = 7200
 
 
 settings = Settings()

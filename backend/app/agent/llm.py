@@ -34,6 +34,13 @@ class MockChatModel(BaseChatModel):
         if isinstance(last, ToolMessage):
             return ChatResult(generations=[ChatGeneration(message=AIMessage(content=str(last.content)))])
         text = str(last.content)
+        # 多轮演示：问"刚才"时从历史里找上次提到的色号（验证短期记忆）。
+        if "刚才" in text or "上次" in text:
+            for msg in reversed(messages[:-1]):
+                m = _CODE_RE.search(str(msg.content))
+                if m:
+                    reply = f"你刚才问的是 {m.group(1).upper()}（mock 模式从会话历史中回忆）。"
+                    return ChatResult(generations=[ChatGeneration(message=AIMessage(content=reply))])
         hex_match = _HEX_RE.search(text)
         code_match = _CODE_RE.search(text)
         if hex_match:

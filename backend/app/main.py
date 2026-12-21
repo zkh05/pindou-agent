@@ -6,7 +6,7 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
-from app.agent.graph import chat
+from app.agent.graph import chat, delete_session
 from app.config import settings
 from app.tools.colors import lookup_color, nearest_colors
 from app.tools.pattern import image_to_pattern
@@ -16,6 +16,7 @@ app = FastAPI(title="pindou-agent", description="拼豆智能助手 Agent 后端
 
 class ChatRequest(BaseModel):
     message: str
+    session_id: str | None = None  # 传同一 session_id 即多轮对话（短期记忆）
 
 
 @app.get("/health")
@@ -26,7 +27,7 @@ def health() -> dict:
 
 @app.post("/api/chat")
 def api_chat(req: ChatRequest) -> dict:
-    return chat(req.message)
+    return chat(req.message, session_id=req.session_id)
 
 
 @app.get("/api/colors/{code}")
@@ -56,3 +57,9 @@ async def api_pattern(file: UploadFile = File(...), size: int = 29,
         raise HTTPException(status_code=422, detail=str(e)) from e
     except Exception as e:
         raise HTTPException(status_code=422, detail="图片无法解析，请换一张试试") from e
+
+
+@app.delete("/api/sessions/{session_id}")
+def api_delete_session(session_id: str) -> dict:
+    """清空某个会话的短期记忆（用户主动删除/开始新对话）。"""
+    return {"session_id": session_id, "deleted": delete_session(session_id)}

@@ -12,6 +12,7 @@ import uuid
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from app.agent.llm import get_llm
@@ -31,7 +32,9 @@ def build_graph():
     llm = get_llm().bind_tools(ALL_TOOLS)
 
     def agent_node(state: MessagesState) -> dict:
-        messages = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
+        # 历史裁剪：只带最近 N 条给模型，控制 token 成本与上下文长度。
+        history = state["messages"][-settings.session_history_limit:]
+        messages = [SystemMessage(content=SYSTEM_PROMPT), *history]
         return {"messages": [llm.invoke(messages)]}
 
     graph = StateGraph(MessagesState)
@@ -41,10 +44,12 @@ def build_graph():
     # 模型发出了工具调用就去执行工具，否则结束。
     graph.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: END})
     graph.add_edge("tools", "agent")
-    return graph.compile()
+    # checkpointer = 短期记忆存储：按 thread_id（即 session_id）保存多轮状态。
+    return graph.compile(checkpointer=MemorySaver())
 
 
 _graph = None
+_sessions: dict[str, float] = {}  # session_id -> 最近活跃时间（TTL 清理用）
 
 
 def _classify_error(exc: Exception) -> tuple[str, str, bool]:
@@ -59,18 +64,43 @@ def _classify_error(exc: Exception) -> tuple[str, str, bool]:
     return "internal", "服务内部错误，请稍后重试。", True
 
 
-def chat(message: str) -> dict:
-    """跑一轮对话，返回回答、工具轨迹与请求生命周期信息。"""
+def _get_graph():
     global _graph
     if _graph is None:
         _graph = build_graph()
+    return _graph
+
+
+def _cleanup_expired(now: float) -> None:
+    expired = [s for s, ts in _sessions.items()
+               if now - ts > settings.session_ttl_seconds]
+    for s in expired:
+        delete_session(s)
+
+
+def delete_session(session_id: str) -> bool:
+    """删除会话的短期记忆。返回该会话此前是否存在。"""
+    existed = _sessions.pop(session_id, None) is not None
+    _get_graph().checkpointer.delete_thread(session_id)
+    return existed
+
+
+def chat(message: str, session_id: str | None = None) -> dict:
+    """跑一轮对话。传 session_id 则多轮共享上下文（短期记忆）；
+    不传则单轮无记忆。不同 session_id 互不串话。"""
+    graph = _get_graph()
     request_id = uuid.uuid4().hex[:12]
     started = time.perf_counter()
+    _cleanup_expired(started)
+    thread_id = session_id or f"oneshot-{request_id}"
+    if session_id:
+        _sessions[session_id] = started
+    config = {"recursion_limit": settings.agent_recursion_limit,
+              "configurable": {"thread_id": thread_id}}
+    prior = graph.get_state(config).values.get("messages", []) if session_id else []
     try:
-        result = _graph.invoke(
-            {"messages": [HumanMessage(content=message)]},
-            config={"recursion_limit": settings.agent_recursion_limit},
-        )
+        result = graph.invoke({"messages": [HumanMessage(content=message)]},
+                              config=config)
     except Exception as exc:  # 生命周期收尾：分类错误，不把堆栈抛给用户
         duration_ms = round((time.perf_counter() - started) * 1000)
         error_type, reply, retryable = _classify_error(exc)
@@ -80,12 +110,15 @@ def chat(message: str) -> dict:
                 "duration_ms": duration_ms, "status": "error",
                 "error_type": error_type, "retryable": retryable}
     tool_calls = []
-    for msg in result["messages"]:
+    for msg in result["messages"][len(prior):]:  # 只报本轮新发生的工具调用
         if isinstance(msg, AIMessage):
             for call in msg.tool_calls or []:
                 tool_calls.append({"name": call["name"], "args": call["args"]})
     duration_ms = round((time.perf_counter() - started) * 1000)
     logger.info("request=%s status=ok duration_ms=%s tools=%s",
                 request_id, duration_ms, [c["name"] for c in tool_calls])
+    if not session_id:  # 单轮请求不留记忆
+        graph.checkpointer.delete_thread(thread_id)
     return {"reply": str(result["messages"][-1].content), "tool_calls": tool_calls,
-            "request_id": request_id, "duration_ms": duration_ms, "status": "ok"}
+            "request_id": request_id, "duration_ms": duration_ms, "status": "ok",
+            "session_id": session_id, "history_messages": len(result["messages"])}
