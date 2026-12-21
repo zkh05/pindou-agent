@@ -2,7 +2,8 @@
 
 开发期用 Qdrant 本地模式（数据存本地目录，零部署）；
 生产/演示用 Docker 部署的 Qdrant 服务，代码只差连接方式。
-混合检索：向量语义分 + BM25 关键词分融合，兼顾意思相近与精确词命中。
+混合检索：向量排名与 BM25 排名用 RRF（倒数排名融合，k=60）合并，
+兼顾意思相近与精确词命中，且不依赖两种分数的量纲对齐。
 """
 
 import math
@@ -90,9 +91,12 @@ def search(query: str, top_k: int = 3, hybrid: bool = True) -> list[dict]:
                 "title": h.payload.get("title", ""), "score": round(h.score, 4)}
                for h in hits]
     if hybrid and results:
+        # RRF 倒数排名融合：score = Σ 1/(k + rank)，k=60 为业界常用平滑常数。
+        # 只用排名不用原始分，避免向量余弦分与 BM25 分量纲不同还要调权重。
         bm25 = _bm25_scores(query, [r["text"] for r in results])
-        peak = max(bm25) or 1.0
-        for r, b in zip(results, bm25):
-            r["score"] = round(0.7 * r["score"] + 0.3 * (b / peak), 4)
+        bm25_rank = {i: rank for rank, i in enumerate(
+            sorted(range(len(results)), key=lambda i: bm25[i], reverse=True), start=1)}
+        for vec_rank, r in enumerate(results, start=1):  # results 已按向量分排序
+            r["score"] = round(1 / (60 + vec_rank) + 1 / (60 + bm25_rank[vec_rank - 1]), 6)
         results.sort(key=lambda r: r["score"], reverse=True)
     return results[:top_k]
