@@ -55,4 +55,24 @@ def search_pindou_knowledge(query: str) -> str:
     return "\n\n".join(f"【{h['source']}】{h['text']}" for h in hits)
 
 
-ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color, search_pindou_knowledge]
+
+@tool
+def search_bead_patterns(query: str) -> str:
+    """在图纸库里语义搜索拼豆图纸。用户想找图案、求推荐（如"适合新手的动物图案"
+    "送女朋友的礼物"）时使用。
+
+    Args:
+        query: 用户的需求描述。
+    """
+    from app.rag.patterns import search_patterns
+
+    hits = search_patterns(query, top_k=5)
+    if not hits:
+        return "图纸库还没有入库，请先调用 /api/patterns/ingest。"
+    return "\n".join(
+        f"{h['name']}（{h['category']}，{h['difficulty']}，{h['size']}×{h['size']}，"
+        f"{h['colors']}色）：{h['description']}" for h in hits)
+
+
+ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color,
+             search_pindou_knowledge, search_bead_patterns]

@@ -1,0 +1,24 @@
+{"q": "熨斗开多少度，烫多久合适", "expect_source": "03-熨烫技巧.md", "expect_keyword": "温度"}
+{"q": "作品烫完翘边了怎么办", "expect_source": "03-熨烫技巧.md", "expect_keyword": "翘边"}
+{"q": "没有熨斗能做拼豆吗", "expect_source": "03-熨烫技巧.md", "expect_keyword": "熨斗"}
+{"q": "浅烫和深烫有什么区别", "expect_source": "03-熨烫技巧.md", "expect_keyword": "浅烫"}
+{"q": "MARD 和 COCO 有什么区别", "expect_source": "04-色号与选购.md", "expect_keyword": "COCO"}
+{"q": "不同牌子的豆子能混在一起拼吗", "expect_source": "04-色号与选购.md", "expect_keyword": "混拼"}
+{"q": "新手第一次买多少种颜色够用", "expect_source": "04-色号与选购.md", "expect_keyword": "颜色"}
+{"q": "为什么屏幕上看的颜色和实物不一样", "expect_source": "04-色号与选购.md", "expect_keyword": "色差"}
+{"q": "做一个作品大概要花多少钱", "expect_source": "04-色号与选购.md", "expect_keyword": "成本"}
+{"q": "新手需要准备哪些工具", "expect_source": "02-新手入门指南.md", "expect_keyword": "工具"}
+{"q": "2.6mm 和 5mm 的豆子怎么选", "expect_source": "02-新手入门指南.md", "expect_keyword": "2.6mm"}
+{"q": "拼豆板选多大的规格", "expect_source": "02-新手入门指南.md", "expect_keyword": "板"}
+{"q": "第一次拼什么图案比较好上手", "expect_source": "02-新手入门指南.md", "expect_keyword": "图案"}
+{"q": "拼好的作品散架了怎么补救", "expect_source": "05-常见问题.md", "expect_keyword": "散"}
+{"q": "拼错颜色了还能改吗", "expect_source": "05-常见问题.md", "expect_keyword": "拼错"}
+{"q": "拼一半没时间了怎么存放", "expect_source": "05-常见问题.md", "expect_keyword": "没时间"}
+{"q": "拼豆是怎么来的，起源是什么", "expect_source": "01-拼豆的故事.md", "expect_keyword": "起源"}
+{"q": "为什么拼豆适合做像素画", "expect_source": "01-拼豆的故事.md", "expect_keyword": "像素"}
+{"q": "立体拼豆怎么做", "expect_source": "06-进阶技巧与配色.md", "expect_keyword": "立体"}
+{"q": "配色有什么基本原则", "expect_source": "06-进阶技巧与配色.md", "expect_keyword": "配色"}
+{"q": "照片转成图纸要注意什么", "expect_source": "06-进阶技巧与配色.md", "expect_keyword": "照片"}
+{"q": "小朋友玩拼豆安全吗，要注意什么", "expect_source": "07-安全保存与送礼.md", "expect_keyword": "儿童"}
+{"q": "成品怎么保存不容易坏", "expect_source": "07-安全保存与送礼.md", "expect_keyword": "保存"}
+{"q": "拼豆送人选什么图案好", "expect_source": "07-安全保存与送礼.md", "expect_keyword": "送礼"}

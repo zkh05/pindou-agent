@@ -66,7 +66,7 @@ def api_delete_session(session_id: str) -> dict:
 
 
 @app.post("/api/knowledge/ingest")
-def api_ingest(strategy: str = "recursive") -> dict:
+def api_ingest(strategy: str = "heading") -> dict:
     """把 knowledge/ 文档切块向量化入库（换切块策略后重新入库）。"""
     from pathlib import Path
 
@@ -82,3 +82,30 @@ def api_search(q: str, top_k: int = 3, hybrid: bool = True) -> list[dict]:
     from app.rag.store import search
 
     return search(q, top_k=top_k, hybrid=hybrid)
+
+
+@app.post("/api/patterns/ingest")
+def api_patterns_ingest() -> dict:
+    """图纸库目录向量化入库。"""
+    from app.rag.patterns import ingest_patterns
+
+    return {"patterns": ingest_patterns()}
+
+
+@app.get("/api/patterns/search")
+def api_patterns_search(q: str, top_k: int = 5, category: str | None = None,
+                        difficulty: str | None = None) -> list[dict]:
+    """图纸语义搜索，可按分类/难度过滤。"""
+    from app.rag.patterns import search_patterns
+
+    return search_patterns(q, top_k, category, difficulty)
+
+
+@app.get("/api/patterns/recommend")
+def api_patterns_recommend(category: str | None = None,
+                           difficulty: str | None = None,
+                           limit: int = 8) -> list[dict]:
+    """推荐页：按分类/难度浏览图纸。"""
+    from app.rag.patterns import recommend
+
+    return recommend(category, difficulty, limit)
