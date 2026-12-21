@@ -18,3 +18,10 @@ def test_chat_hex_calls_nearest_tool():
 def test_chat_small_talk_no_tool():
     result = chat("你好")
     assert result["tool_calls"] == []
+
+
+def test_chat_returns_lifecycle_fields():
+    result = chat("A1 是什么颜色？")
+    assert result["status"] == "ok"
+    assert result["request_id"]
+    assert isinstance(result["duration_ms"], int)

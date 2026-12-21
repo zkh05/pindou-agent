@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_base_url: str = "https://open.bigmodel.cn/api/paas/v4/"
     llm_model: str = "glm-4.7-flash"
+    # Agent 循环步数上限：防止模型反复调用工具烧额度。
+    agent_recursion_limit: int = 10
 
 
 settings = Settings()
