@@ -33,6 +33,14 @@ Page({
     });
   },
   goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
+  onFavorite(e) {
+    const item = this.data.items[e.currentTarget.dataset.index];
+    wx.request({
+      url: app.globalData.apiBase + "/api/works", method: "POST",
+      data: { kind: "favorite", title: item.name, payload: item },
+      success: () => wx.showToast({ title: "已收藏" }),
+    });
+  },
   attachPreviews(items) {
     items.forEach((item, idx) => {
       wx.request({

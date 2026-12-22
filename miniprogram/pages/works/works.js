@@ -1,12 +1,13 @@
 const app = getApp();
 Page({
-  data: { works: [] },
+  data: { works: [], kind: "work" },
+  onLoad(options) { if (options.kind) this.setData({ kind: options.kind }); },
   onShow() {
     wx.request({
       url: app.globalData.apiBase + "/api/works",
-      data: { kind: "work" },
+      data: { kind: this.data.kind },
       success: (res) => {
-        const works = (res.data || []).filter((w) => ((w.payload || {}).grid || []).length).map((w) => {
+        const works = (res.data || []).map((w) => {
           const hexByCode = {};
           ((w.payload || {}).usage || []).forEach((u) => { hexByCode[u.code] = u.hex; });
           const cells = [];
