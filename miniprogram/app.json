@@ -3,7 +3,8 @@
     "pages/home/home",
     "pages/templates/templates",
     "pages/pattern/pattern",
-    "pages/chat/chat"
+    "pages/chat/chat",
+    "pages/profile/profile"
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",
@@ -28,6 +29,10 @@
       {
         "pagePath": "pages/chat/chat",
         "text": "AI助手"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
       }
     ]
   },

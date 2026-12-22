@@ -1,0 +1,14 @@
+.page { padding: 32rpx; }
+.header { display: flex; align-items: center; gap: 24rpx; background: linear-gradient(135deg,#e3ecff,#f3e8ff); border-radius: 32rpx; padding: 40rpx; }
+.avatar { width: 112rpx; height: 112rpx; border-radius: 50%; background: linear-gradient(135deg,#f5c542,#e93d82); color: #fff; font-size: 52rpx; font-weight: 700; text-align: center; line-height: 112rpx; }
+.nickname { font-size: 40rpx; font-weight: 700; }
+.sub { color: #888; font-size: 26rpx; margin-top: 8rpx; }
+.stats { display: flex; background: #fff; border-radius: 28rpx; padding: 36rpx 0; margin-top: 28rpx; }
+.stat { flex: 1; text-align: center; }
+.num { font-size: 44rpx; font-weight: 700; }
+.label { color: #999; font-size: 24rpx; margin-top: 8rpx; }
+.menu { background: #fff; border-radius: 28rpx; margin-top: 28rpx; overflow: hidden; }
+.item { display: flex; justify-content: space-between; padding: 36rpx 40rpx; border-bottom: 1rpx solid #f2f2f2; }
+.item:last-child { border-bottom: none; }
+.arrow { color: #ccc; }
+.tip { text-align: center; color: #bbb; font-size: 24rpx; margin-top: 36rpx; }

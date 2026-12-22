@@ -1,0 +1,13 @@
+Page({
+  data: { works: 0, favorites: 0, beads: 0 },
+  goPattern() { wx.switchTab({ url: "/pages/pattern/pattern" }); },
+  goTemplates() { wx.switchTab({ url: "/pages/templates/templates" }); },
+  goChat() { wx.switchTab({ url: "/pages/chat/chat" }); },
+  onAbout() {
+    wx.showModal({
+      title: "拼豆助手",
+      content: "AI Agent 作品集项目：工具调用、RAG 语义检索、MCP 双向接入。自用/面试演示。",
+      showCancel: false,
+    });
+  },
+});
