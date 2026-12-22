@@ -39,6 +39,7 @@ def _summarize_shops(raw: str, limit: int = 5) -> str:
     import json
 
     shops = []
+    pois = []
     try:
         data = json.loads(raw)
         pois = data.get("pois") or data.get("results") or []
@@ -68,17 +69,19 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
     raw = await _call_amap_tool(
         "maps_text_search", {"keywords": keyword, "city": city})
     shops = []
+    pois = []
     try:
         data = json.loads(raw)
         if isinstance(data, dict) and isinstance(data.get("data"), str):
             data = json.loads(data["data"])
-        pois = []
         if isinstance(data, dict):
             pois = data.get("pois") or data.get("results") or data.get("items") or []
         elif isinstance(data, list):
             pois = data
         for poi in pois[:limit]:
-            loc = poi.get("location", "")
+            loc = poi.get("location") or poi.get("lnglat") or ""
+            if not loc and poi.get("longitude") and poi.get("latitude"):
+                loc = f"{poi['longitude']},{poi['latitude']}"
             if "," not in loc:
                 continue
             lng, lat = loc.split(",", 1)
@@ -91,5 +94,5 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
         import logging
 
         logging.getLogger("pindou.agent").warning(
-            "shops parse empty, raw head: %s", raw[:500])
+            "shops parse empty, poi keys: %s", list(pois[0].keys()) if pois else raw[:200])
     return shops
