@@ -8,7 +8,8 @@
     "pages/map/map",
     "pages/works/works",
     "pages/color/color",
-    "pages/work-detail/work-detail"
+    "pages/work-detail/work-detail",
+    "pages/board/board"
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",

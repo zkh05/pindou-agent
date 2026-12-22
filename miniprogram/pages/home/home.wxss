@@ -26,3 +26,4 @@
 .rec-cover { height: 180rpx; border-radius: 16rpx; background: linear-gradient(135deg,#ffe8cc,#ffd6e7); text-align: center; line-height: 180rpx; color: #b25f00; font-weight: 600; }
 .rec-name { font-weight: 600; margin-top: 16rpx; white-space: normal; }
 .rec-meta { color: #999; font-size: 24rpx; margin-top: 6rpx; }
+.board-entry { background: #fff; border-radius: 24rpx; padding: 28rpx; margin: 24rpx 0; font-weight: 600; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); }
