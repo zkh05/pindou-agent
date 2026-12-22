@@ -25,8 +25,34 @@ async def _call_amap_tool(name: str, arguments: dict) -> str:
 
 
 async def find_nearby_shops(city: str, keyword: str = "拼豆") -> str:
-    """在指定城市搜索拼豆相关店铺（关键词 POI 搜索）。"""
+    """在指定城市搜索拼豆相关店铺（关键词 POI 搜索），只返回前 5 家。"""
     if not settings.amap_maps_api_key:
         return "还没有配置高德地图 Key（.env 里加 AMAP_MAPS_API_KEY），无法查附近店铺。"
-    return await _call_amap_tool(
+    raw = await _call_amap_tool(
         "maps_text_search", {"keywords": keyword, "city": city})
+    return _summarize_shops(raw, limit=5)
+
+
+def _summarize_shops(raw: str, limit: int = 5) -> str:
+    """高德返回的 POI 文本很长，截取前 limit 家的名称与地址，
+    避免把几十条结果塞给模型（慢、贵、回答又臭又长）。"""
+    import json
+
+    shops = []
+    try:
+        data = json.loads(raw)
+        pois = data.get("pois") or data.get("results") or []
+        for poi in pois[:limit]:
+            name = poi.get("name", "")
+            addr = poi.get("address", "")
+            if name:
+                shops.append(f"{name}（{addr}）" if addr else name)
+    except (json.JSONDecodeError, AttributeError):
+        pass
+    if not shops:  # 非 JSON 文本：按行截取
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        shops = lines[:limit]
+    if not shops:
+        return "没有搜到拼豆店，换个城市或关键词试试。"
+    return f"找到这些拼豆店（前 {len(shops)} 家）：\n" + "\n".join(
+        f"{i}. {s}" for i, s in enumerate(shops, 1))
