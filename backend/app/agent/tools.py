@@ -90,6 +90,17 @@ def find_nearby_pindou_shops(city: str) -> str:
     return asyncio.run(find_nearby_shops(city))
 
 
-ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color,
+@tool
+def estimate_pattern_cost(total_beads: int, color_count: int) -> str:
+    """估算一张图纸的成本：豆子按包计价 + 底板。用户问多少钱/成本时调用。"""
+    packs = color_count  # 每色至少一包
+    bead_cost = packs * 8  # 单色补充包约 8 元/1000 颗
+    board_cost = 15 if total_beads > 841 else 8
+    return (f"约 {total_beads} 颗、{color_count} 色：豆子约 {packs} 包 ≈ {bead_cost} 元，"
+            f"底板约 {board_cost} 元，合计约 {bead_cost + board_cost} 元"
+            f"（不含熨斗等工具，价格为市面估算）")
+
+
+ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color, estimate_pattern_cost,
              search_pindou_knowledge, search_bead_patterns,
              find_nearby_pindou_shops]
