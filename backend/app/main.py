@@ -109,3 +109,11 @@ def api_patterns_recommend(category: str | None = None,
     from app.rag.patterns import recommend
 
     return recommend(category, difficulty, limit)
+
+
+@app.get("/api/shops")
+async def api_shops(city: str, keyword: str = "拼豆") -> list[dict]:
+    """附近拼豆店（结构化，供小程序地图标记）。"""
+    from app.agent.amap_mcp import search_shops_structured
+
+    return await search_shops_structured(city, keyword)

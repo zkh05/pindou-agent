@@ -1,0 +1,12 @@
+.page { display: flex; flex-direction: column; height: 100vh; }
+.map { width: 100%; height: 55vh; }
+.panel { flex: 1; background: #fff; border-radius: 32rpx 32rpx 0 0; margin-top: -32rpx; padding: 28rpx 32rpx; display: flex; flex-direction: column; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.title { font-size: 34rpx; font-weight: 700; }
+.refresh { color: #3e63dd; font-size: 26rpx; }
+.list { flex: 1; }
+.tip { text-align: center; color: #999; padding: 48rpx 0; }
+.shop { padding: 20rpx 16rpx; border-bottom: 1rpx solid #f2f2f2; border-radius: 16rpx; }
+.shop.on { background: #eef3ff; }
+.shop-name { font-weight: 600; }
+.shop-addr { color: #888; font-size: 24rpx; margin-top: 6rpx; }

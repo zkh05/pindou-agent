@@ -4,7 +4,8 @@
     "pages/templates/templates",
     "pages/pattern/pattern",
     "pages/chat/chat",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/map/map"
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",
@@ -23,8 +24,8 @@
         "text": "图纸"
       },
       {
-        "pagePath": "pages/pattern/pattern",
-        "text": "转图纸"
+        "pagePath": "pages/map/map",
+        "text": "地图"
       },
       {
         "pagePath": "pages/chat/chat",

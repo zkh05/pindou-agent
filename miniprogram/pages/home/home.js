@@ -7,7 +7,7 @@ Page({
       success: (res) => this.setData({ recommend: (res.data || []).slice(0, 8) }),
     });
   },
-  goPattern() { wx.switchTab({ url: "/pages/pattern/pattern" }); },
+  goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
   goChat() { wx.switchTab({ url: "/pages/chat/chat" }); },
   goTemplates() { wx.switchTab({ url: "/pages/templates/templates" }); },
 });

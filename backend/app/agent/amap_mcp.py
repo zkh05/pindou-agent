@@ -56,3 +56,28 @@ def _summarize_shops(raw: str, limit: int = 5) -> str:
         return "没有搜到拼豆店，换个城市或关键词试试。"
     return f"找到这些拼豆店（前 {len(shops)} 家）：\n" + "\n".join(
         f"{i}. {s}" for i, s in enumerate(shops, 1))
+
+
+async def search_shops_structured(city: str, keyword: str = "拼豆",
+                                  limit: int = 20) -> list[dict]:
+    """结构化店铺列表（地图标记用）：名称、地址、经纬度（GCJ-02）。"""
+    import json
+
+    if not settings.amap_maps_api_key:
+        return []
+    raw = await _call_amap_tool(
+        "maps_text_search", {"keywords": keyword, "city": city})
+    shops = []
+    try:
+        data = json.loads(raw)
+        for poi in (data.get("pois") or [])[:limit]:
+            loc = poi.get("location", "")
+            if "," not in loc:
+                continue
+            lng, lat = loc.split(",", 1)
+            shops.append({"name": poi.get("name", ""),
+                          "address": poi.get("address", ""),
+                          "longitude": float(lng), "latitude": float(lat)})
+    except (json.JSONDecodeError, AttributeError, ValueError):
+        pass
+    return shops

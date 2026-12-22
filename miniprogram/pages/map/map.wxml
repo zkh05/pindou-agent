@@ -1,0 +1,19 @@
+<view class="page">
+  <map class="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13"
+       markers="{{markers}}" show-location bindmarkertap="onMarkerTap"></map>
+  <view class="panel">
+    <view class="panel-head">
+      <text class="title">{{city}} · 拼豆店 {{shops.length}} 家</text>
+      <text class="refresh" bindtap="loadShops">刷新</text>
+    </view>
+    <scroll-view class="list" scroll-y>
+      <view wx:if="{{loading}}" class="tip">搜索中…</view>
+      <view wx:elif="{{!shops.length}}" class="tip">没搜到，确认后端已启动且配了高德 Key</view>
+      <view wx:for="{{shops}}" wx:key="name" class="shop {{index === active ? 'on' : ''}}"
+            bindtap="onShopTap" data-index="{{index}}">
+        <view class="shop-name">{{item.name}}</view>
+        <view class="shop-addr">{{item.address}}</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

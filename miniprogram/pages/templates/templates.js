@@ -32,5 +32,5 @@ Page({
       fail: () => this.setData({ loading: false }),
     });
   },
-  goPattern() { wx.switchTab({ url: "/pages/pattern/pattern" }); },
+  goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
 });
