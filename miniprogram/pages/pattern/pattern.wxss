@@ -15,3 +15,5 @@
 .swatch { width: 36rpx; height: 36rpx; border-radius: 10rpx; border: 2rpx solid #f0e2d4; }
 .coords { display: flex; }
 .coord { font-size: 16rpx; color: #c4b2a8; text-align: center; }
+.export { background: #e93d82; }
+.export-canvas { position: fixed; left: -9999px; width: 1040px; height: 1040px; }

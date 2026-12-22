@@ -17,6 +17,38 @@ Page({
       success: () => wx.showToast({ title: "已保存" }),
     });
   },
+  exportImage() {
+    const { result, cells } = this.data;
+    if (!result) return;
+    const query = wx.createSelectorQuery();
+    query.select("#exportCanvas").fields({ node: true, size: true }).exec((res) => {
+      const canvas = res[0].node;
+      const ctx = canvas.getContext("2d");
+      const px = 1040 / result.size;
+      canvas.width = 1040; canvas.height = 1040;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 1040, 1040);
+      cells.forEach((cell, i) => {
+        const x = (i % result.size) * px, y = Math.floor(i / result.size) * px;
+        ctx.fillStyle = cell.hex === "transparent" ? "#ffffff" : cell.hex;
+        ctx.fillRect(x, y, px, px);
+        ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.strokeRect(x, y, px, px);
+        if (cell.code) {
+          ctx.fillStyle = "rgba(0,0,0,.55)";
+          ctx.font = Math.max(8, px * 0.42) + "px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(cell.code, x + px / 2, y + px / 2);
+        }
+      });
+      wx.canvasToTempFilePath({
+        canvas,
+        success: (r) => wx.saveImageToPhotosAlbum({
+          filePath: r.tempFilePath,
+          success: () => wx.showToast({ title: "已保存到相册" }),
+          fail: () => wx.showToast({ title: "保存失败，检查相册权限", icon: "none" }),
+        }),
+      });
+    });
+  },
   onPick() {
     wx.chooseMedia({
       count: 1, mediaType: ["image"],

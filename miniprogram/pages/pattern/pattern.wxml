@@ -23,6 +23,8 @@
       </view>
     </view>
     <button class="save" bindtap="saveWork">保存为我的作品</button>
+    <button class="save export" bindtap="exportImage">导出图纸图片</button>
+    <canvas type="2d" id="exportCanvas" class="export-canvas"></canvas>
     <view class="usage-title">材料清单</view>
     <view wx:for="{{result.usage}}" wx:key="code" class="usage-row">
       <view class="swatch" style="background: {{item.hex}};"></view>
