@@ -7,7 +7,8 @@
     "pages/profile/profile",
     "pages/map/map",
     "pages/works/works",
-    "pages/color/color"
+    "pages/color/color",
+    "pages/work-detail/work-detail"
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",

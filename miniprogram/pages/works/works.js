@@ -20,5 +20,5 @@ Page({
       },
     });
   },
-  onOpen() {},
+  onOpen(e) { wx.navigateTo({ url: "/pages/work-detail/work-detail?id=" + this.data.works[e.currentTarget.dataset.index].id }); },
 });

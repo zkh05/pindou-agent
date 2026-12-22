@@ -236,3 +236,34 @@ async def api_recognize_color(file: UploadFile = File(...)) -> list[dict]:
         results.append({"hex": hex_color, "share": round(n / 2500, 3),
                         "code": nearest["code"], "bead_hex": nearest["hex"]})
     return results
+
+
+@app.get("/api/works/{work_id}")
+def api_get_work(work_id: int, user_id: str = "default") -> dict:
+    from fastapi import HTTPException
+
+    from app.agent.works import get_work
+
+    work = get_work(user_id, work_id)
+    if not work:
+        raise HTTPException(status_code=404, detail="作品不存在")
+    return work
+
+
+class RenameRequest(BaseModel):
+    user_id: str = "default"
+    title: str
+
+
+@app.put("/api/works/{work_id}")
+def api_rename_work(work_id: int, req: RenameRequest) -> dict:
+    from app.agent.works import rename_work
+
+    return {"updated": rename_work(req.user_id, work_id, req.title)}
+
+
+@app.delete("/api/works/{work_id}")
+def api_delete_work(work_id: int, user_id: str = "default") -> dict:
+    from app.agent.works import delete_work
+
+    return {"deleted": delete_work(user_id, work_id)}

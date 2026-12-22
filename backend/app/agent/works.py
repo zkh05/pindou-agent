@@ -44,3 +44,29 @@ def stats(user_id: str) -> dict:
             (user_id,)).fetchall()
     counts = dict(rows)
     return {"works": counts.get("work", 0), "favorites": counts.get("favorite", 0)}
+
+
+def get_work(user_id: str, work_id: int) -> dict | None:
+    with _conn() as conn:
+        row = conn.execute(
+            "SELECT id, title, payload, created_at FROM works "
+            "WHERE user_id = ? AND id = ?", (user_id, work_id)).fetchone()
+    if not row:
+        return None
+    return {"id": row[0], "title": row[1], "payload": json.loads(row[2]),
+            "created_at": row[3]}
+
+
+def rename_work(user_id: str, work_id: int, title: str) -> bool:
+    with _conn() as conn:
+        cur = conn.execute(
+            "UPDATE works SET title = ? WHERE user_id = ? AND id = ?",
+            (title, user_id, work_id))
+        return cur.rowcount > 0
+
+
+def delete_work(user_id: str, work_id: int) -> bool:
+    with _conn() as conn:
+        cur = conn.execute(
+            "DELETE FROM works WHERE user_id = ? AND id = ?", (user_id, work_id))
+        return cur.rowcount > 0

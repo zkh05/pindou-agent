@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="title-row">
+    <input class="title" value="{{title}}" bindinput="onTitle" />
+    <button class="mini" bindtap="onRename">改名</button>
+    <button class="mini danger" bindtap="onDelete">删除</button>
+  </view>
+  <view class="sub">{{payload.size}}×{{payload.size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放拖动查看</view>
+  <movable-area class="zoom-area">
+    <movable-view class="zoom-view" direction="all" scale scale-min="1" scale-max="6" scale-value="{{scale}}">
+      <view class="grid">
+        <view wx:for="{{cells}}" wx:key="id" class="cell" style="background: {{item.hex}}; width: {{cellW}}%; height: {{cellW}}%;">
+          <text class="code">{{item.code}}</text>
+        </view>
+      </view>
+    </movable-view>
+  </movable-area>
+  <view class="usage-title">材料清单</view>
+  <view wx:for="{{payload.usage}}" wx:key="code" class="usage-row">
+    <view class="swatch" style="background: {{item.hex}};"></view>
+    <text>{{item.code}} · {{item.count}} 颗 · 约 {{item.packs}} 包</text>
+  </view>
+</view>
