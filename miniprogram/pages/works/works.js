@@ -7,9 +7,11 @@ Page({
       data: { kind: "work" },
       success: (res) => {
         const works = (res.data || []).map((w) => {
+          const hexByCode = {};
+          ((w.payload || {}).usage || []).forEach((u) => { hexByCode[u.code] = u.hex; });
           const cells = [];
           ((w.payload || {}).grid || []).forEach((row) =>
-            row.forEach((c) => cells.push({ id: cells.length, c })));
+            row.forEach((code) => cells.push({ id: cells.length, c: code ? hexByCode[code] : null })));
           w.cells = cells;
           w.cellW = 100 / ((w.payload || {}).size || 29);
           return w;
