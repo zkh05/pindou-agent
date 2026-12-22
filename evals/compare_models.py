@@ -25,6 +25,7 @@ def main() -> int:
              (Path(__file__).parent / "tool_cases.jsonl")
              .read_text(encoding="utf-8").splitlines() if line.strip()]
     passed, total_ms = 0, 0
+    fails = []
     for case in cases:
         started = time.perf_counter()
         result = chat(case["input"])
@@ -36,6 +37,8 @@ def main() -> int:
             ok = bool(calls) and calls[0]["name"] == case["expected_tool"] and (
                 case["expected_args"] is None or calls[0]["args"] == case["expected_args"])
         passed += ok
+        if not ok:
+            fails.append(f"- FAIL {case['input']} 期望 {case['expected_tool']} 实际 {calls}")
         print(f"{'PASS' if ok else 'FAIL'}  {case['input']}  -> {calls}")
     avg_ms = round(total_ms / len(cases))
     label = "mock（规则模型）" if settings.llm_mock or not settings.llm_api_key else settings.llm_model
@@ -48,6 +51,8 @@ def main() -> int:
                            encoding="utf-8")
     with results.open("a", encoding="utf-8") as f:
         f.write(line + "\n")
+        if fails:
+            f.write("\n失败明细（" + label + "）：\n" + "\n".join(fails) + "\n")
     return 0
 
 
