@@ -5,22 +5,42 @@ Page({
     longitude: 115.8582, latitude: 28.6829, // 南昌市中心（GCJ-02）
     shops: [], markers: [], loading: false, active: -1,
   },
-  onShow() { if (!this.data.shops.length) this.loadShops(); },
+  onShow() { if (!this.data.shops.length) this.locate(); },
+  locate() {
+    wx.getLocation({
+      type: "gcj02",
+      success: (res) => {
+        this.setData({ longitude: res.longitude, latitude: res.latitude });
+        this.loadAround(res.longitude, res.latitude);
+      },
+      fail: () => this.loadShops(), // 拒绝授权：退回按城市搜
+    });
+  },
+  loadAround(longitude, latitude) {
+    this.setData({ loading: true });
+    wx.request({
+      url: app.globalData.apiBase + "/api/shops/around",
+      data: { longitude, latitude, radius: 5000 },
+      timeout: 30000,
+      success: (res) => this.renderShops(res.data || []),
+      fail: () => this.setData({ loading: false }),
+    });
+  },
+  renderShops(shops) {
+    const markers = shops.map((s, i) => ({
+      id: i, longitude: s.longitude, latitude: s.latitude,
+      title: s.name, width: 28, height: 36,
+      callout: { content: s.name, display: "BYCLICK", padding: 8, borderRadius: 8 },
+    }));
+    this.setData({ shops, markers, loading: false });
+  },
   loadShops() {
     this.setData({ loading: true });
     wx.request({
       url: app.globalData.apiBase + "/api/shops",
       data: { city: this.data.city },
       timeout: 30000,
-      success: (res) => {
-        const shops = res.data || [];
-        const markers = shops.map((s, i) => ({
-          id: i, longitude: s.longitude, latitude: s.latitude,
-          title: s.name, width: 28, height: 36,
-          callout: { content: s.name, display: "BYCLICK", padding: 8, borderRadius: 8 },
-        }));
-        this.setData({ shops, markers, loading: false });
-      },
+      success: (res) => this.renderShops(res.data || []),
       fail: () => this.setData({ loading: false }),
     });
   },

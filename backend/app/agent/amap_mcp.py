@@ -112,3 +112,57 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
                           "address": poi.get("address", ""),
                           "longitude": lng, "latitude": lat})
     return shops
+
+
+async def search_shops_around(longitude: float, latitude: float,
+                              keyword: str = "拼豆", radius: int = 5000,
+                              limit: int = 10) -> list[dict]:
+    """按用户坐标周边搜索拼豆店（maps_around_search），补坐标同上。"""
+    import json
+
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+
+    if not settings.amap_maps_api_key:
+        return []
+    url = f"{AMAP_MCP_URL}?key={settings.amap_maps_api_key}"
+    shops = []
+    async with streamable_http_client(url) as (read, write), \
+            ClientSession(read, write) as session:
+        await session.initialize()
+        result = await session.call_tool("maps_around_search", {
+            "location": f"{longitude},{latitude}",
+            "keywords": keyword, "radius": str(radius)})
+        raw = "\n".join(c.text for c in result.content if getattr(c, "text", None))
+        try:
+            pois = json.loads(raw).get("pois") or []
+        except json.JSONDecodeError:
+            pois = []
+        for poi in pois[:limit]:
+            loc = poi.get("location") or ""
+            lng = lat = None
+            if "," in loc:
+                try:
+                    lng_s, lat_s = loc.split(",", 1)
+                    lng, lat = float(lng_s), float(lat_s)
+                except ValueError:
+                    pass
+            if lng is None and poi.get("id"):
+                detail = await session.call_tool(
+                    "maps_search_detail", {"id": poi["id"]})
+                detail_raw = "\n".join(
+                    c.text for c in detail.content if getattr(c, "text", None))
+                try:
+                    d = json.loads(detail_raw)
+                    loc = d.get("location") or (d.get("poi") or {}).get("location") or ""
+                    if "," in loc:
+                        lng_s, lat_s = loc.split(",", 1)
+                        lng, lat = float(lng_s), float(lat_s)
+                except (json.JSONDecodeError, AttributeError, ValueError):
+                    pass
+            if lng is None:
+                continue
+            shops.append({"name": poi.get("name", ""),
+                          "address": poi.get("address", ""),
+                          "longitude": lng, "latitude": lat})
+    return shops

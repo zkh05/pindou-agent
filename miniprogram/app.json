@@ -38,5 +38,13 @@
     ]
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在地图上显示你附近的拼豆店"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
 }

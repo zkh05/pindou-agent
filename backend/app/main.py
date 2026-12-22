@@ -117,3 +117,12 @@ async def api_shops(city: str, keyword: str = "拼豆") -> list[dict]:
     from app.agent.amap_mcp import search_shops_structured
 
     return await search_shops_structured(city, keyword)
+
+
+@app.get("/api/shops/around")
+async def api_shops_around(longitude: float, latitude: float,
+                           keyword: str = "拼豆", radius: int = 5000) -> list[dict]:
+    """按用户坐标周边搜拼豆店（小程序定位授权后调用）。"""
+    from app.agent.amap_mcp import search_shops_around
+
+    return await search_shops_around(longitude, latitude, keyword, radius)
