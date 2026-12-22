@@ -211,3 +211,28 @@ def api_profile_stats(user_id: str = "default") -> dict:
     result = stats(user_id)
     result["memories"] = len(list_memories(user_id))
     return result
+
+
+@app.post("/api/colors/recognize")
+async def api_recognize_color(file: UploadFile = File(...)) -> list[dict]:
+    """上传图片识别主色，返回最接近的 MARD 色号（识别色号功能）。"""
+    import io
+    from collections import Counter
+
+    from PIL import Image
+
+    from app.tools.colors import nearest_colors
+
+    data = await file.read()
+    img = Image.open(io.BytesIO(data)).convert("RGB").resize((50, 50))
+    quantized = img.quantize(colors=5, method=Image.MEDIANCUT)
+    palette_rgb = quantized.getpalette()
+    counts = Counter(quantized.getdata())
+    results = []
+    for idx, n in counts.most_common():
+        r, g, b = palette_rgb[idx * 3: idx * 3 + 3]
+        hex_color = f"#{r:02X}{g:02X}{b:02X}"
+        nearest = nearest_colors(hex_color, top_k=1)[0]
+        results.append({"hex": hex_color, "share": round(n / 2500, 3),
+                        "code": nearest["code"], "bead_hex": nearest["hex"]})
+    return results

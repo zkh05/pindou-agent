@@ -1,0 +1,11 @@
+.page { padding: 28rpx; }
+.pick { background: #e93d82; color: #fff; border-radius: 999rpx; box-shadow: 0 8rpx 24rpx rgba(233,61,130,.35); }
+.tip { text-align: center; color: #b8a89f; margin-top: 40rpx; }
+.list { margin-top: 32rpx; background: #fff; border-radius: 24rpx; padding: 28rpx; }
+.title { font-weight: 600; margin-bottom: 20rpx; }
+.row { display: flex; align-items: center; gap: 16rpx; padding: 12rpx 0; }
+.swatch { width: 48rpx; height: 48rpx; border-radius: 12rpx; border: 2rpx solid #f0e2d4; }
+.arrow { color: #c4b2a8; }
+.code { font-weight: 700; font-size: 34rpx; }
+.share { color: #b8a89f; margin-left: auto; }
+.note { color: #c4b2a8; font-size: 24rpx; margin-top: 20rpx; }

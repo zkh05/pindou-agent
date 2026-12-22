@@ -9,5 +9,6 @@ Page({
   },
   goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
   goChat() { wx.switchTab({ url: "/pages/chat/chat" }); },
+  goColor() { wx.navigateTo({ url: "/pages/color/color" }); },
   goTemplates() { wx.switchTab({ url: "/pages/templates/templates" }); },
 });

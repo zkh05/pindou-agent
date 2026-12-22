@@ -1,0 +1,15 @@
+<view class="page">
+  <button class="pick" bindtap="onPick">拍一张 / 选图片识别色号</button>
+  <view wx:if="{{loading}}" class="tip">识别中…</view>
+  <view wx:if="{{results.length}}" class="list">
+    <view class="title">图片主色与最接近的豆子</view>
+    <view wx:for="{{results}}" wx:key="code" class="row">
+      <view class="swatch" style="background: {{item.hex}};"></view>
+      <text class="arrow">→</text>
+      <view class="swatch" style="background: {{item.bead_hex}};"></view>
+      <text class="code">{{item.code}}</text>
+      <text class="share">{{item.share * 100}}%</text>
+    </view>
+    <view class="note">屏幕颜色与实物豆子有偏差，以色号为准</view>
+  </view>
+</view>

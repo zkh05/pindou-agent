@@ -15,10 +15,10 @@
   </view>
 
   <view class="duo">
-    <view class="card green" bindtap="goChat">
+    <view class="card green" bindtap="goColor">
       <view class="card-tag">SCAN</view>
       <view class="card-title">识别色号</view>
-      <view class="card-sub">问 AI 找最接近的豆子</view>
+      <view class="card-sub">拍照找最接近的豆子</view>
       <view class="dots"><view class="dot" style="background:#f5c542"></view><view class="dot" style="background:#e5484d"></view><view class="dot" style="background:#3e63dd"></view><view class="dot" style="background:#333"></view></view>
     </view>
     <view class="card purple" bindtap="goChat">
