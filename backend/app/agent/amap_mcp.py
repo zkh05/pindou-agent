@@ -70,7 +70,14 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
     shops = []
     try:
         data = json.loads(raw)
-        for poi in (data.get("pois") or [])[:limit]:
+        if isinstance(data, dict) and isinstance(data.get("data"), str):
+            data = json.loads(data["data"])
+        pois = []
+        if isinstance(data, dict):
+            pois = data.get("pois") or data.get("results") or data.get("items") or []
+        elif isinstance(data, list):
+            pois = data
+        for poi in pois[:limit]:
             loc = poi.get("location", "")
             if "," not in loc:
                 continue
@@ -80,4 +87,9 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
                           "longitude": float(lng), "latitude": float(lat)})
     except (json.JSONDecodeError, AttributeError, ValueError):
         pass
+    if not shops:  # 解析失败时把原始返回打进日志，方便定位格式
+        import logging
+
+        logging.getLogger("pindou.agent").warning(
+            "shops parse empty, raw head: %s", raw[:500])
     return shops
