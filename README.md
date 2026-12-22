@@ -63,6 +63,26 @@ python -m venv .venv
   可选 bge-reranker 重排（默认关闭，见下方评测结论）。
 - **图纸库**：24 张自编种子图纸（无抓取、无 IP 图纸），语义搜索 + 分类/难度过滤 + 推荐接口。
 
+## 架构
+
+```mermaid
+flowchart TD
+    U[微信小程序<br/>首页/图纸/地图/AI助手/我的] --> API[FastAPI 后端]
+    API --> Agent[LangGraph Agent<br/>ReAct 工具调用循环]
+    Agent --> LLM[大模型<br/>DeepSeek / GLM<br/>OpenAI 兼容抽象层]
+    Agent --> T1[色号工具<br/>MARD 221]
+    Agent --> T2[知识检索<br/>bge-m3 + BM25<br/>RRF 混合检索]
+    Agent --> T3[图纸语义搜索<br/>Qdrant 向量库]
+    Agent --> T4[成本估算]
+    Agent --> MCP1[MCP Client<br/>高德地图官方 MCP]
+    API --> MEM[记忆<br/>短期会话 + 长期偏好 SQLite]
+    API --> PAT[图片转图纸<br/>限色 + 色号映射<br/>主体提取/镜像]
+    EXT[外部 Agent 客户端] --> MCP2[自研 MCP Server<br/>stdio 4 工具]
+    MCP2 --> T1
+    MCP2 --> T2
+    MCP2 --> T3
+```
+
 ## 评测结果（24 条口语化检索问题，文档级召回）
 
 | 配置 | Recall@1 | Recall@3 | MRR |
