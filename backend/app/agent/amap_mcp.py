@@ -9,6 +9,18 @@ from app.config import settings
 
 AMAP_MCP_URL = "https://mcp.amap.com/mcp"
 
+import time as _time
+
+_cache: dict[str, tuple[float, list[dict]]] = {}
+_CACHE_TTL = 600  # 店铺数据变化慢，缓存 10 分钟
+
+
+def _cached(key: str) -> list[dict] | None:
+    hit = _cache.get(key)
+    if hit and _time.time() - hit[0] < _CACHE_TTL:
+        return hit[1]
+    return None
+
 
 async def _call_amap_tool(name: str, arguments: dict) -> str:
     from mcp import ClientSession
@@ -74,6 +86,9 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
 
     if not settings.amap_maps_api_key:
         return []
+    cache_key = f"city:{city}:{keyword}"
+    if (hit := _cached(cache_key)) is not None:
+        return hit
     url = f"{AMAP_MCP_URL}?key={settings.amap_maps_api_key}"
     shops = []
     async with streamable_http_client(url) as (read, write), \
@@ -111,6 +126,7 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
             shops.append({"name": poi.get("name", ""),
                           "address": poi.get("address", ""),
                           "longitude": lng, "latitude": lat})
+    _cache[cache_key] = (_time.time(), shops)
     return shops
 
 
@@ -125,6 +141,9 @@ async def search_shops_around(longitude: float, latitude: float,
 
     if not settings.amap_maps_api_key:
         return []
+    cache_key = f"around:{round(longitude, 2)}:{round(latitude, 2)}:{keyword}:{radius}"
+    if (hit := _cached(cache_key)) is not None:
+        return hit
     url = f"{AMAP_MCP_URL}?key={settings.amap_maps_api_key}"
     shops = []
     async with streamable_http_client(url) as (read, write), \
@@ -165,4 +184,5 @@ async def search_shops_around(longitude: float, latitude: float,
             shops.append({"name": poi.get("name", ""),
                           "address": poi.get("address", ""),
                           "longitude": lng, "latitude": lat})
+    _cache[cache_key] = (_time.time(), shops)
     return shops
