@@ -1,7 +1,7 @@
 .page { padding: 28rpx; }
 .empty { color: #b8a89f; text-align: center; margin-top: 120rpx; }
 .card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); }
-.grid { display: flex; flex-wrap: wrap; background: #fff8ee; border-radius: 16rpx; padding: 12rpx; }
+.grid { display: flex; flex-wrap: wrap; background: #fff8ee; border-radius: 16rpx; padding: 12rpx; aspect-ratio: 1; align-content: flex-start; }
 .px { border-radius: 2rpx; }
 .meta { margin-top: 16rpx; display: flex; justify-content: space-between; }
 .title { font-weight: 600; }
