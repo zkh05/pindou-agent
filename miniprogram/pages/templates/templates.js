@@ -1,0 +1,36 @@
+const app = getApp();
+Page({
+  data: {
+    query: "", loading: false, items: [],
+    categories: ["全部", "动物", "食物", "植物", "节日", "风景", "人物", "日常"],
+    active: "全部",
+  },
+  onShow() { if (!this.data.items.length) this.loadRecommend(); },
+  onInput(e) { this.setData({ query: e.detail.value }); },
+  loadRecommend() {
+    this.setData({ loading: true });
+    const cat = this.data.active === "全部" ? "" : this.data.active;
+    wx.request({
+      url: app.globalData.apiBase + "/api/patterns/recommend",
+      data: { category: cat || undefined, limit: 24 },
+      success: (res) => this.setData({ items: res.data || [], loading: false }),
+      fail: () => this.setData({ loading: false }),
+    });
+  },
+  onCat(e) {
+    this.setData({ active: e.currentTarget.dataset.cat, query: "" });
+    this.loadRecommend();
+  },
+  onSearch() {
+    const q = this.data.query.trim();
+    if (!q) return this.loadRecommend();
+    this.setData({ loading: true });
+    wx.request({
+      url: app.globalData.apiBase + "/api/patterns/search",
+      data: { q, top_k: 12 },
+      success: (res) => this.setData({ items: res.data || [], loading: false }),
+      fail: () => this.setData({ loading: false }),
+    });
+  },
+  goPattern() { wx.switchTab({ url: "/pages/pattern/pattern" }); },
+});

@@ -1,5 +1,10 @@
 {
-  "pages": ["pages/chat/chat", "pages/pattern/pattern"],
+  "pages": [
+    "pages/home/home",
+    "pages/templates/templates",
+    "pages/pattern/pattern",
+    "pages/chat/chat"
+  ],
   "window": {
     "navigationBarTitleText": "拼豆助手",
     "navigationBarBackgroundColor": "#ffffff",
@@ -8,8 +13,22 @@
   },
   "tabBar": {
     "list": [
-      { "pagePath": "pages/chat/chat", "text": "助手" },
-      { "pagePath": "pages/pattern/pattern", "text": "图片转图纸" }
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/templates/templates",
+        "text": "图纸"
+      },
+      {
+        "pagePath": "pages/pattern/pattern",
+        "text": "转图纸"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "AI助手"
+      }
     ]
   },
   "style": "v2",

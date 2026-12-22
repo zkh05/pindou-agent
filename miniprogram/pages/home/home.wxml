@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="brand">
+    <view class="logo">豆</view>
+    <view>
+      <view class="brand-name">拼豆助手</view>
+      <view class="brand-slogan">AI 帮你找图纸、配颜色、查店铺</view>
+    </view>
+  </view>
+
+  <view class="hero" bindtap="goPattern">
+    <view class="hero-tag">MAKE</view>
+    <view class="hero-title">照片转图纸</view>
+    <view class="hero-sub">一键生成拼豆图纸和采购清单</view>
+    <view class="hero-btn">选择照片 →</view>
+  </view>
+
+  <view class="duo">
+    <view class="card green" bindtap="goChat">
+      <view class="card-tag">SCAN</view>
+      <view class="card-title">识别色号</view>
+      <view class="card-sub">问 AI 找最接近的豆子</view>
+      <view class="dots"><view class="dot" style="background:#f5c542"></view><view class="dot" style="background:#e5484d"></view><view class="dot" style="background:#3e63dd"></view><view class="dot" style="background:#333"></view></view>
+    </view>
+    <view class="card purple" bindtap="goChat">
+      <view class="card-tag">AI</view>
+      <view class="card-title">AI 助手</view>
+      <view class="card-sub">技巧问答 · 附近拼豆店</view>
+      <view class="dots"><view class="dot" style="background:#8e4ec6"></view><view class="dot" style="background:#e93d82"></view><view class="dot" style="background:#30a46c"></view><view class="dot" style="background:#f76b15"></view></view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">推荐图纸</text>
+    <text class="more" bindtap="goTemplates">查看更多 ›</text>
+  </view>
+  <scroll-view class="rec-row" scroll-x>
+    <view wx:for="{{recommend}}" wx:key="id" class="rec-card">
+      <view class="rec-cover">{{item.category}}</view>
+      <view class="rec-name">{{item.name}}</view>
+      <view class="rec-meta">{{item.difficulty}} · {{item.size}}×{{item.size}}</view>
+    </view>
+  </scroll-view>
+</view>
