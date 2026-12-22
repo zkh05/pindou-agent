@@ -1,0 +1,5 @@
+line-length = 100
+
+[lint]
+# B008 是 FastAPI 的惯用写法（File(...) 作参数默认值），豁免
+ignore = ["B008"]

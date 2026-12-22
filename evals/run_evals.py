@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
-from app.agent.graph import chat  # noqa: E402
+from app.agent.graph import chat
 
 
 def main() -> int:

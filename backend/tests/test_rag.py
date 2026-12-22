@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import app.rag.store as store
 from app.config import settings
+from app.rag import store
 
 KNOWLEDGE = Path(__file__).resolve().parents[2] / "knowledge"
 

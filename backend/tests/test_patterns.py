@@ -1,6 +1,5 @@
-import app.rag.patterns as patterns
-import app.rag.store as store
 from app.config import settings
+from app.rag import patterns, store
 
 
 def test_catalog_and_recommend():

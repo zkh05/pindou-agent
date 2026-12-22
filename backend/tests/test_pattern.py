@@ -1,8 +1,7 @@
 import io
 
-from PIL import Image
-
 from app.tools.pattern import image_to_pattern
+from PIL import Image
 
 
 def _png(color, size=(100, 80)):

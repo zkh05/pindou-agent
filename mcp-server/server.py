@@ -18,9 +18,8 @@ sys.path.insert(0, str(_BACKEND))
 # 目录启动时，检索工具会找不到向量库并误报未入库。
 os.chdir(_BACKEND)
 
-from mcp.server.mcpserver import MCPServer  # noqa: E402
-
-from app.tools.colors import lookup_color, nearest_colors  # noqa: E402
+from app.tools.colors import lookup_color, nearest_colors
+from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("pindou-agent")
 

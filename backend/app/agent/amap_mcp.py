@@ -15,10 +15,11 @@ async def _call_amap_tool(name: str, arguments: dict) -> str:
     from mcp.client.streamable_http import streamable_http_client
 
     url = f"{AMAP_MCP_URL}?key={settings.amap_maps_api_key}"
-    async with streamable_http_client(url) as (read, write):  # SDK 2.x 返回二元组
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            result = await session.call_tool(name, arguments)
+    # SDK 2.x 的 streamable_http_client 返回二元组
+    async with streamable_http_client(url) as (read, write), \
+            ClientSession(read, write) as session:
+        await session.initialize()
+        result = await session.call_tool(name, arguments)
     texts = [c.text for c in result.content if getattr(c, "text", None)]
     return "\n".join(texts) if texts else "高德地图没有返回结果。"
 

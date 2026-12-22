@@ -25,7 +25,7 @@ class MockChatModel(BaseChatModel):
     def _llm_type(self) -> str:
         return "mock"
 
-    def bind_tools(self, tools, **kwargs):  # noqa: ANN001 - 与基类签名保持兼容
+    def bind_tools(self, tools, **kwargs):
         return self
 
     def _generate(self, messages: list[BaseMessage], stop=None, run_manager=None, **kwargs) -> ChatResult:

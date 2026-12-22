@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
-from app.rag.store import ingest, search  # noqa: E402
+from app.rag.store import ingest, search
 
 ROOT = Path(__file__).resolve().parents[1]
 cases = [json.loads(line) for line in

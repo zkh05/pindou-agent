@@ -7,6 +7,7 @@
 """
 
 import hashlib
+import itertools
 import math
 import re
 
@@ -21,7 +22,7 @@ class HashEmbedder:
         for text in texts:
             vec = [0.0] * self.dim
             grams = re.findall(r"[\u4e00-\u9fff]|[a-z0-9]+", text.lower())
-            tokens = grams + [a + b for a, b in zip(grams, grams[1:])]
+            tokens = grams + [a + b for a, b in itertools.pairwise(grams)]
             for tok in tokens:
                 h = int(hashlib.md5(tok.encode()).hexdigest(), 16)
                 vec[h % self.dim] += 1.0 if h % 2 else -1.0
