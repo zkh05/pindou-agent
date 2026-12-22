@@ -35,7 +35,9 @@
   </view>
   <scroll-view class="rec-row" scroll-x>
     <view wx:for="{{recommend}}" wx:key="id" class="rec-card">
-      <view class="rec-cover">{{item.category}}</view>
+      <view class="rec-cover">
+        <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="id" class="px" style="background: {{cell.c || 'transparent'}};"></view>
+      </view>
       <view class="rec-name">{{item.name}}</view>
       <view class="rec-meta">{{item.difficulty}} · {{item.size}}×{{item.size}}</view>
     </view>
