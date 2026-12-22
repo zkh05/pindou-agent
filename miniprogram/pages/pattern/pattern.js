@@ -1,12 +1,13 @@
 const app = getApp();
 
 Page({
-  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, coords: [], maxColors: 48, view: "pattern", originalPath: "" },
+  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, subjectOnly: false, coords: [], maxColors: 48, view: "pattern", originalPath: "" },
   onSize(e) { this.setData({ size: Number(e.currentTarget.dataset.size) }); },
   onColors(e) { this.setData({ maxColors: Number(e.currentTarget.dataset.n) }); },
   onToggleCode() { this.setData({ showCode: !this.data.showCode }); },
   onMirror() { this.setData({ mirror: !this.data.mirror }); },
   onFillBg() { this.setData({ fillBg: !this.data.fillBg }); },
+  onSubject() { this.setData({ subjectOnly: !this.data.subjectOnly }); },
   saveWork() {
     if (!this.data.result) return;
     wx.request({
@@ -91,6 +92,7 @@ Page({
       });
     });
   },
+  onView(e) { this.setData({ view: e.currentTarget.dataset.view }); },
   onPick() {
     wx.chooseMedia({
       count: 1, mediaType: ["image"],
@@ -102,7 +104,7 @@ Page({
     wx.uploadFile({
       url: app.globalData.apiBase + "/api/pattern",
       filePath, name: "file",
-      formData: { size: this.data.size, max_colors: this.data.maxColors, mirror: this.data.mirror, fill_background: this.data.fillBg },
+      formData: { size: this.data.size, max_colors: this.data.maxColors, mirror: this.data.mirror, fill_background: this.data.fillBg, subject_only: this.data.subjectOnly },
       success: (res) => {
         const result = JSON.parse(res.data);
         const hexByCode = {};

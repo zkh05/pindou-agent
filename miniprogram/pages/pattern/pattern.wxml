@@ -4,7 +4,8 @@
     <view class="size {{size===52?'on':''}}" bindtap="onSize" data-size="52">52×52</view>
     <view class="size {{showCode?'on':''}}" bindtap="onToggleCode">色号</view>
     <view class="size {{mirror?'on':''}}" bindtap="onMirror">镜像</view>
-    <view class="size {{fillBg?'on':''}}" bindtap="onFillBg">填背景</view>
+    <view class="size {{fillBg?'on':''}}" bindtap="onFillBg">背景拼豆</view>
+    <view class="size {{subjectOnly?'on':''}}" bindtap="onSubject">只拼主体</view>
   </view>
   <view class="sizes">
     <view class="size {{maxColors===24?'on':''}}" bindtap="onColors" data-n="24">24色套装</view>
