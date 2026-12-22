@@ -1,0 +1,10 @@
+.page { display: flex; flex-direction: column; height: 100vh; }
+.messages { flex: 1; padding: 24rpx; box-sizing: border-box; }
+.row { margin-bottom: 20rpx; }
+.row.user { text-align: right; }
+.bubble { display: inline-block; max-width: 80%; padding: 18rpx 24rpx; border-radius: 20rpx; background: #fff; text-align: left; word-break: break-all; }
+.row.user .bubble { background: #07c160; color: #fff; }
+.tools { font-size: 22rpx; color: #999; margin-top: 6rpx; }
+.inputbar { display: flex; gap: 16rpx; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); background: #fff; }
+.input { flex: 1; background: #f2f2f2; border-radius: 16rpx; padding: 0 24rpx; height: 76rpx; }
+.send { background: #07c160; color: #fff; border-radius: 16rpx; height: 76rpx; line-height: 76rpx; font-size: 30rpx; }

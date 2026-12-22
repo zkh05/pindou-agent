@@ -1,0 +1,17 @@
+{
+  "pages": ["pages/chat/chat", "pages/pattern/pattern"],
+  "window": {
+    "navigationBarTitleText": "拼豆助手",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f6f6"
+  },
+  "tabBar": {
+    "list": [
+      { "pagePath": "pages/chat/chat", "text": "助手" },
+      { "pagePath": "pages/pattern/pattern", "text": "图片转图纸" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

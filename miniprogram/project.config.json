@@ -1,0 +1,8 @@
+{
+  "description": "拼豆助手 Agent 小程序（自用/面试演示）",
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "appid": "touristappid",
+  "projectname": "pindou-agent",
+  "setting": { "urlCheck": false, "es6": true, "minified": false }
+}

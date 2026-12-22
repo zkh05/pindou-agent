@@ -1,0 +1,9 @@
+.page { padding: 32rpx; }
+.pick { background: #07c160; color: #fff; border-radius: 16rpx; }
+.tip { text-align: center; color: #999; margin-top: 40rpx; }
+.summary { text-align: center; margin: 32rpx 0 20rpx; font-weight: 600; }
+.grid { margin: 0 auto; display: flex; flex-wrap: wrap; background: #fff; }
+.cell { box-sizing: border-box; border: 1rpx solid rgba(0,0,0,0.05); }
+.usage-title { margin: 36rpx 0 16rpx; font-weight: 600; }
+.usage-row { display: flex; align-items: center; gap: 16rpx; padding: 10rpx 0; }
+.swatch { width: 36rpx; height: 36rpx; border-radius: 8rpx; border: 1rpx solid #ddd; }
