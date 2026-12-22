@@ -6,6 +6,7 @@
     <view class="grid" style="width: {{gridPx}}px; height: {{gridPx}}px;">
       <view wx:for="{{cells}}" wx:key="id" class="cell" style="background: {{item}}; width: {{cellPx}}px; height: {{cellPx}}px;"></view>
     </view>
+    <button class="save" bindtap="saveWork">保存为我的作品</button>
     <view class="usage-title">采购清单</view>
     <view wx:for="{{result.usage}}" wx:key="code" class="usage-row">
       <view class="swatch" style="background: {{item.hex}};"></view>

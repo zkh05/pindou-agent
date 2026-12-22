@@ -178,3 +178,34 @@ def api_delete_memory(memory_id: int, user_id: str = "default") -> dict:
     from app.agent.memory import delete_memory
 
     return {"deleted": delete_memory(user_id, memory_id)}
+
+
+class WorkRequest(BaseModel):
+    user_id: str = "default"
+    kind: str = "work"  # work | favorite
+    title: str
+    payload: dict = {}
+
+
+@app.post("/api/works")
+def api_add_work(req: WorkRequest) -> dict:
+    from app.agent.works import add_work
+
+    return {"id": add_work(req.user_id, req.kind, req.title, req.payload)}
+
+
+@app.get("/api/works")
+def api_list_works(user_id: str = "default", kind: str = "work") -> list[dict]:
+    from app.agent.works import list_works
+
+    return list_works(user_id, kind)
+
+
+@app.get("/api/profile/stats")
+def api_profile_stats(user_id: str = "default") -> dict:
+    from app.agent.memory import list_memories
+    from app.agent.works import stats
+
+    result = stats(user_id)
+    result["memories"] = len(list_memories(user_id))
+    return result

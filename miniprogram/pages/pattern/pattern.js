@@ -2,6 +2,17 @@ const app = getApp();
 
 Page({
   data: { loading: false, result: null, cells: [], gridPx: 290, cellPx: 10 },
+  saveWork() {
+    if (!this.data.result) return;
+    wx.request({
+      url: app.globalData.apiBase + "/api/works",
+      method: "POST",
+      data: { kind: "work", title: "图纸 " + this.data.result.size + "x" + this.data.result.size,
+              payload: { size: this.data.result.size, total_beads: this.data.result.total_beads,
+                         color_count: this.data.result.color_count } },
+      success: () => wx.showToast({ title: "已保存" }),
+    });
+  },
   onPick() {
     wx.chooseMedia({
       count: 1, mediaType: ["image"],
