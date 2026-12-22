@@ -1,0 +1,12 @@
+<view class="page">
+  <view wx:if="{{!works.length}}" class="empty">还没有作品，去首页把照片转成图纸并保存吧</view>
+  <view wx:for="{{works}}" wx:key="id" class="card" bindtap="onOpen" data-index="{{index}}">
+    <view class="grid">
+      <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="id" class="px" style="background: {{cell.c || 'transparent'}}; width: {{item.cellW}}%; height: {{item.cellW}}%;"></view>
+    </view>
+    <view class="meta">
+      <view class="title">{{item.title}}</view>
+      <view class="sub">{{item.payload.total_beads}} 颗 · {{item.payload.color_count}} 色</view>
+    </view>
+  </view>
+</view>

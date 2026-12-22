@@ -1,7 +1,7 @@
 const app = getApp();
 Page({
   data: { works: 0, favorites: 0, memories: 0 },
-  goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
+  goPattern() { wx.navigateTo({ url: "/pages/works/works" }); },
   goTemplates() { wx.switchTab({ url: "/pages/templates/templates" }); },
   goChat() { wx.switchTab({ url: "/pages/chat/chat" }); },
   onAbout() {

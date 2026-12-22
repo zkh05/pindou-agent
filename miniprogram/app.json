@@ -5,7 +5,8 @@
     "pages/pattern/pattern",
     "pages/chat/chat",
     "pages/profile/profile",
-    "pages/map/map"
+    "pages/map/map",
+    "pages/works/works"
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",

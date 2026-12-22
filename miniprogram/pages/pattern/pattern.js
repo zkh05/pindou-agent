@@ -8,8 +8,7 @@ Page({
       url: app.globalData.apiBase + "/api/works",
       method: "POST",
       data: { kind: "work", title: "图纸 " + this.data.result.size + "x" + this.data.result.size,
-              payload: { size: this.data.result.size, total_beads: this.data.result.total_beads,
-                         color_count: this.data.result.color_count } },
+              payload: this.data.result },
       success: () => wx.showToast({ title: "已保存" }),
     });
   },
