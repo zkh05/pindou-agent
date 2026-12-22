@@ -24,8 +24,10 @@ def _prewarm() -> None:
             from app.rag.embedder import embed_query
 
             embed_query("预热")
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001  # 预热失败不影响启动，首次检索时再加载
+            import logging
+
+            logging.getLogger("pindou.agent").warning("embedding 预热失败: %s", exc)
 
     threading.Thread(target=load, daemon=True).start()
 
