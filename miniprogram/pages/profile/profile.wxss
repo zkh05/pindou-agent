@@ -1,5 +1,5 @@
 .page { padding: 32rpx; }
-.header { display: flex; align-items: center; gap: 24rpx; background: linear-gradient(135deg,#e3ecff,#f3e8ff); border-radius: 32rpx; padding: 40rpx; }
+.header { display: flex; align-items: center; gap: 24rpx; background: linear-gradient(135deg,#ffe8cc,#ffd6e7); border-radius: 32rpx; padding: 40rpx; }
 .avatar { width: 112rpx; height: 112rpx; border-radius: 50%; background: linear-gradient(135deg,#f5c542,#e93d82); color: #fff; font-size: 52rpx; font-weight: 700; text-align: center; line-height: 112rpx; }
 .nickname { font-size: 40rpx; font-weight: 700; }
 .sub { color: #888; font-size: 26rpx; margin-top: 8rpx; }

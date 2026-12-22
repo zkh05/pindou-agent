@@ -9,9 +9,9 @@
   ],
   "window": {
     "navigationBarTitleText": "拼豆助手",
-    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarBackgroundColor": "#fff8ee",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f6f6f6"
+    "backgroundColor": "#fff8ee"
   },
   "tabBar": {
     "list": [
@@ -35,7 +35,11 @@
         "pagePath": "pages/profile/profile",
         "text": "我的"
       }
-    ]
+    ],
+    "color": "#b8a89f",
+    "selectedColor": "#e93d82",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",

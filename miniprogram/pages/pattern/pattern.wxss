@@ -1,5 +1,5 @@
 .page { padding: 32rpx; }
-.pick { background: #07c160; color: #fff; border-radius: 16rpx; }
+.pick { background: #e93d82; color: #fff; border-radius: 999rpx; box-shadow: 0 8rpx 24rpx rgba(233,61,130,.35); }
 .tip { text-align: center; color: #999; margin-top: 40rpx; }
 .summary { text-align: center; margin: 32rpx 0 20rpx; font-weight: 600; }
 .grid { margin: 0 auto; display: flex; flex-wrap: wrap; background: #fff; }

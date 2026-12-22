@@ -3,15 +3,15 @@
 .logo { width: 88rpx; height: 88rpx; border-radius: 24rpx; background: linear-gradient(135deg,#f5c542,#e93d82); color:#fff; font-size: 44rpx; font-weight: 700; text-align: center; line-height: 88rpx; }
 .brand-name { font-size: 40rpx; font-weight: 700; }
 .brand-slogan { color: #888; font-size: 26rpx; margin-top: 6rpx; }
-.hero { background: linear-gradient(135deg,#e3ecff,#f3e8ff); border-radius: 32rpx; padding: 40rpx; margin-bottom: 28rpx; }
-.hero-tag { display: inline-block; background: #3e63dd; color: #fff; font-size: 22rpx; padding: 6rpx 20rpx; border-radius: 999rpx; }
+.hero { background: linear-gradient(135deg,#ffe8cc,#ffd6e7); border-radius: 32rpx; padding: 40rpx; margin-bottom: 28rpx; }
+.hero-tag { display: inline-block; background: #e93d82; color: #fff; font-size: 22rpx; padding: 6rpx 20rpx; border-radius: 999rpx; }
 .hero-title { font-size: 48rpx; font-weight: 700; margin-top: 20rpx; }
 .hero-sub { color: #666; margin-top: 10rpx; }
-.hero-btn { display: inline-block; background: #3e63dd; color: #fff; padding: 18rpx 40rpx; border-radius: 999rpx; margin-top: 28rpx; font-weight: 600; }
+.hero-btn { display: inline-block; background: #e93d82; color: #fff; padding: 18rpx 40rpx; box-shadow: 0 8rpx 24rpx rgba(233,61,130,.35); border-radius: 999rpx; margin-top: 28rpx; font-weight: 600; }
 .duo { display: flex; gap: 24rpx; margin-bottom: 40rpx; }
 .card { flex: 1; border-radius: 28rpx; padding: 32rpx; background: #fff; }
-.card.green { background: #e6f4ea; }
-.card.purple { background: #f3e8ff; }
+.card.green { background: #e6f4ea; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); }
+.card.purple { background: #f3e8ff; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); }
 .card-tag { font-size: 22rpx; font-weight: 700; color: #30a46c; }
 .card.purple .card-tag { color: #8e4ec6; }
 .card-title { font-size: 36rpx; font-weight: 700; margin-top: 14rpx; }
@@ -22,7 +22,7 @@
 .section-title { font-size: 38rpx; font-weight: 700; }
 .more { color: #999; font-size: 26rpx; }
 .rec-row { white-space: nowrap; }
-.rec-card { display: inline-block; width: 240rpx; background: #fff; border-radius: 24rpx; padding: 20rpx; margin-right: 20rpx; vertical-align: top; }
+.rec-card { display: inline-block; width: 240rpx; background: #fff; border-radius: 24rpx; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); padding: 20rpx; margin-right: 20rpx; vertical-align: top; }
 .rec-cover { height: 180rpx; border-radius: 16rpx; background: linear-gradient(135deg,#ffe8cc,#ffd6e7); text-align: center; line-height: 180rpx; color: #b25f00; font-weight: 600; }
 .rec-name { font-weight: 600; margin-top: 16rpx; white-space: normal; }
 .rec-meta { color: #999; font-size: 24rpx; margin-top: 6rpx; }
