@@ -153,8 +153,16 @@ async def api_shops_around(longitude: float, latitude: float,
 @app.get("/api/patterns/{pattern_id}/preview")
 def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
     """种子图纸像素预览网格（程序生成，确定性）。"""
+    from app.tools.colors import load_palette
     from app.tools.preview import preview_grid
+    from app.tools.seed_art import seed_grid
 
+    grid = seed_grid(pattern_id)
+    if grid:
+        palette = load_palette()
+        hex_grid = [[palette[code]["hex"] if code else None for code in row]
+                    for row in grid]
+        return {"id": pattern_id, "grid": hex_grid, "codes": grid}
     return {"id": pattern_id, "grid": preview_grid(pattern_id, category)}
 
 

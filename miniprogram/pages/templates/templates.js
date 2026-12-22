@@ -33,6 +33,33 @@ Page({
     });
   },
   goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
+  onMake(e) {
+    const item = this.data.items[e.currentTarget.dataset.index];
+    wx.request({
+      url: app.globalData.apiBase + "/api/patterns/" + item.id + "/preview",
+      data: { category: item.category },
+      success: (res) => {
+        const codes = res.data.codes || [];
+        const counts = {};
+        codes.forEach((row) => row.forEach((c) => { if (c) counts[c] = (counts[c] || 0) + 1; }));
+        const hexByCode = {};
+        codes.forEach((row, r) => row.forEach((c, col) => {
+          if (c) hexByCode[c] = res.data.grid[r][col];
+        }));
+        const usage = Object.entries(counts).map(([code, count]) => ({
+          code, count, packs: Math.ceil(count / 1000), hex: hexByCode[code],
+        }));
+        wx.request({
+          url: app.globalData.apiBase + "/api/works", method: "POST",
+          data: { kind: "work", title: item.name, payload: {
+            size: codes.length, grid: codes, usage,
+            total_beads: usage.reduce((s, u) => s + u.count, 0), color_count: usage.length,
+          } },
+          success: (r) => wx.navigateTo({ url: "/pages/work-detail/work-detail?id=" + r.data.id }),
+        });
+      },
+    });
+  },
   onFavorite(e) {
     const item = this.data.items[e.currentTarget.dataset.index];
     wx.request({

@@ -16,7 +16,7 @@
       <view class="name">{{item.name}}</view>
       <view class="meta">{{item.difficulty}} · {{item.size}}×{{item.size}} · {{item.colors}}色</view>
       <view class="desc">{{item.description}}</view>
-      <view class="actions"><button class="same" bindtap="goPattern">做同款</button><button class="fav" bindtap="onFavorite" data-index="{{index}}">收藏</button></view>
+      <view class="actions"><button class="same" bindtap="onMake" data-index="{{index}}">照着拼</button><button class="fav" bindtap="onFavorite" data-index="{{index}}">收藏</button></view>
     </view>
   </view>
 </view>
