@@ -60,39 +60,55 @@ def _summarize_shops(raw: str, limit: int = 5) -> str:
 
 
 async def search_shops_structured(city: str, keyword: str = "拼豆",
-                                  limit: int = 20) -> list[dict]:
-    """结构化店铺列表（地图标记用）：名称、地址、经纬度（GCJ-02）。"""
+                                  limit: int = 10) -> list[dict]:
+    """结构化店铺列表（地图标记用）。
+
+    高德关键词搜索只返回 id/name/address/typecode/photo，没有坐标；
+    坐标要再调 maps_search_detail 按 id 查。同一 MCP 会话内批量查，
+    避免反复建连。
+    """
     import json
+
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
 
     if not settings.amap_maps_api_key:
         return []
-    raw = await _call_amap_tool(
-        "maps_text_search", {"keywords": keyword, "city": city})
+    url = f"{AMAP_MCP_URL}?key={settings.amap_maps_api_key}"
     shops = []
-    pois = []
-    try:
-        data = json.loads(raw)
-        if isinstance(data, dict) and isinstance(data.get("data"), str):
-            data = json.loads(data["data"])
-        if isinstance(data, dict):
-            pois = data.get("pois") or data.get("results") or data.get("items") or []
-        elif isinstance(data, list):
-            pois = data
+    async with streamable_http_client(url) as (read, write), \
+            ClientSession(read, write) as session:
+        await session.initialize()
+        result = await session.call_tool(
+            "maps_text_search", {"keywords": keyword, "city": city})
+        raw = "\n".join(c.text for c in result.content if getattr(c, "text", None))
+        try:
+            pois = json.loads(raw).get("pois") or []
+        except json.JSONDecodeError:
+            pois = []
         for poi in pois[:limit]:
-            loc = poi.get("location") or poi.get("lnglat") or ""
-            if not loc and poi.get("longitude") and poi.get("latitude"):
-                loc = f"{poi['longitude']},{poi['latitude']}"
-            if "," not in loc:
+            detail_raw = ""
+            if poi.get("id"):
+                detail = await session.call_tool(
+                    "maps_search_detail", {"id": poi["id"]})
+                detail_raw = "\n".join(
+                    c.text for c in detail.content if getattr(c, "text", None))
+            lng = lat = None
+            try:
+                d = json.loads(detail_raw)
+                loc = d.get("location") or (d.get("poi") or {}).get("location") or ""
+                if "," in loc:
+                    lng_s, lat_s = loc.split(",", 1)
+                    lng, lat = float(lng_s), float(lat_s)
+            except (json.JSONDecodeError, AttributeError, ValueError):
+                pass
+            if lng is None:  # 详情格式未知时记录一次，方便定位
+                import logging
+
+                logging.getLogger("pindou.agent").warning(
+                    "shop detail no location, raw head: %s", detail_raw[:300])
                 continue
-            lng, lat = loc.split(",", 1)
             shops.append({"name": poi.get("name", ""),
                           "address": poi.get("address", ""),
-                          "longitude": float(lng), "latitude": float(lat)})
-    except (json.JSONDecodeError, AttributeError, ValueError):
-        pass
-    if not shops:  # 解析失败时把原始返回打进日志，方便定位格式
-        import logging
-
-        logging.getLogger("pindou.agent").warning(
-            "shops parse empty, poi keys: %s", list(pois[0].keys()) if pois else raw[:200])
+                          "longitude": lng, "latitude": lat})
     return shops
