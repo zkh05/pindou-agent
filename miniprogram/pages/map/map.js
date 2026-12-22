@@ -32,6 +32,13 @@ Page({
       title: s.name, width: 28, height: 36,
       callout: { content: s.name, display: "BYCLICK", padding: 8, borderRadius: 8 },
     }));
+    if (this.data.tapPoint) {
+      markers.push({
+        id: 999, longitude: this.data.tapPoint.longitude, latitude: this.data.tapPoint.latitude,
+        width: 36, height: 36,
+        callout: { content: "你点的位置", display: "ALWAYS", padding: 8, borderRadius: 8, bgColor: "#e93d82", color: "#ffffff" },
+      });
+    }
     this.setData({ shops, markers, loading: false });
   },
   loadShops() {
@@ -51,9 +58,9 @@ Page({
   },
   onMarkerTap(e) { this.setData({ active: e.detail.markerId }); },
   onMapTap(e) {
-    // 点地图任意位置：以该点为中心周边搜拼豆店
+    // 点地图任意位置：放一个醒目标记，以该点为中心周边搜拼豆店
     const { longitude, latitude } = e.detail;
-    this.setData({ longitude, latitude, active: -1 });
+    this.setData({ longitude, latitude, active: -1, tapPoint: { longitude, latitude } });
     this.loadAround(longitude, latitude);
   },
 });

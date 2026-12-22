@@ -72,7 +72,7 @@ def _summarize_shops(raw: str, limit: int = 5) -> str:
 
 
 async def search_shops_structured(city: str, keyword: str = "拼豆",
-                                  limit: int = 10) -> list[dict]:
+                                  limit: int = 6) -> list[dict]:
     """结构化店铺列表（地图标记用）。
 
     高德关键词搜索只返回 id/name/address/typecode/photo，没有坐标；
@@ -101,13 +101,17 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
             pois = json.loads(raw).get("pois") or []
         except json.JSONDecodeError:
             pois = []
-        for poi in pois[:limit]:
-            detail_raw = ""
-            if poi.get("id"):
-                detail = await session.call_tool(
-                    "maps_search_detail", {"id": poi["id"]})
-                detail_raw = "\n".join(
-                    c.text for c in detail.content if getattr(c, "text", None))
+        import asyncio
+
+        async def fetch_detail(poi):
+            if not poi.get("id"):
+                return poi, ""
+            detail = await session.call_tool("maps_search_detail", {"id": poi["id"]})
+            return poi, "\n".join(
+                c.text for c in detail.content if getattr(c, "text", None))
+
+        for poi, detail_raw in await asyncio.gather(
+                *[fetch_detail(p) for p in pois[:limit]]):
             lng = lat = None
             try:
                 d = json.loads(detail_raw)
@@ -132,7 +136,7 @@ async def search_shops_structured(city: str, keyword: str = "拼豆",
 
 async def search_shops_around(longitude: float, latitude: float,
                               keyword: str = "拼豆", radius: int = 5000,
-                              limit: int = 10) -> list[dict]:
+                              limit: int = 6) -> list[dict]:
     """按用户坐标周边搜索拼豆店（maps_around_search），补坐标同上。"""
     import json
 

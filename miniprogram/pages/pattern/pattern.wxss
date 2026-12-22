@@ -1,6 +1,6 @@
 .page { padding: 28rpx; }
-.sizes { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
-.size { background: #fff; padding: 14rpx 28rpx; border-radius: 999rpx; font-size: 26rpx; color: #8a6d5c; }
+.sizes { display: flex; flex-wrap: wrap; gap: 14rpx; margin-bottom: 18rpx; }
+.size { background: #fff; padding: 14rpx 26rpx; border-radius: 999rpx; font-size: 26rpx; color: #8a6d5c; white-space: nowrap; }
 .size.on { background: #e93d82; color: #fff; }
 .pick { background: #e93d82; color: #fff; border-radius: 999rpx; box-shadow: 0 8rpx 24rpx rgba(233,61,130,.35); }
 .tip { text-align: center; color: #b8a89f; margin-top: 40rpx; }
