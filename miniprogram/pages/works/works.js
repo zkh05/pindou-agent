@@ -6,7 +6,7 @@ Page({
       url: app.globalData.apiBase + "/api/works",
       data: { kind: "work" },
       success: (res) => {
-        const works = (res.data || []).map((w) => {
+        const works = (res.data || []).filter((w) => ((w.payload || {}).grid || []).length).map((w) => {
           const hexByCode = {};
           ((w.payload || {}).usage || []).forEach((u) => { hexByCode[u.code] = u.hex; });
           const cells = [];
