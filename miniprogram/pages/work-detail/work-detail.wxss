@@ -12,3 +12,10 @@
 .usage-title { font-weight: 600; margin: 32rpx 0 16rpx; }
 .usage-row { display: flex; align-items: center; gap: 16rpx; padding: 10rpx 0; font-size: 27rpx; }
 .swatch { width: 36rpx; height: 36rpx; border-radius: 10rpx; border: 2rpx solid #f0e2d4; }
+.zoom-btns { display: flex; gap: 14rpx; margin-bottom: 16rpx; }
+.mini.light { background: #fff; color: #3d2c29; }
+.mask { position: fixed; inset: 0; background: rgba(61,44,41,.45); backdrop-filter: blur(6rpx); display: flex; align-items: center; justify-content: center; z-index: 99; }
+.dialog { width: 560rpx; background: #fff; border-radius: 32rpx; padding: 40rpx; box-sizing: border-box; }
+.dialog-title { font-weight: 700; font-size: 34rpx; margin-bottom: 28rpx; }
+.dialog-input { background: #fff3e4; border-radius: 16rpx; padding: 24rpx; margin-bottom: 32rpx; }
+.dialog-btns { display: flex; gap: 16rpx; justify-content: flex-end; }

@@ -1,8 +1,23 @@
 <view class="page">
   <view class="title-row">
-    <input class="title" value="{{title}}" bindinput="onTitle" />
-    <button class="mini" bindtap="onRename">改名</button>
+    <view class="title">{{title}}</view>
+    <button class="mini" bindtap="openRename">改名</button>
     <button class="mini danger" bindtap="onDelete">删除</button>
+  </view>
+  <view class="zoom-btns">
+    <button class="mini light" bindtap="zoomOut">缩小</button>
+    <button class="mini light" bindtap="zoomIn">放大</button>
+    <button class="mini light" bindtap="zoomReset">还原</button>
+  </view>
+  <view wx:if="{{showRename}}" class="mask" bindtap="closeRename">
+    <view class="dialog" catchtap="noop">
+      <view class="dialog-title">修改作品名</view>
+      <input class="dialog-input" value="{{draftTitle}}" bindinput="onDraft" placeholder="输入新名称" focus />
+      <view class="dialog-btns">
+        <button class="mini light" bindtap="closeRename">取消</button>
+        <button class="mini" bindtap="onRename">确定</button>
+      </view>
+    </view>
   </view>
   <view class="sub">{{payload.size}}×{{payload.size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放拖动查看</view>
   <movable-area class="zoom-area">
