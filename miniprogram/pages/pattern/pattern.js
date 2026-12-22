@@ -1,8 +1,9 @@
 const app = getApp();
 
 Page({
-  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, coords: [] },
+  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, coords: [], maxColors: 48 },
   onSize(e) { this.setData({ size: Number(e.currentTarget.dataset.size) }); },
+  onColors(e) { this.setData({ maxColors: Number(e.currentTarget.dataset.n) }); },
   onToggleCode() { this.setData({ showCode: !this.data.showCode }); },
   onMirror() { this.setData({ mirror: !this.data.mirror }); },
   onFillBg() { this.setData({ fillBg: !this.data.fillBg }); },
@@ -27,7 +28,7 @@ Page({
     wx.uploadFile({
       url: app.globalData.apiBase + "/api/pattern",
       filePath, name: "file",
-      formData: { size: this.data.size, max_colors: 56, mirror: this.data.mirror, fill_background: this.data.fillBg },
+      formData: { size: this.data.size, max_colors: this.data.maxColors, mirror: this.data.mirror, fill_background: this.data.fillBg },
       success: (res) => {
         const result = JSON.parse(res.data);
         const hexByCode = {};

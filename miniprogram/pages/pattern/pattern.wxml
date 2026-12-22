@@ -6,6 +6,12 @@
     <view class="size {{mirror?'on':''}}" bindtap="onMirror">镜像</view>
     <view class="size {{fillBg?'on':''}}" bindtap="onFillBg">填背景</view>
   </view>
+  <view class="sizes">
+    <view class="size {{maxColors===24?'on':''}}" bindtap="onColors" data-n="24">24色套装</view>
+    <view class="size {{maxColors===36?'on':''}}" bindtap="onColors" data-n="36">36色</view>
+    <view class="size {{maxColors===48?'on':''}}" bindtap="onColors" data-n="48">48色</view>
+    <view class="size {{maxColors===64?'on':''}}" bindtap="onColors" data-n="64">64色</view>
+  </view>
   <button class="pick" bindtap="onPick">选择图片生成图纸</button>
   <view wx:if="{{loading}}" class="tip">生成中…</view>
   <view wx:if="{{result}}" class="result">
