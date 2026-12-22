@@ -66,11 +66,13 @@ def api_nearest(hex_color: str) -> list[dict]:
 
 @app.post("/api/pattern")
 async def api_pattern(file: UploadFile = File(...), size: int = 29,
-                      max_colors: int = 24) -> dict:
+                      max_colors: int = 24, mirror: bool = False,
+                      fill_background: bool = True) -> dict:
     """上传图片生成图纸：网格色号 + 用量 + 采购清单。"""
     data = await file.read()
     try:
-        return image_to_pattern(data, size=size, max_colors=max_colors)
+        return image_to_pattern(data, size=size, max_colors=max_colors,
+                                mirror=mirror, fill_background=fill_background)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
     except Exception as e:

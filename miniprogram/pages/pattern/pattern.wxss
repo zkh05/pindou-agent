@@ -13,3 +13,5 @@
 .usage-title { font-weight: 600; margin: 32rpx 0 16rpx; }
 .usage-row { display: flex; align-items: center; gap: 16rpx; padding: 10rpx 0; font-size: 27rpx; }
 .swatch { width: 36rpx; height: 36rpx; border-radius: 10rpx; border: 2rpx solid #f0e2d4; }
+.coords { display: flex; }
+.coord { font-size: 16rpx; color: #c4b2a8; text-align: center; }
