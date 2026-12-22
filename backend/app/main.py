@@ -134,3 +134,29 @@ def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
     from app.tools.preview import preview_grid
 
     return {"id": pattern_id, "grid": preview_grid(pattern_id, category)}
+
+
+class MemoryRequest(BaseModel):
+    user_id: str = "default"
+    content: str
+
+
+@app.post("/api/memories")
+def api_add_memory(req: MemoryRequest) -> dict:
+    from app.agent.memory import add_memory
+
+    return {"id": add_memory(req.user_id, req.content)}
+
+
+@app.get("/api/memories")
+def api_list_memories(user_id: str = "default") -> list[dict]:
+    from app.agent.memory import list_memories
+
+    return list_memories(user_id)
+
+
+@app.delete("/api/memories/{memory_id}")
+def api_delete_memory(memory_id: int, user_id: str = "default") -> dict:
+    from app.agent.memory import delete_memory
+
+    return {"deleted": delete_memory(user_id, memory_id)}

@@ -34,7 +34,10 @@ def build_graph():
     def agent_node(state: MessagesState) -> dict:
         # 历史裁剪：只带最近 N 条给模型，控制 token 成本与上下文长度。
         history = state["messages"][-settings.session_history_limit:]
-        messages = [SystemMessage(content=SYSTEM_PROMPT), *history]
+        from app.agent.memory import memory_prompt
+
+        prompt = SYSTEM_PROMPT + memory_prompt("default")
+        messages = [SystemMessage(content=prompt), *history]
         return {"messages": [llm.invoke(messages)]}
 
     graph = StateGraph(MessagesState)
