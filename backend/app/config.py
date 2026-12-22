@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     qdrant_path: str = "qdrant_data"
     # 重排模型：none=不重排，bge=本地 bge-reranker-base 交叉编码器
     rerank_model: str = "none"
+    # 高德地图 MCP：Web 服务类型 Key，只放本地 .env
+    amap_maps_api_key: str = ""
 
 
 settings = Settings()

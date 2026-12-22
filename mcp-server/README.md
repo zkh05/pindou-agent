@@ -23,7 +23,7 @@ python mcp-server/server.py   # stdio 传输，stdout 是协议通道，日志�
 {
   "mcpServers": {
     "pindou-agent": {
-      "command": "python",
+      "command": "D:/Muse/pindou-agent/backend/.venv/Scripts/python.exe",
       "args": ["D:/Muse/pindou-agent/mcp-server/server.py"]
     }
   }

@@ -74,5 +74,19 @@ def search_bead_patterns(query: str) -> str:
         f"{h['colors']}色）：{h['description']}" for h in hits)
 
 
+@tool
+async def find_nearby_pindou_shops(city: str) -> str:
+    """查询某城市的拼豆店/手工店。用户问"附近/XX市有没有拼豆店"时使用，
+    通过高德地图 MCP 搜索真实 POI，不要编造店铺。
+
+    Args:
+        city: 城市名，如"北京"、"成都"。用户没说城市时先询问。
+    """
+    from app.agent.amap_mcp import find_nearby_shops
+
+    return await find_nearby_shops(city)
+
+
 ALL_TOOLS = [lookup_bead_color, find_nearest_bead_color,
-             search_pindou_knowledge, search_bead_patterns]
+             search_pindou_knowledge, search_bead_patterns,
+             find_nearby_pindou_shops]

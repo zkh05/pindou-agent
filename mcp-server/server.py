@@ -8,10 +8,15 @@
 注意：stdio 模式下 stdout 是协议通道，日志只能打到 stderr。
 """
 
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+_BACKEND = Path(__file__).resolve().parents[1] / "backend"
+sys.path.insert(0, str(_BACKEND))
+# 切到 backend 目录：.env 与 qdrant_data 是相对路径，MCP 客户端从别的
+# 目录启动时，检索工具会找不到向量库并误报未入库。
+os.chdir(_BACKEND)
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 
