@@ -9,17 +9,54 @@ const PALETTE = [
   { code: "H4", hex: "#8D6E63" }, { code: "D5", hex: "#7CC4FF" },
 ];
 Page({
-  data: { palette: PALETTE, current: "H7", cells: [] },
+  data: { palette: PALETTE, current: "H7", cells: [], tool: "brush", history: [] },
   onLoad() { this.onClear(); },
   onClear() {
     const cells = Array.from({ length: SIZE * SIZE }, (_, i) => ({ id: i, code: "", hex: "#ffffff" }));
     this.setData({ cells });
   },
-  onColor(e) { this.setData({ current: e.currentTarget.dataset.code }); },
-  onCell(e) { this.paint(e.currentTarget.dataset.index); },
+  onColor(e) { this.setData({ current: e.currentTarget.dataset.code, tool: "brush" }); },
+  onTool(e) { this.setData({ tool: e.currentTarget.dataset.tool }); },
+  snapshot() {
+    const history = [...this.data.history.slice(-29), JSON.stringify(this.data.cells)];
+    this.setData({ history });
+  },
+  onUndo() {
+    const history = [...this.data.history];
+    const last = history.pop();
+    if (last) this.setData({ cells: JSON.parse(last), history });
+  },
+  onCell(e) {
+    const index = e.currentTarget.dataset.index;
+    if (this.data.tool === "picker") {
+      this.setData({ current: this.data.cells[index].code, tool: "brush" });
+      return;
+    }
+    this.snapshot();
+    if (this.data.tool === "fill") this.fill(index);
+    else this.paint(index);
+  },
   paint(index) {
     const color = PALETTE.find((c) => c.code === this.data.current);
     this.setData({ [`cells[${index}]`]: { id: index, code: this.data.current, hex: color ? color.hex : "#ffffff" } });
+  },
+  fill(index) {
+    const target = this.data.cells[index].code;
+    if (target === this.data.current) return;
+    const cells = [...this.data.cells];
+    const color = PALETTE.find((c) => c.code === this.data.current);
+    const stack = [index];
+    while (stack.length) {
+      const i = stack.pop();
+      if (cells[i].code !== target) continue;
+      cells[i] = { id: i, code: this.data.current, hex: color ? color.hex : "#ffffff" };
+      const x = i % SIZE, y = Math.floor(i / SIZE);
+      if (x > 0) stack.push(i - 1);
+      if (x < SIZE - 1) stack.push(i + 1);
+      if (y > 0) stack.push(i - SIZE);
+      if (y < SIZE - 1) stack.push(i + SIZE);
+    }
+    this.setData({ cells });
   },
   onSave() {
     const grid = [];

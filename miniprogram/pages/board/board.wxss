@@ -8,3 +8,6 @@
 .actions { display: flex; gap: 16rpx; margin-top: 28rpx; }
 .btn { flex: 1; background: #fff; border-radius: 999rpx; color: #3d2c29; }
 .btn.primary { background: #e93d82; color: #fff; }
+.tools { display: flex; gap: 14rpx; margin-bottom: 20rpx; }
+.tool { background: #fff; padding: 14rpx 30rpx; border-radius: 999rpx; font-size: 26rpx; color: #8a6d5c; }
+.tool.on { background: #e93d82; color: #fff; }

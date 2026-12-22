@@ -3,6 +3,12 @@
     <view wx:for="{{palette}}" wx:key="code" class="color {{current===item.code?'on':''}}" style="background: {{item.hex}};" bindtap="onColor" data-code="{{item.code}}"></view>
     <view class="color eraser {{current===''?'on':''}}" bindtap="onColor" data-code="">橡皮</view>
   </view>
+  <view class="tools">
+    <view class="tool {{tool==='brush'?'on':''}}" bindtap="onTool" data-tool="brush">画笔</view>
+    <view class="tool {{tool==='fill'?'on':''}}" bindtap="onTool" data-tool="fill">填充</view>
+    <view class="tool {{tool==='picker'?'on':''}}" bindtap="onTool" data-tool="picker">取色</view>
+    <view class="tool" bindtap="onUndo">撤销</view>
+  </view>
   <view class="grid" bindtouchmove="onPaint">
     <view wx:for="{{cells}}" wx:key="id" class="cell" style="background: {{item.hex}};" bindtap="onCell" data-index="{{index}}"></view>
   </view>
