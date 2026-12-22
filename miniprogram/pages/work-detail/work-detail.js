@@ -1,6 +1,6 @@
 const app = getApp();
 Page({
-  data: { id: 0, title: "", draftTitle: "", showRename: false, payload: {}, cells: [], cellW: 2, scale: 1 },
+  data: { id: 0, title: "", draftTitle: "", showRename: false, payload: {}, cells: [], cellW: 2, scale: 1, coords: [] },
   onLoad(options) {
     this.setData({ id: Number(options.id) });
     wx.request({
@@ -13,7 +13,7 @@ Page({
         (payload.grid || []).forEach((row) => row.forEach((code) => cells.push({
           id: cells.length, code: code || "", hex: code ? hexByCode[code] : "#ffffff",
         })));
-        this.setData({ title: res.data.title, payload, cells, cellW: 100 / (payload.size || 52) });
+        this.setData({ title: res.data.title, payload, cells, coords: Array.from({length: payload.size || 52}, (_, i) => i + 1), cellW: 100 / (payload.size || 52) });
       },
     });
   },

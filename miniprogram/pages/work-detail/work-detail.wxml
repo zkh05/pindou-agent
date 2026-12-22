@@ -20,6 +20,8 @@
     </view>
   </view>
   <view class="sub">{{payload.size}}×{{payload.size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放拖动查看</view>
+  <view class="board">
+    <view class="ruler-x"><view wx:for="{{coords}}" wx:key="*this" class="ruler-num" style="width: {{cellW}}%;">{{item}}</view></view>
   <movable-area class="zoom-area">
     <movable-view class="zoom-view" direction="all" scale scale-min="1" scale-max="6" scale-value="{{scale}}">
       <view class="grid">
@@ -29,6 +31,8 @@
       </view>
     </movable-view>
   </movable-area>
+    <view class="ruler-x"><view wx:for="{{coords}}" wx:key="*this" class="ruler-num" style="width: {{cellW}}%;">{{item}}</view></view>
+  </view>
   <view class="usage-title">材料清单</view>
   <view wx:for="{{payload.usage}}" wx:key="code" class="usage-row">
     <view class="swatch" style="background: {{item.hex}};"></view>
