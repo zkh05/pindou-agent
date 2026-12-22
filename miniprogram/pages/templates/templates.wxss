@@ -9,7 +9,7 @@
 .grid { display: flex; flex-wrap: wrap; gap: 24rpx; }
 .card { width: calc(50% - 12rpx); background: #fff; border-radius: 24rpx; padding: 20rpx; box-sizing: border-box; }
 .cover { height: 200rpx; border-radius: 16rpx; background: #fff8ee; display: flex; flex-wrap: wrap; padding: 14rpx; box-sizing: border-box; }
-.px { width: 6.66%; height: 6.66%; border-radius: 2rpx; }
+.px { width: 6.25%; height: 6.25%; border-radius: 2rpx; }
 .name { font-weight: 700; margin-top: 16rpx; }
 .meta { color: #999; font-size: 24rpx; margin-top: 6rpx; }
 .desc { color: #666; font-size: 24rpx; margin-top: 8rpx; }
