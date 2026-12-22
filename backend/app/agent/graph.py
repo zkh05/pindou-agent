@@ -104,8 +104,8 @@ def chat(message: str, session_id: str | None = None) -> dict:
     except Exception as exc:  # 生命周期收尾：分类错误，不把堆栈抛给用户
         duration_ms = round((time.perf_counter() - started) * 1000)
         error_type, reply, retryable = _classify_error(exc)
-        logger.warning("request=%s status=error type=%s duration_ms=%s",
-                       request_id, error_type, duration_ms)
+        logger.exception("request=%s status=error type=%s duration_ms=%s",
+                         request_id, error_type, duration_ms)
         return {"reply": reply, "tool_calls": [], "request_id": request_id,
                 "duration_ms": duration_ms, "status": "error",
                 "error_type": error_type, "retryable": retryable}
