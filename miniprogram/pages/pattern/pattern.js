@@ -1,7 +1,7 @@
 const app = getApp();
 
 Page({
-  data: { loading: false, result: null, cells: [], size: 50, showCode: true },
+  data: { loading: false, result: null, cells: [], size: 52, showCode: true },
   onSize(e) { this.setData({ size: Number(e.currentTarget.dataset.size) }); },
   onToggleCode() { this.setData({ showCode: !this.data.showCode }); },
   saveWork() {

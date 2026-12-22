@@ -1,7 +1,7 @@
 <view class="page">
   <view class="sizes">
     <view class="size {{size===29?'on':''}}" bindtap="onSize" data-size="29">29×29</view>
-    <view class="size {{size===50?'on':''}}" bindtap="onSize" data-size="50">50×50</view>
+    <view class="size {{size===50?'on':''}}" bindtap="onSize" data-size="52">52×52</view>
     <view class="size {{showCode?'on':''}}" bindtap="onToggleCode">显示色号</view>
   </view>
   <button class="pick" bindtap="onPick">选择图片生成图纸</button>
