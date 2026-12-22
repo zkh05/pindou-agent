@@ -1,7 +1,7 @@
 const app = getApp();
 
 Page({
-  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, coords: [], maxColors: 48 },
+  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, coords: [], maxColors: 48, view: "pattern", originalPath: "" },
   onSize(e) { this.setData({ size: Number(e.currentTarget.dataset.size) }); },
   onColors(e) { this.setData({ maxColors: Number(e.currentTarget.dataset.n) }); },
   onToggleCode() { this.setData({ showCode: !this.data.showCode }); },
@@ -49,10 +49,11 @@ Page({
       });
     });
   },
+  onView(e) { this.setData({ view: e.currentTarget.dataset.view }); },
   onPick() {
     wx.chooseMedia({
       count: 1, mediaType: ["image"],
-      success: (res) => this.upload(res.tempFiles[0].tempFilePath),
+      success: (res) => { this.setData({ originalPath: res.tempFiles[0].tempFilePath }); this.upload(res.tempFiles[0].tempFilePath); },
     });
   },
   upload(filePath) {

@@ -16,11 +16,19 @@
   <view wx:if="{{loading}}" class="tip">生成中…</view>
   <view wx:if="{{result}}" class="result">
     <view class="summary">{{result.size}}×{{result.size}} · {{result.total_beads}} 颗 · {{result.color_count}} 种颜色</view>
+    <view class="sizes">
+      <view class="size {{view==='original'?'on':''}}" bindtap="onView" data-view="original">原图</view>
+      <view class="size {{view==='effect'?'on':''}}" bindtap="onView" data-view="effect">效果图</view>
+      <view class="size {{view==='pattern'?'on':''}}" bindtap="onView" data-view="pattern">图纸</view>
+    </view>
+    <image wx:if="{{view==='original'}}" src="{{originalPath}}" mode="aspectFit" class="original" />
+    <view wx:if="{{view!=='original'}}">
     <view class="coords"><view wx:for="{{coords}}" wx:key="*this" class="coord" style="width: {{cellW}}%;">{{item % 5 === 0 ? item : ''}}</view></view>
     <view class="grid">
       <view wx:for="{{cells}}" wx:key="id" class="cell" style="background: {{item.hex}}; width: {{cellW}}%; height: {{cellW}}%;">
-        <text wx:if="{{showCode}}" class="code">{{item.code}}</text>
+        <text wx:if="{{showCode && view==='pattern'}}" class="code">{{item.code}}</text>
       </view>
+    </view>
     </view>
     <button class="save" bindtap="saveWork">保存为我的作品</button>
     <button class="save export" bindtap="exportImage">导出图纸图片</button>
