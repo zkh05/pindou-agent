@@ -41,6 +41,21 @@ class MockChatModel(BaseChatModel):
                 if m:
                     reply = f"你刚才问的是 {m.group(1).upper()}（mock 模式从会话历史中回忆）。"
                     return ChatResult(generations=[ChatGeneration(message=AIMessage(content=reply))])
+        # 知识/图纸/店铺意图（mock 规则，真实模型靠工具 docstring 判断）
+        if any(k in text for k in ("熨", "烫", "保存", "品牌", "选购", "新手入门", "胶带")):
+            call = {"name": "search_pindou_knowledge", "args": {"query": text},
+                    "id": uuid.uuid4().hex, "type": "tool_call"}
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(content="", tool_calls=[call]))])
+        if any(k in text for k in ("图纸", "图案", "推荐")):
+            call = {"name": "search_bead_patterns", "args": {"query": text},
+                    "id": uuid.uuid4().hex, "type": "tool_call"}
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(content="", tool_calls=[call]))])
+        city_match = re.search(r"([\u4e00-\u9fff]{2,4}?)(?:有|哪里|附近).*?(?:拼豆店|手工店)", text)
+        if city_match or "拼豆店" in text:
+            city = city_match.group(1) if city_match else ""
+            call = {"name": "find_nearby_pindou_shops", "args": {"city": city},
+                    "id": uuid.uuid4().hex, "type": "tool_call"}
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(content="", tool_calls=[call]))])
         hex_match = _HEX_RE.search(text)
         code_match = _CODE_RE.search(text)
         if hex_match:

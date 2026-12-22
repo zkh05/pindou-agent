@@ -25,8 +25,8 @@ def main() -> int:
         if case["expected_tool"] is None:
             ok = not calls
         else:
-            ok = bool(calls) and calls[0]["name"] == case["expected_tool"] \
-                and calls[0]["args"] == case["expected_args"]
+            ok = bool(calls) and calls[0]["name"] == case["expected_tool"] and (
+                case["expected_args"] is None or calls[0]["args"] == case["expected_args"])
         passed += ok
         print(f"{'PASS' if ok else 'FAIL'}  {case['input']}  -> {calls}")
     print(f"\n{passed}/{len(cases)} 通过，准确率 {passed / len(cases):.0%}")

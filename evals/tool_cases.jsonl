@@ -6,3 +6,19 @@
 {"input": "我想拼 #00AAFF 这个颜色，选哪个色号", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#00AAFF"}}
 {"input": "你好", "expected_tool": null, "expected_args": null}
 {"input": "拼豆难吗", "expected_tool": null, "expected_args": null}
+{"input": "C18 是什么颜色", "expected_tool": "lookup_bead_color", "expected_args": {"code": "C18"}}
+{"input": "查一下 e5 色号", "expected_tool": "lookup_bead_color", "expected_args": {"code": "E5"}}
+{"input": "#123456 最接近哪个色号", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#123456"}}
+{"input": "熨斗开多少度合适", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "没有熨斗能做拼豆吗", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "胶带法怎么用", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "拼豆怎么保存不变色", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "MARD 和 COCO 品牌哪个好", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "新手入门要买什么", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "推荐一个适合新手的动物图案", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "有没有圣诞主题的图纸", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "送女朋友什么图案好，推荐一下", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "南昌有没有拼豆店", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "南昌"}}
+{"input": "北京哪里有手工店", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "北京"}}
+{"input": "谢谢你", "expected_tool": null, "expected_args": null}
+{"input": "今天天气怎么样", "expected_tool": null, "expected_args": null}
