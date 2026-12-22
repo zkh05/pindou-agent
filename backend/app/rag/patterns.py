@@ -8,7 +8,7 @@
 import json
 from pathlib import Path
 
-from app.rag.embedder import get_embedder
+from app.rag.embedder import embed_query, get_embedder
 from app.rag.store import _bm25_scores, _get_client
 
 COLLECTION = "pindou_patterns"
@@ -45,7 +45,7 @@ def search_patterns(query: str, top_k: int = 5, category: str | None = None,
     client = _get_client()
     if not client.collection_exists(COLLECTION):
         return []
-    vector = get_embedder().embed([query])[0]
+    vector = embed_query(query)
     hits = client.query_points(COLLECTION, query=vector, limit=50).points
     results = []
     for h in hits:

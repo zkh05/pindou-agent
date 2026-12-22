@@ -13,7 +13,7 @@ from pathlib import Path
 
 from app.config import settings
 from app.rag.chunking import STRATEGIES, Chunk
-from app.rag.embedder import get_embedder
+from app.rag.embedder import embed_query, get_embedder
 
 COLLECTION = "pindou_knowledge"
 _client = None
@@ -85,7 +85,7 @@ def search(query: str, top_k: int = 3, hybrid: bool = True,
     client = _get_client()
     if not client.collection_exists(COLLECTION):
         return []
-    vector = get_embedder().embed([query])[0]
+    vector = embed_query(query)
     hits = client.query_points(COLLECTION, query=vector,
                                limit=max(top_k * 4, 10)).points
     results = [{"text": h.payload["text"], "source": h.payload["source"],

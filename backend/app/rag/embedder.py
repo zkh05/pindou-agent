@@ -44,6 +44,16 @@ class BgeM3Embedder:
 
 
 _embedder = None
+_query_cache: dict[str, list[float]] = {}
+
+
+def embed_query(text: str) -> list[float]:
+    """单条查询向量化带缓存：相同问题不重复算 embedding。"""
+    if text not in _query_cache:
+        if len(_query_cache) > 512:
+            _query_cache.clear()
+        _query_cache[text] = get_embedder().embed([text])[0]
+    return _query_cache[text]
 
 
 def get_embedder():

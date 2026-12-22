@@ -14,6 +14,22 @@ from app.tools.pattern import image_to_pattern
 app = FastAPI(title="pindou-agent", description="拼豆智能助手 Agent 后端")
 
 
+@app.on_event("startup")
+def _prewarm() -> None:
+    """启动时后台预热 embedding 模型，避免首次检索冷启动几十秒。"""
+    import threading
+
+    def load() -> None:
+        try:
+            from app.rag.embedder import embed_query
+
+            embed_query("预热")
+        except Exception:
+            pass
+
+    threading.Thread(target=load, daemon=True).start()
+
+
 class ChatRequest(BaseModel):
     message: str
     session_id: str | None = None  # 传同一 session_id 即多轮对话（短期记忆）
