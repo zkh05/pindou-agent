@@ -23,7 +23,7 @@ def _center_crop_square(img: Image.Image) -> Image.Image:
 
 
 def image_to_pattern(data: bytes, size: int = 29, max_colors: int = 24,
-                     mirror: bool = False, fill_background: bool = True) -> dict:
+                     mirror: bool = False, fill_background: bool = False) -> dict:
     """把图片字节转成图纸。返回网格色号、用量统计和采购清单。"""
     if not 5 <= size <= 104:
         raise ValueError("图纸尺寸应在 5–104 之间")

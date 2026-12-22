@@ -67,7 +67,7 @@ def api_nearest(hex_color: str) -> list[dict]:
 @app.post("/api/pattern")
 async def api_pattern(file: UploadFile = File(...), size: int = 29,
                       max_colors: int = 24, mirror: bool = False,
-                      fill_background: bool = True) -> dict:
+                      fill_background: bool = False) -> dict:
     """上传图片生成图纸：网格色号 + 用量 + 采购清单。"""
     data = await file.read()
     try:
