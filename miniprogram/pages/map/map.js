@@ -50,4 +50,10 @@ Page({
     this.setData({ active: i, longitude: s.longitude, latitude: s.latitude });
   },
   onMarkerTap(e) { this.setData({ active: e.detail.markerId }); },
+  onMapTap(e) {
+    // 点地图任意位置：以该点为中心周边搜拼豆店
+    const { longitude, latitude } = e.detail;
+    this.setData({ longitude, latitude, active: -1 });
+    this.loadAround(longitude, latitude);
+  },
 });
