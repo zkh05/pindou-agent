@@ -13,7 +13,7 @@ Page({
     wx.request({
       url: app.globalData.apiBase + "/api/patterns/recommend",
       data: { category: cat || undefined, limit: 24 },
-      success: (res) => this.setData({ items: res.data || [], loading: false }),
+      success: (res) => { this.setData({ items: res.data || [], loading: false }); this.attachPreviews(res.data || []); },
       fail: () => this.setData({ loading: false }),
     });
   },
@@ -28,9 +28,22 @@ Page({
     wx.request({
       url: app.globalData.apiBase + "/api/patterns/search",
       data: { q, top_k: 12 },
-      success: (res) => this.setData({ items: res.data || [], loading: false }),
+      success: (res) => { this.setData({ items: res.data || [], loading: false }); this.attachPreviews(res.data || []); },
       fail: () => this.setData({ loading: false }),
     });
   },
   goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
+  attachPreviews(items) {
+    items.forEach((item, idx) => {
+      wx.request({
+        url: app.globalData.apiBase + "/api/patterns/" + item.id + "/preview",
+        data: { category: item.category },
+        success: (res) => {
+          const cells = [];
+          (res.data.grid || []).forEach((row) => row.forEach((c) => cells.push({ id: cells.length, c })));
+          this.setData({ [`items[${idx}].cells`]: cells });
+        },
+      });
+    });
+  },
 });

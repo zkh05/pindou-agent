@@ -10,7 +10,9 @@
   <view wx:elif="{{!items.length}}" class="tip">没有找到图纸，换个说法试试（语义搜索能懂意思）</view>
   <view class="grid">
     <view wx:for="{{items}}" wx:key="id" class="card">
-      <view class="cover">{{item.category}}</view>
+      <view class="cover">
+        <view wx:for="{{item.cells}}" wx:key="id" class="px" style="background: {{item.c || 'transparent'}};"></view>
+      </view>
       <view class="name">{{item.name}}</view>
       <view class="meta">{{item.difficulty}} · {{item.size}}×{{item.size}} · {{item.colors}}色</view>
       <view class="desc">{{item.description}}</view>

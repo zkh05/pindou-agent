@@ -126,3 +126,11 @@ async def api_shops_around(longitude: float, latitude: float,
     from app.agent.amap_mcp import search_shops_around
 
     return await search_shops_around(longitude, latitude, keyword, radius)
+
+
+@app.get("/api/patterns/{pattern_id}/preview")
+def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
+    """种子图纸像素预览网格（程序生成，确定性）。"""
+    from app.tools.preview import preview_grid
+
+    return {"id": pattern_id, "grid": preview_grid(pattern_id, category)}
