@@ -10,13 +10,29 @@
   <view wx:elif="{{!items.length}}" class="tip">没有找到图纸，换个说法试试（语义搜索能懂意思）</view>
   <view class="grid">
     <view wx:for="{{items}}" wx:key="id" class="card">
-      <view class="cover">
+      <view class="cover" bindtap="onPreview" data-index="{{index}}">
         <view wx:for="{{item.cells}}" wx:key="id" class="px" style="background: {{item.c || 'transparent'}};"></view>
       </view>
       <view class="name">{{item.name}}</view>
       <view class="meta">{{item.difficulty}} · {{item.size}}×{{item.size}} · {{item.colors}}色</view>
       <view class="desc">{{item.description}}</view>
       <view class="actions"><button class="same" bindtap="onMake" data-index="{{index}}">照着拼</button><button class="fav" bindtap="onFavorite" data-index="{{index}}">收藏</button></view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{preview}}" class="mask" bindtap="closePreview">
+  <view class="preview-box" catchtap="noop">
+    <view class="preview-title">{{preview.name}}</view>
+    <movable-area class="zoom-area">
+      <movable-view class="zoom-view" scale scale-min="1" scale-max="4" scale-value="{{previewScale}}" direction="all">
+        <view class="preview-grid">
+          <view wx:for="{{preview.cells}}" wx:key="id" class="px" style="background: {{item.c || 'transparent'}};"></view>
+        </view>
+      </movable-view>
+    </movable-area>
+    <view class="zoom-btns">
+      <button bindtap="zoomOut">缩小</button><button bindtap="zoomReset">还原</button><button bindtap="zoomIn">放大</button>
     </view>
   </view>
 </view>

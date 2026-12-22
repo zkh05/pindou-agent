@@ -3,7 +3,7 @@ Page({
   data: {
     query: "", loading: false, items: [],
     categories: ["全部", "动物", "食物", "植物", "节日", "风景", "人物", "日常"],
-    active: "全部",
+    active: "全部", preview: null, previewScale: 1,
   },
   onShow() { if (!this.data.items.length) this.loadRecommend(); },
   onInput(e) { this.setData({ query: e.detail.value }); },
@@ -32,6 +32,12 @@ Page({
       fail: () => this.setData({ loading: false }),
     });
   },
+  onPreview(e) { this.setData({ preview: this.data.items[e.currentTarget.dataset.index], previewScale: 1 }); },
+  closePreview() { this.setData({ preview: null }); },
+  noop() {},
+  zoomIn() { this.setData({ previewScale: Math.min(4, this.data.previewScale + 0.5) }); },
+  zoomOut() { this.setData({ previewScale: Math.max(1, this.data.previewScale - 0.5) }); },
+  zoomReset() { this.setData({ previewScale: 1 }); },
   goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
   onMake(e) {
     const item = this.data.items[e.currentTarget.dataset.index];
