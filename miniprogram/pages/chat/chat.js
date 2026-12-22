@@ -3,12 +3,17 @@ let nextId = 1;
 
 Page({
   data: {
-    messages: [{ id: 0, role: "assistant", text: "你好，我是拼豆助手。可以问我色号、拼豆技巧、图纸推荐，或者附近哪里有拼豆店。" }],
+    messages: [],
+    quick: ["A1 是什么颜色", "没有熨斗能做拼豆吗", "推荐适合新手的图纸", "南昌有没有拼豆店", "#FF6B9D 用什么豆子"],
     input: "",
     loading: false,
     scrollTop: 0,
   },
   onInput(e) { this.setData({ input: e.detail.value }); },
+  onQuick(e) {
+    this.setData({ input: e.currentTarget.dataset.text });
+    this.onSend();
+  },
   onSend() {
     const text = this.data.input.trim();
     if (!text || this.data.loading) return;
