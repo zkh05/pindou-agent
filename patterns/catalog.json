@@ -157,13 +157,13 @@
   },
   {
     "id": "cheese",
-    "name": "奶酪",
+    "name": "寿司",
     "category": "食物",
     "difficulty": "简单",
     "size": 18,
     "tags": [
       "食物",
-      "奶酪"
+      "寿司"
     ],
     "description": "奶酪拼豆图纸（Kenney CC0 素材像素化）"
   },

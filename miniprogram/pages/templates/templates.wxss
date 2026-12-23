@@ -16,7 +16,8 @@
 .search { flex: 1; font-size: 27rpx; }
 
 .cats { white-space: nowrap; margin: 22rpx 0 8rpx; }
-.cats .chip { margin-right: 14rpx; }
+.cats .chip { display: inline-block; margin-right: 14rpx; padding: 12rpx 26rpx; background: #fff; border-radius: 999rpx; font-size: 25rpx; color: var(--sub); }
+.cats .chip.on { background: #17181A; color: #fff; font-weight: 600; }
 
 .size-filter { display: flex; align-items: center; gap: 14rpx; padding: 8rpx 4rpx 18rpx; }
 .sf-label { font-size: 23rpx; color: var(--sub); }
