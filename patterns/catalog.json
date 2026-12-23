@@ -1,273 +1,5 @@
 [
   {
-    "category": "食物",
-    "colors": 5,
-    "description": "经典草莓图案，红绿撞色，拼豆入门必拼款，适合杯垫",
-    "difficulty": "简单",
-    "id": "strawberry",
-    "name": "草莓",
-    "size": 29,
-    "tags": [
-      "水果",
-      "草莓",
-      "红色"
-    ]
-  },
-  {
-    "category": "食物",
-    "colors": 9,
-    "description": "三层生日蛋糕带蜡烛，生日礼物首选，可以加名字缩写定制",
-    "difficulty": "中等",
-    "id": "cake",
-    "name": "生日蛋糕",
-    "size": 29,
-    "tags": [
-      "蛋糕",
-      "生日",
-      "礼物"
-    ]
-  },
-  {
-    "category": "食物",
-    "colors": 6,
-    "description": "拿铁咖啡杯带拉花，适合做杯垫放在办公桌上",
-    "difficulty": "简单",
-    "id": "coffee",
-    "name": "咖啡杯",
-    "size": 29,
-    "tags": [
-      "咖啡",
-      "杯子",
-      "日常"
-    ]
-  },
-  {
-    "category": "食物",
-    "colors": 5,
-    "description": "夏日西瓜切片，清爽配色，适合夏天做冰箱贴",
-    "difficulty": "简单",
-    "id": "watermelon",
-    "name": "西瓜片",
-    "size": 29,
-    "tags": [
-      "水果",
-      "西瓜",
-      "夏天"
-    ]
-  },
-  {
-    "category": "植物",
-    "colors": 8,
-    "description": "向日葵花朵，黄色花瓣配棕色花心，适合送老师和长辈",
-    "difficulty": "中等",
-    "id": "sunflower",
-    "name": "向日葵",
-    "size": 29,
-    "tags": [
-      "花",
-      "向日葵",
-      "黄色"
-    ]
-  },
-  {
-    "category": "植物",
-    "colors": 10,
-    "description": "樱花树枝大图，粉白渐变，52尺寸细节丰富，适合装框装饰",
-    "difficulty": "中等",
-    "id": "sakura",
-    "name": "樱花枝",
-    "size": 52,
-    "tags": [
-      "花",
-      "樱花",
-      "粉色",
-      "春天"
-    ]
-  },
-  {
-    "category": "植物",
-    "colors": 6,
-    "description": "小盆栽仙人掌带小花，桌面装饰，立牌形态好看",
-    "difficulty": "简单",
-    "id": "cactus",
-    "name": "仙人掌盆栽",
-    "size": 29,
-    "tags": [
-      "盆栽",
-      "绿色",
-      "桌面"
-    ]
-  },
-  {
-    "category": "节日",
-    "colors": 3,
-    "description": "经典红色爱心，情人节和纪念日礼物，零基础也能拼",
-    "difficulty": "简单",
-    "id": "heart",
-    "name": "爱心",
-    "size": 29,
-    "tags": [
-      "爱心",
-      "情人节",
-      "红色"
-    ]
-  },
-  {
-    "category": "节日",
-    "colors": 9,
-    "description": "圣诞树带彩灯和星星，圣诞节挂饰和贺卡装饰",
-    "difficulty": "中等",
-    "id": "christmas-tree",
-    "name": "圣诞树",
-    "size": 29,
-    "tags": [
-      "圣诞",
-      "树",
-      "冬天"
-    ]
-  },
-  {
-    "category": "节日",
-    "colors": 5,
-    "description": "万圣节南瓜灯，橙黑配色，适合节日派对装饰",
-    "difficulty": "简单",
-    "id": "pumpkin",
-    "name": "南瓜灯",
-    "size": 29,
-    "tags": [
-      "万圣节",
-      "南瓜",
-      "橙色"
-    ]
-  },
-  {
-    "category": "风景",
-    "colors": 6,
-    "description": "弯月和星星的夜空图案，深蓝底色，适合做夜灯旁的挂饰",
-    "difficulty": "简单",
-    "id": "moon-star",
-    "name": "月亮星星",
-    "size": 29,
-    "tags": [
-      "月亮",
-      "星星",
-      "夜空"
-    ]
-  },
-  {
-    "category": "风景",
-    "colors": 12,
-    "description": "雪山和日出的风景大图，渐变天空，适合装框挂墙",
-    "difficulty": "中等",
-    "id": "mountain",
-    "name": "雪山日出",
-    "size": 52,
-    "tags": [
-      "山",
-      "日出",
-      "风景"
-    ]
-  },
-  {
-    "category": "风景",
-    "colors": 8,
-    "description": "蓝色海浪卷起白色浪花，清凉夏日感，适合杯垫",
-    "difficulty": "中等",
-    "id": "ocean-wave",
-    "name": "海浪",
-    "size": 29,
-    "tags": [
-      "海",
-      "浪花",
-      "蓝色",
-      "夏天"
-    ]
-  },
-  {
-    "category": "日常",
-    "colors": 7,
-    "description": "复古游戏手柄，适合送游戏玩家的礼物和电竞房装饰",
-    "difficulty": "简单",
-    "id": "game-controller",
-    "name": "游戏手柄",
-    "size": 29,
-    "tags": [
-      "游戏",
-      "手柄",
-      "男生"
-    ]
-  },
-  {
-    "category": "日常",
-    "colors": 8,
-    "description": "复古胶片相机，适合摄影爱好者的包挂",
-    "difficulty": "中等",
-    "id": "camera",
-    "name": "复古相机",
-    "size": 29,
-    "tags": [
-      "相机",
-      "摄影",
-      "复古"
-    ]
-  },
-  {
-    "category": "日常",
-    "colors": 9,
-    "description": "彩虹加两朵白云，颜色鲜艳，适合儿童房间装饰",
-    "difficulty": "简单",
-    "id": "rainbow",
-    "name": "彩虹云朵",
-    "size": 29,
-    "tags": [
-      "彩虹",
-      "云朵",
-      "儿童"
-    ]
-  },
-  {
-    "category": "人物",
-    "colors": 18,
-    "description": "长发少女头像，肤色和发色过渡细腻，52尺寸挑战款，适合进阶玩家",
-    "difficulty": "困难",
-    "id": "girl-portrait",
-    "name": "少女头像",
-    "size": 52,
-    "tags": [
-      "人物",
-      "女孩",
-      "头像"
-    ]
-  },
-  {
-    "category": "人物",
-    "colors": 16,
-    "description": "短发少年头像，轮廓清晰，适合练人像配色",
-    "difficulty": "困难",
-    "id": "boy-portrait",
-    "name": "少年头像",
-    "size": 52,
-    "tags": [
-      "人物",
-      "男孩",
-      "头像"
-    ]
-  },
-  {
-    "category": "人物",
-    "colors": 12,
-    "description": "情侣牵手背影看日落，纪念日礼物，适合装框",
-    "difficulty": "中等",
-    "id": "couple",
-    "name": "情侣背影",
-    "size": 52,
-    "tags": [
-      "情侣",
-      "纪念日",
-      "礼物"
-    ]
-  },
-  {
     "id": "elephant",
     "name": "大象",
     "category": "动物",
@@ -3458,5 +3190,833 @@
       "ZW"
     ],
     "description": "津巴布韦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-alert",
+    "name": "提醒",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "提醒"
+    ],
+    "description": "提醒拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-anger",
+    "name": "生气",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "生气"
+    ],
+    "description": "生气拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-bars",
+    "name": "信号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "信号"
+    ],
+    "description": "信号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-cash",
+    "name": "金钱",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "金钱"
+    ],
+    "description": "金钱拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-circle",
+    "name": "圆圈",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "圆圈"
+    ],
+    "description": "圆圈拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-cloud",
+    "name": "云朵",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "云朵"
+    ],
+    "description": "云朵拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-cross",
+    "name": "叉号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "叉号"
+    ],
+    "description": "叉号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-dots1",
+    "name": "省略号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "省略号"
+    ],
+    "description": "省略号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-dots2",
+    "name": "省略号2",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "省略号2"
+    ],
+    "description": "省略号2拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-dots3",
+    "name": "省略号3",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "省略号3"
+    ],
+    "description": "省略号3拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-drop",
+    "name": "水滴",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "水滴"
+    ],
+    "description": "水滴拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-drops",
+    "name": "汗滴",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "汗滴"
+    ],
+    "description": "汗滴拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-exclamation",
+    "name": "感叹号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "感叹号"
+    ],
+    "description": "感叹号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-exclamations",
+    "name": "双感叹号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "双感叹号"
+    ],
+    "description": "双感叹号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-faceangry",
+    "name": "怒脸",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "怒脸"
+    ],
+    "description": "怒脸拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-facehappy",
+    "name": "笑脸",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "笑脸"
+    ],
+    "description": "笑脸拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-facesad",
+    "name": "哭脸",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "哭脸"
+    ],
+    "description": "哭脸拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-heart",
+    "name": "爱心",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "爱心"
+    ],
+    "description": "爱心拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-heartbroken",
+    "name": "碎心",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "碎心"
+    ],
+    "description": "碎心拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-hearts",
+    "name": "爱心群",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "爱心群"
+    ],
+    "description": "爱心群拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-idea",
+    "name": "灵感",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "灵感"
+    ],
+    "description": "灵感拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-laugh",
+    "name": "大笑",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "大笑"
+    ],
+    "description": "大笑拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-music",
+    "name": "音符",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "音符"
+    ],
+    "description": "音符拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-question",
+    "name": "问号",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "问号"
+    ],
+    "description": "问号拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-sleep",
+    "name": "睡觉",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "睡觉"
+    ],
+    "description": "睡觉拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-sleeps",
+    "name": "困意",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "困意"
+    ],
+    "description": "困意拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-star",
+    "name": "星星",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "星星"
+    ],
+    "description": "星星拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-stars",
+    "name": "星星群",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "星星群"
+    ],
+    "description": "星星群拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "emote-swirl",
+    "name": "漩涡",
+    "category": "表情",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "表情",
+      "漩涡"
+    ],
+    "description": "漩涡拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-gamepad",
+    "name": "手柄",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "手柄"
+    ],
+    "description": "手柄拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-joystick",
+    "name": "摇杆",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "摇杆"
+    ],
+    "description": "摇杆拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-home",
+    "name": "房子",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "房子"
+    ],
+    "description": "房子拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-gear",
+    "name": "齿轮",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "齿轮"
+    ],
+    "description": "齿轮拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-musicon",
+    "name": "音乐",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "音乐"
+    ],
+    "description": "音乐拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-phone",
+    "name": "电话",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "电话"
+    ],
+    "description": "电话拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-mouse",
+    "name": "鼠标",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "鼠标"
+    ],
+    "description": "鼠标拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-medal1",
+    "name": "奖牌",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "奖牌"
+    ],
+    "description": "奖牌拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-locked",
+    "name": "锁",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "锁"
+    ],
+    "description": "锁拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-power",
+    "name": "电源",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "电源"
+    ],
+    "description": "电源拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-checkmark",
+    "name": "对勾",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "对勾"
+    ],
+    "description": "对勾拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-exclamation",
+    "name": "感叹号图标",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "感叹号图标"
+    ],
+    "description": "感叹号图标拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-question",
+    "name": "问号图标",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "问号图标"
+    ],
+    "description": "问号图标拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-share1",
+    "name": "分享",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "分享"
+    ],
+    "description": "分享拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-save",
+    "name": "保存",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "保存"
+    ],
+    "description": "保存拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-movie",
+    "name": "电影",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "电影"
+    ],
+    "description": "电影拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-multiplayer",
+    "name": "多人",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "多人"
+    ],
+    "description": "多人拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-leaderboardssimple",
+    "name": "排行榜",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "排行榜"
+    ],
+    "description": "排行榜拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-audioon",
+    "name": "声音",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "声音"
+    ],
+    "description": "声音拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "icon-exit",
+    "name": "退出",
+    "category": "图标",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "图标",
+      "退出"
+    ],
+    "description": "退出拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-5",
+    "name": "南瓜",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "南瓜"
+    ],
+    "description": "南瓜拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-8",
+    "name": "向日葵",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "向日葵"
+    ],
+    "description": "向日葵拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-30",
+    "name": "小苗",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "小苗"
+    ],
+    "description": "小苗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-31",
+    "name": "嫩芽",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "嫩芽"
+    ],
+    "description": "嫩芽拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-44",
+    "name": "花朵",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "花朵"
+    ],
+    "description": "花朵拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-45",
+    "name": "花丛",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "花丛"
+    ],
+    "description": "花丛拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-46",
+    "name": "麦穗",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "麦穗"
+    ],
+    "description": "麦穗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-64",
+    "name": "果树",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "果树"
+    ],
+    "description": "果树拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-66",
+    "name": "苹果",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "苹果"
+    ],
+    "description": "苹果拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "farm-95",
+    "name": "稻草人",
+    "category": "农场",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "农场",
+      "稻草人"
+    ],
+    "description": "稻草人拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-43",
+    "name": "机器人",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "机器人"
+    ],
+    "description": "机器人拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-44",
+    "name": "机器人2",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "机器人2"
+    ],
+    "description": "机器人2拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-60",
+    "name": "工人",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "工人"
+    ],
+    "description": "工人拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-61",
+    "name": "指示牌",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "指示牌"
+    ],
+    "description": "指示牌拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-62",
+    "name": "瓶子",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "瓶子"
+    ],
+    "description": "瓶子拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-66",
+    "name": "油桶",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "油桶"
+    ],
+    "description": "油桶拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-68",
+    "name": "扳手",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "扳手"
+    ],
+    "description": "扳手拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-69",
+    "name": "锤子",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "锤子"
+    ],
+    "description": "锤子拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-71",
+    "name": "磁铁",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "磁铁"
+    ],
+    "description": "磁铁拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "industrial-87",
+    "name": "齿轮2",
+    "category": "工业",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "工业",
+      "齿轮2"
+    ],
+    "description": "齿轮2拼豆图纸（Kenney CC0 素材像素化）"
   }
 ]
