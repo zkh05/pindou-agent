@@ -386,5 +386,113 @@
       "小蛇"
     ],
     "description": "小蛇拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "burger",
+    "name": "汉堡",
+    "category": "食物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "食物",
+      "汉堡"
+    ],
+    "description": "汉堡拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "drink",
+    "name": "饮料",
+    "category": "食物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "食物",
+      "饮料"
+    ],
+    "description": "饮料拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "goblet",
+    "name": "酒杯",
+    "category": "食物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "食物",
+      "酒杯"
+    ],
+    "description": "酒杯拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "cheese",
+    "name": "奶酪",
+    "category": "食物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "食物",
+      "奶酪"
+    ],
+    "description": "奶酪拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "pine-tree",
+    "name": "松树",
+    "category": "植物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "植物",
+      "松树"
+    ],
+    "description": "松树拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "tree",
+    "name": "大树",
+    "category": "植物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "植物",
+      "大树"
+    ],
+    "description": "大树拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flower",
+    "name": "小花",
+    "category": "植物",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "植物",
+      "小花"
+    ],
+    "description": "小花拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "snow-tree",
+    "name": "雪松",
+    "category": "节日",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "节日",
+      "雪松"
+    ],
+    "description": "雪松拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "green-tree",
+    "name": "绿树",
+    "category": "节日",
+    "difficulty": "简单",
+    "size": 18,
+    "tags": [
+      "节日",
+      "绿树"
+    ],
+    "description": "绿树拼豆图纸（Kenney CC0 素材像素化）"
   }
 ]
