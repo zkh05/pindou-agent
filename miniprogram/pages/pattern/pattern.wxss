@@ -44,7 +44,7 @@
 .caret { color: #9AA0A8; font-size: 20rpx; margin-left: 4rpx; }
 .ctrl-more {
   width: 68rpx; height: 68rpx; border-radius: 50%; background: #fff; color: #9AA0A8;
-  text-align: center; line-height: 58rpx; font-size: 34rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 34rpx; letter-spacing: 2rpx;
   box-shadow: 0 6rpx 18rpx rgba(23, 24, 26, .05);
 }
 
