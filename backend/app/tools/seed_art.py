@@ -448,6 +448,13 @@ ART = {
 
 
 def seed_grid(pattern_id: str) -> list[list[str | None]] | None:
+    import json as _json
+    from pathlib import Path as _Path
+    _g = _Path(__file__).resolve().parents[3] / "patterns" / "grids.json"
+    if _g.exists():
+        grid = _json.loads(_g.read_text(encoding="utf-8")).get(pattern_id)
+        if grid:
+            return grid
     rows = ART.get(pattern_id)
     if rows:
         return [[LEGEND.get(ch) for ch in row] for row in rows]
