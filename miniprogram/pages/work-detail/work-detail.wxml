@@ -9,6 +9,7 @@
   <view class="meta">{{size}}×{{size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放查看</view>
 
   <view class="canvas-wrap">
+    <view wx:if="{{!size}}" class="empty">加载中…</view>
     <view class="canvas-layer" hidden="{{showRename}}">
       <pindou-grid
         size="{{size}}"

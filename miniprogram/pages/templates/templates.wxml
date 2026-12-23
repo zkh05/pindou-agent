@@ -33,7 +33,7 @@
 </view>
 
 <!-- 图纸预览 -->
-<view wx:if="{{preview}}" class="mask" bindtap="closePreview">
+<view wx:if="{{preview}}" class="mask" bindtap="closePreview" catchtouchmove="noop">
   <view class="preview-box" catchtap="noop">
     <view class="sheet-head">
       <view>
