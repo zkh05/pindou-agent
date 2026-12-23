@@ -449,6 +449,12 @@ ART = {
 
 def seed_grid(pattern_id: str) -> list[list[str | None]] | None:
     rows = ART.get(pattern_id)
-    if not rows:
-        return None
-    return [[LEGEND.get(ch) for ch in row] for row in rows]
+    if rows:
+        return [[LEGEND.get(ch) for ch in row] for row in rows]
+    # 本地自用图纸网格（不进仓库）
+    import json
+    from pathlib import Path
+    local = Path(__file__).resolve().parents[3] / "patterns" / "local_grids.json"
+    if local.exists():
+        return json.loads(local.read_text(encoding="utf-8")).get(pattern_id)
+    return None

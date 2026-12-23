@@ -15,8 +15,15 @@ COLLECTION = "pindou_patterns"
 CATALOG = Path(__file__).resolve().parents[3] / "patterns" / "catalog.json"
 
 
+LOCAL_CATALOG = CATALOG.parent / "local_catalog.json"
+
+
 def load_catalog() -> list[dict]:
-    return json.loads(CATALOG.read_text(encoding="utf-8"))
+    items = json.loads(CATALOG.read_text(encoding="utf-8"))
+    # 本地自用图纸（不进仓库）：存在则合并展示
+    if LOCAL_CATALOG.exists():
+        items += json.loads(LOCAL_CATALOG.read_text(encoding="utf-8"))
+    return items
 
 
 def ingest_patterns() -> int:

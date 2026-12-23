@@ -26,3 +26,6 @@ Thumbs.db
 .idea/
 backend/qdrant_data/
 backend/memory.db
+
+patterns/local_catalog.json
+patterns/local_grids.json
