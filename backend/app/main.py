@@ -5,7 +5,7 @@
 
 from functools import lru_cache
 
-from fastapi import FastAPI, File, HTTPException, Response, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
 from app.agent.graph import chat, delete_session
@@ -67,11 +67,11 @@ def api_nearest(hex_color: str) -> list[dict]:
 
 
 @app.post("/api/pattern")
-async def api_pattern(file: UploadFile = File(...), size: int = 29,
-                      max_colors: int = 24, mirror: bool = False,
-                      fill_background: bool = False,
-                      subject_only: bool = False,
-                      sample_mode: str = "standard") -> dict:
+async def api_pattern(file: UploadFile = File(...), size: int = Form(29),
+                      max_colors: int = Form(24), mirror: bool = Form(False),
+                      fill_background: bool = Form(False),
+                      subject_only: bool = Form(False),
+                      sample_mode: str = Form("standard")) -> dict:
     """上传图片生成图纸：网格色号 + 用量 + 采购清单。"""
     data = await file.read()
     try:

@@ -54,3 +54,5 @@ view, text, image, input { box-sizing: border-box; }
 }
 .picked { color: var(--sub); font-size: 25rpx; }
 .picked-name { color: #17181A; font-weight: 700; }
+.btn-primary, .btn-ghost { height: 88rpx; line-height: 88rpx; padding: 0 36rpx; }
+.seg-item { padding: 16rpx 0; }
