@@ -46,13 +46,7 @@
     <view class="preview-canvas">
       <view wx:if="{{previewLoading}}" class="empty">加载中…</view>
       <image wx:elif="{{previewView === 'effect'}}" class="preview-img" src="{{apiBase}}/api/patterns/{{preview.id}}/preview.png?px=480" mode="aspectFit" />
-      <pindou-grid wx:else
-        id="previewGrid"
-        size="{{preview.art_size}}"
-        codes="{{previewCodes}}"
-        hexes="{{previewHexes}}"
-        showCodes="{{previewView === 'pattern'}}"
-        showGrid="{{previewView === 'pattern'}}" />
+      <image wx:else class="preview-img" src="{{apiBase}}/api/patterns/{{preview.id}}/chart.png" mode="aspectFit" />
     </view>
 
     <view class="seg preview-seg">

@@ -322,6 +322,44 @@ def api_get_work(work_id: int, user_id: str = "default") -> dict:
     return work
 
 
+@app.get("/api/patterns/{pattern_id}/chart.png")
+def api_pattern_chart_png(pattern_id: str, category: str = "日常") -> Response:
+    """带坐标尺与色号的图纸图：预览弹层用图片渲染，避免画布原生层滑动错位。"""
+    from io import BytesIO
+
+    from PIL import Image, ImageDraw
+
+    from app.tools.colors import load_palette
+
+    codes, _ = _pattern_preview(pattern_id, category)
+    palette = load_palette()
+    n = len(codes)
+    cell, ruler = 36, 36
+    size = ruler * 2 + n * cell
+    img = Image.new("RGB", (size, size), "#F7C948")
+    d = ImageDraw.Draw(img)
+    for i in range(n):
+        d.text((ruler + i * cell + cell // 2 - 4, 12), str(i + 1), fill="#333333")
+        d.text((ruler + i * cell + cell // 2 - 4, size - 24), str(i + 1), fill="#333333")
+        d.text((12, ruler + i * cell + cell // 2 - 6), str(i + 1), fill="#333333")
+        d.text((size - 24, ruler + i * cell + cell // 2 - 6), str(i + 1), fill="#333333")
+    for y, row in enumerate(codes):
+        for x, code in enumerate(row):
+            x0, y0 = ruler + x * cell, ruler + y * cell
+            fill = palette[code]["hex"] if code else "#FFFFFF"
+            d.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], fill=fill,
+                        outline="#DDDDDD")
+            if code:
+                rgb = tuple(int(fill[i:i + 2], 16) for i in (1, 3, 5))
+                lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
+                d.text((x0 + 4, y0 + 12), code,
+                       fill="#FFFFFF" if lum < 140 else "#333333")
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    return Response(content=buf.getvalue(), media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/api/works/{work_id}/preview.png")
 def api_work_preview_png(work_id: int, user_id: str = "default",
                          px: int = 240) -> Response:
