@@ -33,7 +33,7 @@
 </view>
 
 <!-- 图纸预览 -->
-<view wx:if="{{preview}}" class="mask" bindtap="closePreview" catchtouchmove="noop">
+<view wx:if="{{preview}}" class="mask" bindtap="closePreview">
   <view class="preview-box" catchtap="noop">
     <view class="sheet-head">
       <view>
@@ -62,8 +62,8 @@
     <view class="preview-desc">{{preview.description}}</view>
 
     <view class="preview-btns">
-      <view class="btn-ghost" bindtap="onFavorite">收藏</view>
-      <view class="btn-primary" bindtap="onMake">照着拼 →</view>
+      <view class="btn-ghost {{previewLoading ? 'disabled' : ''}}" bindtap="onFavorite">收藏</view>
+      <view class="btn-primary {{previewLoading ? 'disabled' : ''}}" bindtap="onMake">照着拼 →</view>
     </view>
   </view>
 </view>

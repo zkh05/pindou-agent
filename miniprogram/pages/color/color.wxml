@@ -18,7 +18,7 @@
       <text class="result-tip">长按色号可复制</text>
     </view>
     <view class="result-list">
-      <view wx:for="{{results}}" wx:key="code" class="result-row" bindlongpress="onCopy" data-code="{{item.code}}">
+      <view wx:for="{{results}}" wx:key="id" class="result-row" bindlongpress="onCopy" data-code="{{item.code}}">
         <view class="pair">
           <view class="swatch big" style="background: {{item.hex}};"></view>
           <view class="pair-arrow">→</view>

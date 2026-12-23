@@ -25,11 +25,14 @@ Page({
   },
 
   loadAll() {
+    const token = (this._loadToken || 0) + 1;
+    this._loadToken = token;
     this.setData({ loading: true });
     Promise.all([
       api.get('/api/works', { kind: 'work' }).catch(() => []),
       api.get('/api/works', { kind: 'favorite' }).catch(() => []),
     ]).then(([works, favorites]) => {
+      if (this._loadToken !== token) return;
       this.setData({
         works: (works || []).map(this.decorate),
         favorites: (favorites || []).map(this.decorate),

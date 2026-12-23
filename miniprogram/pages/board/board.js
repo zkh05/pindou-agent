@@ -57,12 +57,13 @@ Page({
     if (mode === 'edit') {
       const draft = wx.getStorageSync('pindou-board-draft');
       if (draft && draft.codes && draft.codes.length) {
+        const draftSize = draft.size || Math.round(Math.sqrt(draft.codes.length)) || 50;
         this.setData({
           mode,
-          size: draft.size,
+          size: draftSize,
           codes: draft.codes,
-          hexes: draft.hexes,
-          'exportOpts.title': draft.title || `拼豆图纸_${draft.size}x${draft.size}`,
+          hexes: draft.hexes || [],
+          'exportOpts.title': draft.title || `拼豆图纸_${draftSize}x${draftSize}`,
         });
         return;
       }
@@ -193,6 +194,8 @@ Page({
       api.toast('画布还是空的');
       return;
     }
+    if (this._exporting) return;
+    this._exporting = true;
     wx.showLoading({ title: '生成中', mask: true });
     wx.createSelectorQuery()
       .select('#exportCanvas')
@@ -200,6 +203,7 @@ Page({
       .exec((res) => {
         const canvas = res[0] && res[0].node;
         if (!canvas) {
+          this._exporting = false;
           wx.hideLoading();
           api.toast('画布初始化失败');
           return;
@@ -218,10 +222,12 @@ Page({
           flipV: this.data.exportOpts.flipV,
         })
           .then((path) => {
+            this._exporting = false;
             wx.hideLoading();
             this.setData({ previewPath: path, showExport: false, showPreview: true });
           })
           .catch((err) => {
+            this._exporting = false;
             wx.hideLoading();
             api.toast(err.message);
           });

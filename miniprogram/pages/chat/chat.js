@@ -14,12 +14,23 @@ Page({
     this.setData({ input: e.currentTarget.dataset.text });
     this.onSend();
   },
+  /** scroll-top 只有值变化时才生效，所以每次递增一个足够大的数，保证新消息滚到底部 */
+  nextScrollTop() {
+    return this.data.scrollTop + 1000000;
+  },
+  appendMessage(message, extra) {
+    this.setData({
+      messages: [...this.data.messages, message],
+      scrollTop: this.nextScrollTop(),
+      ...extra,
+    });
+  },
   onSend() {
     const text = this.data.input.trim();
     if (!text || this.data.loading) return;
     this.setData({
       messages: [...this.data.messages, { id: nextId++, role: "user", text }],
-      input: "", loading: true, scrollTop: 999999,
+      input: "", loading: true, scrollTop: this.nextScrollTop(),
     });
     wx.request({
       url: app.globalData.apiBase + "/api/chat",
@@ -28,19 +39,24 @@ Page({
       timeout: 60000,
       success: (res) => {
         const d = res.data || {};
-        const tools = (d.tool_calls || []).map((c) => c.name).join(", ");
-        this.setData({
-          messages: [...this.data.messages,
-            { id: nextId++, role: "assistant", text: d.reply || "没有收到回复", tools }],
-          loading: false, scrollTop: 999999,
-        });
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          const tools = (d.tool_calls || []).map((c) => c.name).join(", ");
+          this.appendMessage(
+            { id: nextId++, role: "assistant", text: d.reply || "没有收到回复", tools },
+            { loading: false },
+          );
+        } else {
+          this.appendMessage(
+            { id: nextId++, role: "assistant", text: d.detail || `后端返回错误（${res.statusCode}）` },
+            { loading: false },
+          );
+        }
       },
       fail: () => {
-        this.setData({
-          messages: [...this.data.messages,
-            { id: nextId++, role: "assistant", text: "连不上后端，确认后端已启动（cd backend 后 uvicorn）。" }],
-          loading: false, scrollTop: 999999,
-        });
+        this.appendMessage(
+          { id: nextId++, role: "assistant", text: "连不上后端，确认后端已启动（cd backend 后 uvicorn）。" },
+          { loading: false },
+        );
       },
     });
   },

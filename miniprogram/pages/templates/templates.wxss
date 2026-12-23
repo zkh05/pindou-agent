@@ -54,3 +54,4 @@
 }
 .preview-btns { display: flex; gap: 18rpx; padding: 22rpx 28rpx 0; }
 .preview-btns .btn-ghost, .preview-btns .btn-primary { flex: 1; height: 84rpx; line-height: 84rpx; }
+.preview-btns .disabled { opacity: .55; }

@@ -3,6 +3,8 @@
 运行：uvicorn app.main:app --reload --port 8000
 """
 
+from functools import lru_cache
+
 from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
@@ -168,32 +170,42 @@ async def api_shops_around(longitude: float, latitude: float,
     return await search_shops_around(longitude, latitude, keyword, radius)
 
 
-@app.get("/api/patterns/{pattern_id}/preview")
-def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
-    """种子图纸像素预览网格（程序生成，确定性）。"""
-    from app.tools.colors import load_palette
+@lru_cache(maxsize=64)
+def _pattern_preview(pattern_id: str, category: str) -> tuple[list, list]:
+    """图纸预览的 (codes, hex_grid)：种子图纸直接用，缺失种子时用程序生成网格并映射到 MARD 色号。
+
+    两种来源都返回带 codes 的结构，前端预览/缩略图/照着拼都依赖 codes。
+    """
+    from app.tools.colors import load_palette, nearest_colors
     from app.tools.preview import preview_grid
     from app.tools.seed_art import seed_grid
 
-    grid = seed_grid(pattern_id)
-    if grid:
-        palette = load_palette()
-        hex_grid = [[palette[code]["hex"] if code else None for code in row]
-                    for row in grid]
-        return {"id": pattern_id, "grid": hex_grid, "codes": grid}
-    return {"id": pattern_id, "grid": preview_grid(pattern_id, category)}
+    palette = load_palette()
+    codes = seed_grid(pattern_id)
+    if not codes:
+        raw = preview_grid(pattern_id, category)
+        codes = [[nearest_colors(h, top_k=1)[0]["code"] if h else None for h in row]
+                 for row in raw]
+    hex_grid = [[palette[code]["hex"] if code else None for code in row]
+                for row in codes]
+    return codes, hex_grid
+
+
+@app.get("/api/patterns/{pattern_id}/preview")
+def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
+    """种子图纸像素预览网格（程序生成，确定性）。"""
+    codes, hex_grid = _pattern_preview(pattern_id, category)
+    return {"id": pattern_id, "grid": hex_grid, "codes": codes}
 
 
 @app.get("/api/patterns/{pattern_id}/preview.png")
 def api_pattern_preview_png(pattern_id: str, category: str = "日常",
                             px: int = 240) -> Response:
     """种子图纸缩略图：列表页直接显示，省掉前端渲染上千个单元格。"""
-    from app.tools.preview import preview_grid
-    from app.tools.seed_art import seed_grid
     from app.tools.thumbs import render_thumb
 
-    grid = seed_grid(pattern_id) or preview_grid(pattern_id, category)
-    png = render_thumb(grid, target=max(64, min(px, 720)))
+    codes, _ = _pattern_preview(pattern_id, category)
+    png = render_thumb(codes, target=max(64, min(px, 720)))
     return Response(content=png, media_type="image/png",
                     headers={"Cache-Control": "public, max-age=86400"})
 
@@ -305,9 +317,6 @@ def api_work_preview_png(work_id: int, user_id: str = "default",
     payload = work.get("payload") or {}
     grid = payload.get("grid") or []
     hex_map = {u["code"]: u["hex"] for u in payload.get("usage") or [] if u.get("code")}
-    if not grid and payload.get("id"):
-        from app.tools.seed_art import seed_grid
-        grid = seed_grid(payload["id"]) or []
     sizes = {len(row) for row in grid}
     if not grid or len(sizes) != 1:
         raise HTTPException(status_code=422, detail="作品网格不完整")

@@ -36,10 +36,13 @@ Page({
   },
 
   load() {
+    const token = (this._loadToken || 0) + 1;
+    this._loadToken = token;
     this.setData({ loading: true });
     const cat = this.data.active === '全部' ? undefined : this.data.active;
     api.get('/api/patterns/recommend', { category: cat, limit: 60 })
       .then((list) => {
+        if (this._loadToken !== token) return;
         this.setData({ items: list || [], loading: false });
         this.applyFilter();
         const focus = app.globalData.templateFocus;
@@ -49,7 +52,9 @@ Page({
           if (idx >= 0) this.openPreview({ currentTarget: { dataset: { index: idx } } });
         }
       })
-      .catch(() => this.setData({ loading: false }));
+      .catch(() => {
+        if (this._loadToken === token) this.setData({ loading: false });
+      });
   },
 
   applyFilter() {
@@ -65,13 +70,18 @@ Page({
       this.load();
       return;
     }
+    const token = (this._loadToken || 0) + 1;
+    this._loadToken = token;
     this.setData({ loading: true });
     api.get('/api/patterns/search', { q, top_k: 24 })
       .then((list) => {
+        if (this._loadToken !== token) return;
         this.setData({ items: list || [], loading: false, active: '全部' });
         this.applyFilter();
       })
-      .catch(() => this.setData({ loading: false }));
+      .catch(() => {
+        if (this._loadToken === token) this.setData({ loading: false });
+      });
   },
   onCat(e) {
     this.setData({ active: e.currentTarget.dataset.cat, query: '' });
@@ -85,9 +95,19 @@ Page({
   openPreview(e) {
     const item = this.data.shown[e.currentTarget.dataset.index];
     if (!item) return;
-    this.setData({ preview: item, previewLoading: true, previewView: 'effect' });
+    const token = (this._previewToken || 0) + 1;
+    this._previewToken = token;
+    // 先清空上一张图纸的网格，防止加载期间点到「照着拼」串用旧数据
+    this.setData({
+      preview: item,
+      previewLoading: true,
+      previewView: 'effect',
+      previewCodes: [],
+      previewHexes: [],
+    });
     api.get(`/api/patterns/${item.id}/preview`, { category: item.category })
       .then((res) => {
+        if (this._previewToken !== token) return;
         const hexByCode = {};
         (res.grid || []).forEach((row, r) => row.forEach((hex, c) => {
           const code = (res.codes || [])[r] && res.codes[r][c];
@@ -102,21 +122,36 @@ Page({
         this.setData({ previewCodes: codes, previewHexes: hexes, previewLoading: false });
         // 弹层布局在这一帧才完成，下一帧让画布重新量尺寸
         setTimeout(() => {
+          if (this._previewToken !== token) return;
           const grid = this.selectComponent('#previewGrid');
           if (grid) grid.refresh();
         }, 80);
       })
-      .catch(() => this.setData({ previewLoading: false }));
+      .catch(() => {
+        if (this._previewToken === token) this.setData({ previewLoading: false });
+      });
   },
-  closePreview() { this.setData({ preview: null, previewCodes: [], previewHexes: [] }); },
+  closePreview() {
+    this._previewToken = (this._previewToken || 0) + 1;
+    this.setData({ preview: null, previewCodes: [], previewHexes: [], previewLoading: false });
+  },
   onPreviewView(e) { this.setData({ previewView: e.currentTarget.dataset.view }); },
 
   /** 照着拼：把种子图纸存成自己的作品，进入作品详情继续编辑 */
   onMake() {
     const item = this.data.preview;
     const codes = this.data.previewCodes;
-    if (!item || !codes.length) return;
-    const size = item.art_size || Math.round(Math.sqrt(codes.length));
+    if (!item) return;
+    if (this.data.previewLoading) {
+      api.toast('图纸加载中，请稍候');
+      return;
+    }
+    if (!codes.length) {
+      api.toast('图纸数据为空，请重新打开');
+      return;
+    }
+    const side = Math.round(Math.sqrt(codes.length));
+    const size = side * side === codes.length ? side : (item.art_size || side || 1);
     const grid = [];
     for (let r = 0; r < size; r++) {
       grid.push(codes.slice(r * size, (r + 1) * size).map((c) => c || null));

@@ -16,7 +16,7 @@ Component({
     hexes: {
       type: Array,
       value: [],
-      observer() { if (!this._painting) this.loadData(); },
+      observer() { if (!this._strokeActive) this.loadData(); },
     },
     editable: { type: Boolean, value: false },
     tool: { type: String, value: 'move' },
@@ -94,7 +94,12 @@ Component({
       this.size = size;
       this.flatCodes = codes.slice();
       this.flatHexes = (this.properties.hexes || []).slice();
-      while (this.flatHexes.length < size * size) this.flatHexes.push('');
+      // 数据不满一整张网格时补齐，避免后续计算/保存出现残缺行
+      const total = size * size;
+      while (this.flatCodes.length < total) this.flatCodes.push('');
+      while (this.flatHexes.length < total) this.flatHexes.push('');
+      if (this.flatCodes.length > total) this.flatCodes.length = total;
+      if (this.flatHexes.length > total) this.flatHexes.length = total;
       if (fit || !this.scale) this.fit();
       else this.clampPan();
       this.redraw();
@@ -286,8 +291,9 @@ Component({
       return row * this.size + col;
     },
 
-    pushHistory() {
-      this.history.push({ codes: this.flatCodes.slice(), hexes: this.flatHexes.slice() });
+    pushHistory(snapshot) {
+      const state = snapshot || { codes: this.flatCodes.slice(), hexes: this.flatHexes.slice() };
+      this.history.push(state);
       if (this.history.length > 40) this.history.shift();
       this.future = [];
     },
@@ -383,6 +389,7 @@ Component({
     onTouchStart(e) {
       const touches = e.touches || [];
       if (touches.length >= 2) {
+        // 双指缩放开始：结束当前笔画，并屏蔽剩余单指的拖动/涂色
         this.pinch = {
           dist: this.distance(touches[0], touches[1]),
           scale: this.scale,
@@ -390,8 +397,15 @@ Component({
           oy: this.oy,
         };
         this.drag = null;
+        this._suppressPaint = true;
+        const changed = this._strokeChanged;
+        this._strokeActive = false;
+        this._strokeChanged = false;
+        this._strokeBefore = null;
+        if (changed) this.triggerEvent('change', {});
         return;
       }
+      this._suppressPaint = false;
       const p = this.pointOf(touches[0]);
       const tool = this.properties.tool;
 
@@ -409,15 +423,24 @@ Component({
         });
         return;
       }
-      this.pushHistory();
-      this._painting = true;
+      // 记录落笔前的快照，只有真的改动了才压入历史，避免撤销出现“空步”
+      this._strokeBefore = { codes: this.flatCodes.slice(), hexes: this.flatHexes.slice() };
+      this._strokeChanged = false;
+      this._strokeActive = true;
       if (tool === 'fill') {
-        if (this.floodFill(index)) this.redraw();
-        this._painting = false;
-        this.triggerEvent('change', {});
+        if (this.floodFill(index)) {
+          this.pushHistory(this._strokeBefore);
+          this._strokeChanged = true;
+          this.redraw();
+        }
+        this.lastIndex = index;
         return;
       }
-      if (this.paintCell(index)) this.redraw();
+      if (this.paintCell(index)) {
+        this.pushHistory(this._strokeBefore);
+        this._strokeChanged = true;
+        this.redraw();
+      }
       this.lastIndex = index;
     },
 
@@ -438,6 +461,7 @@ Component({
         this.redraw();
         return;
       }
+      if (this._suppressPaint) return;
       if (!touches.length) return;
       const p = this.pointOf(touches[0]);
       const tool = this.properties.tool;
@@ -452,20 +476,29 @@ Component({
       if (!this.properties.editable || (tool !== 'brush' && tool !== 'eraser')) return;
       const index = this.cellAt(p.x, p.y);
       if (index === this.lastIndex) return;
+      this.lastIndex = index;
       if (this.paintCell(index)) {
-        this.lastIndex = index;
+        if (!this._strokeChanged) {
+          this.pushHistory(this._strokeBefore);
+          this._strokeChanged = true;
+        }
         this.redraw();
       }
     },
 
-    onTouchEnd() {
+    onTouchEnd(e) {
+      // 双指缩放后先抬起一根手指时，保持屏蔽，直到所有手指都离开屏幕
+      const remaining = e && e.touches ? e.touches.length : 0;
+      if (remaining > 0) return;
+      const changed = this._strokeChanged;
       this.pinch = null;
       this.drag = null;
-      if (this._painting) {
-        this._painting = false;
-        this.triggerEvent('change', {});
-      }
+      this._suppressPaint = false;
+      this._strokeActive = false;
+      this._strokeChanged = false;
+      this._strokeBefore = null;
       this.lastIndex = -1;
+      if (changed) this.triggerEvent('change', {});
     },
 
     distance(a, b) {

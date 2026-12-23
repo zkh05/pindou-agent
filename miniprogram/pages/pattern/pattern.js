@@ -118,6 +118,9 @@ Page({
     })
       .then((result) => {
         const { codes, hexes } = fromPatternResult(result);
+        // 新图纸重置作品记录：导出时首次保存，后续只同步标题，不再新增重复作品
+        this._savedWorkId = null;
+        this._savedTitle = '';
         this.setData({
           result,
           codes,
@@ -160,13 +163,22 @@ Page({
     wx.navigateTo({ url: '/pages/board/board?mode=edit' });
   },
 
-  saveWork() {
+  /** 导出时把图纸保存为作品：同一张图纸只创建一次，重复导出只同步标题 */
+  ensureWorkSaved() {
     const { result, codes, exportOpts } = this.data;
     if (!result) return Promise.resolve(null);
+    const title = exportOpts.title || `拼豆图纸_${result.size}x${result.size}`;
+    if (this._savedWorkId) {
+      if (this._savedTitle === title) return Promise.resolve(this._savedWorkId);
+      return api.put(`/api/works/${this._savedWorkId}`, { title }).then(() => {
+        this._savedTitle = title;
+        return this._savedWorkId;
+      });
+    }
     const grid = toGrid(result.size, (codes || []).map((c) => c || null));
     return api.post('/api/works', {
       kind: 'work',
-      title: exportOpts.title || `拼豆图纸_${result.size}x${result.size}`,
+      title,
       payload: {
         size: result.size,
         grid,
@@ -174,6 +186,10 @@ Page({
         total_beads: result.total_beads,
         color_count: result.color_count,
       },
+    }).then((res) => {
+      this._savedWorkId = res.id;
+      this._savedTitle = title;
+      return res.id;
     });
   },
 
@@ -192,12 +208,14 @@ Page({
   onGridColor(e) { this.setData({ 'exportOpts.gridColor': e.currentTarget.dataset.value }); },
 
   buildExport() {
-    if (!this.data.result) return;
+    if (!this.data.result || this._exporting) return;
+    this._exporting = true;
     wx.showLoading({ title: '生成中', mask: true });
     const query = wx.createSelectorQuery();
     query.select('#exportCanvas').fields({ node: true, size: true }).exec((res) => {
       const canvas = res[0] && res[0].node;
       if (!canvas) {
+        this._exporting = false;
         wx.hideLoading();
         api.toast('画布初始化失败');
         return;
@@ -216,11 +234,16 @@ Page({
         flipV: this.data.exportOpts.flipV,
       })
         .then((path) => {
+          this._exporting = false;
           this.setData({ previewPath: path, showExport: false, showPreview: true });
           wx.hideLoading();
-          return this.saveWork();
+          // 保存失败不影响已生成的导出预览，单独提示
+          return this.ensureWorkSaved().catch(() => {
+            api.toast('导出已生成，但保存到作品失败');
+          });
         })
         .catch((err) => {
+          this._exporting = false;
           wx.hideLoading();
           api.toast(err.message);
         });

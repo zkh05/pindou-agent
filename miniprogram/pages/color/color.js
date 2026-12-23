@@ -11,16 +11,24 @@ Page({
       sizeType: ['compressed'],
       success: (res) => {
         const imagePath = res.tempFiles[0].tempFilePath;
+        const token = (this._recogToken || 0) + 1;
+        this._recogToken = token;
         this.setData({ imagePath, loading: true, results: [] });
         api.upload('/api/colors/recognize', imagePath, {})
-          .then((results) => this.setData({
-            results: (results || []).map((r) => ({
-              ...r,
-              shareText: Math.max(1, Math.round((r.share || 0) * 100)),
-            })),
-            loading: false,
-          }))
+          .then((results) => {
+            if (this._recogToken !== token) return;
+            this.setData({
+              // id 用下标：多个主色可能命中同一个 MARD 色号，code 不能当唯一 key
+              results: (results || []).map((r, index) => ({
+                ...r,
+                id: index,
+                shareText: Math.max(1, Math.round((r.share || 0) * 100)),
+              })),
+              loading: false,
+            });
+          })
           .catch((err) => {
+            if (this._recogToken !== token) return;
             this.setData({ loading: false });
             api.toast(err.message);
           });
