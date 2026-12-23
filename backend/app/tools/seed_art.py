@@ -447,12 +447,22 @@ ART = {
 }
 
 
+_GRIDS_CACHE: dict | None = None
+
+
+def _load_grids() -> dict:
+    global _GRIDS_CACHE
+    if _GRIDS_CACHE is None:
+        import json as _json
+        from pathlib import Path as _Path
+        _g = _Path(__file__).resolve().parents[3] / "patterns" / "grids.json"
+        _GRIDS_CACHE = _json.loads(_g.read_text(encoding="utf-8")) if _g.exists() else {}
+    return _GRIDS_CACHE
+
+
 def seed_grid(pattern_id: str) -> list[list[str | None]] | None:
-    import json as _json
-    from pathlib import Path as _Path
-    _g = _Path(__file__).resolve().parents[3] / "patterns" / "grids.json"
-    if _g.exists():
-        grid = _json.loads(_g.read_text(encoding="utf-8")).get(pattern_id)
+    grid = _load_grids().get(pattern_id)
+    if True:
         if grid:
             return grid
     rows = ART.get(pattern_id)

@@ -18,11 +18,18 @@ CATALOG = Path(__file__).resolve().parents[3] / "patterns" / "catalog.json"
 LOCAL_CATALOG = CATALOG.parent / "local_catalog.json"
 
 
+_CATALOG_CACHE: list[dict] | None = None
+
+
 def load_catalog() -> list[dict]:
+    global _CATALOG_CACHE
+    if _CATALOG_CACHE is not None:
+        return _CATALOG_CACHE
     items = json.loads(CATALOG.read_text(encoding="utf-8"))
     # 本地自用图纸（不进仓库）：存在则合并展示
     if LOCAL_CATALOG.exists():
         items += json.loads(LOCAL_CATALOG.read_text(encoding="utf-8"))
+    _CATALOG_CACHE = items
     return items
 
 
