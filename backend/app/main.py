@@ -297,7 +297,7 @@ def api_work_preview_png(work_id: int, user_id: str = "default",
                          px: int = 240) -> Response:
     """作品缩略图：按作品里存下的色号/颜色渲染，列表页直接用图。"""
     from app.agent.works import get_work
-    from app.tools.thumbs import hex_of, render_thumb, render_thumb_with_hex
+    from app.tools.thumbs import hex_of, render_thumb_with_hex
 
     work = get_work(user_id, work_id)
     if not work:
