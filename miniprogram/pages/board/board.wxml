@@ -50,7 +50,7 @@
   </view>
 
   <!-- 全部色号 -->
-  <view wx:if="{{showPalette}}" class="mask" bindtap="closePalette">
+  <view wx:if="{{showPalette}}" class="mask" catchtouchmove="noop" bindtap="closePalette">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">MARD 色号</view>
@@ -70,7 +70,7 @@
   </view>
 
   <!-- 导出设置 -->
-  <view wx:if="{{showExport}}" class="mask" bindtap="closeExport">
+  <view wx:if="{{showExport}}" class="mask" catchtouchmove="noop" bindtap="closeExport">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">图纸导出设置</view>

@@ -115,7 +115,7 @@
   </view>
 
   <!-- 尺寸选择 -->
-  <view wx:if="{{showSizeSheet}}" class="mask" bindtap="closeSize">
+  <view wx:if="{{showSizeSheet}}" class="mask" catchtouchmove="noop" bindtap="closeSize">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">图纸尺寸</view>
@@ -135,7 +135,7 @@
   </view>
 
   <!-- 色号集选择 -->
-  <view wx:if="{{showSetSheet}}" class="mask" bindtap="closeSets">
+  <view wx:if="{{showSetSheet}}" class="mask" catchtouchmove="noop" bindtap="closeSets">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">选择色号集</view>
@@ -166,7 +166,7 @@
   </view>
 
   <!-- 材料清单 -->
-  <view wx:if="{{showMaterials}}" class="mask" bindtap="closeMaterials">
+  <view wx:if="{{showMaterials}}" class="mask" catchtouchmove="noop" bindtap="closeMaterials">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">材料清单</view>
@@ -188,7 +188,7 @@
   </view>
 
   <!-- 导出设置 -->
-  <view wx:if="{{showExport}}" class="mask" bindtap="closeExport">
+  <view wx:if="{{showExport}}" class="mask" catchtouchmove="noop" bindtap="closeExport">
     <view class="sheet" catchtap="noop">
       <view class="sheet-head">
         <view class="sheet-title">图纸导出设置</view>
