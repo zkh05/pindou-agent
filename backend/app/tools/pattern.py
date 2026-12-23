@@ -24,7 +24,8 @@ def _center_crop_square(img: Image.Image) -> Image.Image:
 
 def image_to_pattern(data: bytes, size: int = 29, max_colors: int = 24,
                      mirror: bool = False, fill_background: bool = False,
-                     subject_only: bool = False) -> dict:
+                     subject_only: bool = False,
+                     sample_mode: str = "standard") -> dict:
     """把图片字节转成图纸。返回网格色号、用量统计和采购清单。"""
     if not 5 <= size <= 104:
         raise ValueError("图纸尺寸应在 5–104 之间")
@@ -38,7 +39,8 @@ def image_to_pattern(data: bytes, size: int = 29, max_colors: int = 24,
     if fill_background:  # 空白区域填充白色背景豆
         bg = Image.new("RGBA", img.size, (255, 255, 255, 255))
         img = Image.alpha_composite(bg, img)
-    img = _center_crop_square(img).resize((size, size), Image.LANCZOS)
+    resample = Image.NEAREST if sample_mode == "pixel" else Image.LANCZOS
+    img = _center_crop_square(img).resize((size, size), resample)
 
     # 先限色（中位切分量化），再把每个量化色映射到最近的 MARD 色号，
     # 避免 221 色全上导致采购清单爆炸。
