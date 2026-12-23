@@ -494,5 +494,2969 @@
       "绿树"
     ],
     "description": "绿树拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ad",
+    "name": "安道尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "安道尔",
+      "AD"
+    ],
+    "description": "安道尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ae",
+    "name": "阿拉伯联合酋长国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿拉伯联合酋长国",
+      "AE"
+    ],
+    "description": "阿拉伯联合酋长国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-af",
+    "name": "阿富汗国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿富汗",
+      "AF"
+    ],
+    "description": "阿富汗国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ag",
+    "name": "安提瓜和巴布达国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "安提瓜和巴布达",
+      "AG"
+    ],
+    "description": "安提瓜和巴布达国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ai",
+    "name": "安圭拉国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "安圭拉",
+      "AI"
+    ],
+    "description": "安圭拉国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-al",
+    "name": "阿尔巴尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿尔巴尼亚",
+      "AL"
+    ],
+    "description": "阿尔巴尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-am",
+    "name": "亚美尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "亚美尼亚",
+      "AM"
+    ],
+    "description": "亚美尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ao",
+    "name": "安哥拉国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "安哥拉",
+      "AO"
+    ],
+    "description": "安哥拉国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-aq",
+    "name": "南极洲国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "南极洲",
+      "AQ"
+    ],
+    "description": "南极洲国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ar",
+    "name": "阿根廷国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿根廷",
+      "AR"
+    ],
+    "description": "阿根廷国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-as",
+    "name": "美属萨摩亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "美属萨摩亚",
+      "AS"
+    ],
+    "description": "美属萨摩亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-at",
+    "name": "奥地利国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "奥地利",
+      "AT"
+    ],
+    "description": "奥地利国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-au",
+    "name": "澳大利亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "澳大利亚",
+      "AU"
+    ],
+    "description": "澳大利亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-aw",
+    "name": "阿鲁巴国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿鲁巴",
+      "AW"
+    ],
+    "description": "阿鲁巴国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-az",
+    "name": "阿塞拜疆国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿塞拜疆",
+      "AZ"
+    ],
+    "description": "阿塞拜疆国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ba",
+    "name": "波斯尼亚和黑塞哥维那国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "波斯尼亚和黑塞哥维那",
+      "BA"
+    ],
+    "description": "波斯尼亚和黑塞哥维那国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bb",
+    "name": "巴巴多斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴巴多斯",
+      "BB"
+    ],
+    "description": "巴巴多斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bd",
+    "name": "孟加拉国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "孟加拉国",
+      "BD"
+    ],
+    "description": "孟加拉国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-be",
+    "name": "比利时国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "比利时",
+      "BE"
+    ],
+    "description": "比利时国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bf",
+    "name": "布基纳法索国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "布基纳法索",
+      "BF"
+    ],
+    "description": "布基纳法索国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bg",
+    "name": "保加利亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "保加利亚",
+      "BG"
+    ],
+    "description": "保加利亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bh",
+    "name": "巴林国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴林",
+      "BH"
+    ],
+    "description": "巴林国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bi",
+    "name": "布隆迪国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "布隆迪",
+      "BI"
+    ],
+    "description": "布隆迪国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bj",
+    "name": "贝宁国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "贝宁",
+      "BJ"
+    ],
+    "description": "贝宁国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bm",
+    "name": "百慕大国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "百慕大",
+      "BM"
+    ],
+    "description": "百慕大国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bn",
+    "name": "文莱国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "文莱",
+      "BN"
+    ],
+    "description": "文莱国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bo",
+    "name": "玻利维亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "玻利维亚",
+      "BO"
+    ],
+    "description": "玻利维亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-br",
+    "name": "巴西国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴西",
+      "BR"
+    ],
+    "description": "巴西国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bs",
+    "name": "巴哈马国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴哈马",
+      "BS"
+    ],
+    "description": "巴哈马国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bt",
+    "name": "不丹国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "不丹",
+      "BT"
+    ],
+    "description": "不丹国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bv",
+    "name": "布韦岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "布韦岛",
+      "BV"
+    ],
+    "description": "布韦岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bw",
+    "name": "博茨瓦纳国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "博茨瓦纳",
+      "BW"
+    ],
+    "description": "博茨瓦纳国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-by",
+    "name": "白俄罗斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "白俄罗斯",
+      "BY"
+    ],
+    "description": "白俄罗斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-bz",
+    "name": "伯利兹国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "伯利兹",
+      "BZ"
+    ],
+    "description": "伯利兹国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ca",
+    "name": "加拿大国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "加拿大",
+      "CA"
+    ],
+    "description": "加拿大国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cc",
+    "name": "科科斯（基林）群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "科科斯（基林）群岛",
+      "CC"
+    ],
+    "description": "科科斯（基林）群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cd",
+    "name": "刚果（金）国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "刚果（金）",
+      "CD"
+    ],
+    "description": "刚果（金）国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cf",
+    "name": "中非共和国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "中非共和国",
+      "CF"
+    ],
+    "description": "中非共和国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cg",
+    "name": "刚果（布）国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "刚果（布）",
+      "CG"
+    ],
+    "description": "刚果（布）国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ch",
+    "name": "瑞士国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "瑞士",
+      "CH"
+    ],
+    "description": "瑞士国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ci",
+    "name": "科特迪瓦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "科特迪瓦",
+      "CI"
+    ],
+    "description": "科特迪瓦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ck",
+    "name": "库克群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "库克群岛",
+      "CK"
+    ],
+    "description": "库克群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cl",
+    "name": "智利国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "智利",
+      "CL"
+    ],
+    "description": "智利国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cm",
+    "name": "喀麦隆国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "喀麦隆",
+      "CM"
+    ],
+    "description": "喀麦隆国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cn",
+    "name": "中国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "中国",
+      "CN"
+    ],
+    "description": "中国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-co",
+    "name": "哥伦比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "哥伦比亚",
+      "CO"
+    ],
+    "description": "哥伦比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cr",
+    "name": "哥斯达黎加国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "哥斯达黎加",
+      "CR"
+    ],
+    "description": "哥斯达黎加国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cu",
+    "name": "古巴国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "古巴",
+      "CU"
+    ],
+    "description": "古巴国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cv",
+    "name": "佛得角国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "佛得角",
+      "CV"
+    ],
+    "description": "佛得角国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cw",
+    "name": "库拉索国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "库拉索",
+      "CW"
+    ],
+    "description": "库拉索国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cx",
+    "name": "圣诞岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣诞岛",
+      "CX"
+    ],
+    "description": "圣诞岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cy",
+    "name": "塞浦路斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塞浦路斯",
+      "CY"
+    ],
+    "description": "塞浦路斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-cz",
+    "name": "捷克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "捷克",
+      "CZ"
+    ],
+    "description": "捷克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-de",
+    "name": "德国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "德国",
+      "DE"
+    ],
+    "description": "德国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-dj",
+    "name": "吉布提国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "吉布提",
+      "DJ"
+    ],
+    "description": "吉布提国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-dk",
+    "name": "丹麦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "丹麦",
+      "DK"
+    ],
+    "description": "丹麦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-dm",
+    "name": "多米尼克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "多米尼克",
+      "DM"
+    ],
+    "description": "多米尼克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-do",
+    "name": "多米尼加共和国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "多米尼加共和国",
+      "DO"
+    ],
+    "description": "多米尼加共和国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-dz",
+    "name": "阿尔及利亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿尔及利亚",
+      "DZ"
+    ],
+    "description": "阿尔及利亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ec",
+    "name": "厄瓜多尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "厄瓜多尔",
+      "EC"
+    ],
+    "description": "厄瓜多尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ee",
+    "name": "爱沙尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "爱沙尼亚",
+      "EE"
+    ],
+    "description": "爱沙尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-eg",
+    "name": "埃及国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "埃及",
+      "EG"
+    ],
+    "description": "埃及国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-eh",
+    "name": "西撒哈拉国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "西撒哈拉",
+      "EH"
+    ],
+    "description": "西撒哈拉国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-er",
+    "name": "厄立特里亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "厄立特里亚",
+      "ER"
+    ],
+    "description": "厄立特里亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-es",
+    "name": "西班牙国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "西班牙",
+      "ES"
+    ],
+    "description": "西班牙国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-et",
+    "name": "埃塞俄比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "埃塞俄比亚",
+      "ET"
+    ],
+    "description": "埃塞俄比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-fi",
+    "name": "芬兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "芬兰",
+      "FI"
+    ],
+    "description": "芬兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-fj",
+    "name": "斐济国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斐济",
+      "FJ"
+    ],
+    "description": "斐济国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-fm",
+    "name": "密克罗尼西亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "密克罗尼西亚",
+      "FM"
+    ],
+    "description": "密克罗尼西亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-fo",
+    "name": "法罗群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "法罗群岛",
+      "FO"
+    ],
+    "description": "法罗群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-fr",
+    "name": "法国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "法国",
+      "FR"
+    ],
+    "description": "法国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ga",
+    "name": "加蓬国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "加蓬",
+      "GA"
+    ],
+    "description": "加蓬国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gb",
+    "name": "英国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "英国",
+      "GB"
+    ],
+    "description": "英国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gb_eng",
+    "name": "英国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "英国",
+      "GB_ENG"
+    ],
+    "description": "英国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gb_sct",
+    "name": "英国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "英国",
+      "GB_SCT"
+    ],
+    "description": "英国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gb_wls",
+    "name": "英国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "英国",
+      "GB_WLS"
+    ],
+    "description": "英国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gd",
+    "name": "格林纳达国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "格林纳达",
+      "GD"
+    ],
+    "description": "格林纳达国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ge",
+    "name": "格鲁吉亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "格鲁吉亚",
+      "GE"
+    ],
+    "description": "格鲁吉亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gh",
+    "name": "加纳国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "加纳",
+      "GH"
+    ],
+    "description": "加纳国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gi",
+    "name": "直布罗陀国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "直布罗陀",
+      "GI"
+    ],
+    "description": "直布罗陀国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gl",
+    "name": "格陵兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "格陵兰",
+      "GL"
+    ],
+    "description": "格陵兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gm",
+    "name": "冈比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "冈比亚",
+      "GM"
+    ],
+    "description": "冈比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gn",
+    "name": "几内亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "几内亚",
+      "GN"
+    ],
+    "description": "几内亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gq",
+    "name": "赤道几内亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "赤道几内亚",
+      "GQ"
+    ],
+    "description": "赤道几内亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gr",
+    "name": "希腊国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "希腊",
+      "GR"
+    ],
+    "description": "希腊国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gt",
+    "name": "危地马拉国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "危地马拉",
+      "GT"
+    ],
+    "description": "危地马拉国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gu",
+    "name": "关岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "关岛",
+      "GU"
+    ],
+    "description": "关岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gw",
+    "name": "几内亚比绍国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "几内亚比绍",
+      "GW"
+    ],
+    "description": "几内亚比绍国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-gy",
+    "name": "圭亚那国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圭亚那",
+      "GY"
+    ],
+    "description": "圭亚那国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-hk",
+    "name": "中国香港特别行政区国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "中国香港特别行政区",
+      "HK"
+    ],
+    "description": "中国香港特别行政区国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-hm",
+    "name": "赫德岛和麦克唐纳群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "赫德岛和麦克唐纳群岛",
+      "HM"
+    ],
+    "description": "赫德岛和麦克唐纳群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-hn",
+    "name": "洪都拉斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "洪都拉斯",
+      "HN"
+    ],
+    "description": "洪都拉斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-hr",
+    "name": "克罗地亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "克罗地亚",
+      "HR"
+    ],
+    "description": "克罗地亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ht",
+    "name": "海地国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "海地",
+      "HT"
+    ],
+    "description": "海地国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-hu",
+    "name": "匈牙利国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "匈牙利",
+      "HU"
+    ],
+    "description": "匈牙利国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-id",
+    "name": "印度尼西亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "印度尼西亚",
+      "ID"
+    ],
+    "description": "印度尼西亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ie",
+    "name": "爱尔兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "爱尔兰",
+      "IE"
+    ],
+    "description": "爱尔兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-il",
+    "name": "以色列国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "以色列",
+      "IL"
+    ],
+    "description": "以色列国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-im",
+    "name": "马恩岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马恩岛",
+      "IM"
+    ],
+    "description": "马恩岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-in",
+    "name": "印度国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "印度",
+      "IN"
+    ],
+    "description": "印度国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-iq",
+    "name": "伊拉克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "伊拉克",
+      "IQ"
+    ],
+    "description": "伊拉克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-iq_kr",
+    "name": "伊拉克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "伊拉克",
+      "IQ_KR"
+    ],
+    "description": "伊拉克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ir",
+    "name": "伊朗国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "伊朗",
+      "IR"
+    ],
+    "description": "伊朗国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-is",
+    "name": "冰岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "冰岛",
+      "IS"
+    ],
+    "description": "冰岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-it",
+    "name": "意大利国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "意大利",
+      "IT"
+    ],
+    "description": "意大利国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-jm",
+    "name": "牙买加国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "牙买加",
+      "JM"
+    ],
+    "description": "牙买加国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-jo",
+    "name": "约旦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "约旦",
+      "JO"
+    ],
+    "description": "约旦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-jp",
+    "name": "日本国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "日本",
+      "JP"
+    ],
+    "description": "日本国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ke",
+    "name": "肯尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "肯尼亚",
+      "KE"
+    ],
+    "description": "肯尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kg",
+    "name": "吉尔吉斯斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "吉尔吉斯斯坦",
+      "KG"
+    ],
+    "description": "吉尔吉斯斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kh",
+    "name": "柬埔寨国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "柬埔寨",
+      "KH"
+    ],
+    "description": "柬埔寨国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ki",
+    "name": "基里巴斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "基里巴斯",
+      "KI"
+    ],
+    "description": "基里巴斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-km",
+    "name": "科摩罗国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "科摩罗",
+      "KM"
+    ],
+    "description": "科摩罗国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kn",
+    "name": "圣基茨和尼维斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣基茨和尼维斯",
+      "KN"
+    ],
+    "description": "圣基茨和尼维斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kp",
+    "name": "朝鲜国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "朝鲜",
+      "KP"
+    ],
+    "description": "朝鲜国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kr",
+    "name": "韩国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "韩国",
+      "KR"
+    ],
+    "description": "韩国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kw",
+    "name": "科威特国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "科威特",
+      "KW"
+    ],
+    "description": "科威特国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ky",
+    "name": "开曼群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "开曼群岛",
+      "KY"
+    ],
+    "description": "开曼群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-kz",
+    "name": "哈萨克斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "哈萨克斯坦",
+      "KZ"
+    ],
+    "description": "哈萨克斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-la",
+    "name": "老挝国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "老挝",
+      "LA"
+    ],
+    "description": "老挝国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lb",
+    "name": "黎巴嫩国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "黎巴嫩",
+      "LB"
+    ],
+    "description": "黎巴嫩国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lc",
+    "name": "圣卢西亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣卢西亚",
+      "LC"
+    ],
+    "description": "圣卢西亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-li",
+    "name": "列支敦士登国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "列支敦士登",
+      "LI"
+    ],
+    "description": "列支敦士登国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lk",
+    "name": "斯里兰卡国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斯里兰卡",
+      "LK"
+    ],
+    "description": "斯里兰卡国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lr",
+    "name": "利比里亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "利比里亚",
+      "LR"
+    ],
+    "description": "利比里亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ls",
+    "name": "莱索托国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "莱索托",
+      "LS"
+    ],
+    "description": "莱索托国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lt",
+    "name": "立陶宛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "立陶宛",
+      "LT"
+    ],
+    "description": "立陶宛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lu",
+    "name": "卢森堡国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "卢森堡",
+      "LU"
+    ],
+    "description": "卢森堡国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-lv",
+    "name": "拉脱维亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "拉脱维亚",
+      "LV"
+    ],
+    "description": "拉脱维亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ly",
+    "name": "利比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "利比亚",
+      "LY"
+    ],
+    "description": "利比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ma",
+    "name": "摩洛哥国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "摩洛哥",
+      "MA"
+    ],
+    "description": "摩洛哥国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mc",
+    "name": "摩纳哥国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "摩纳哥",
+      "MC"
+    ],
+    "description": "摩纳哥国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-md",
+    "name": "摩尔多瓦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "摩尔多瓦",
+      "MD"
+    ],
+    "description": "摩尔多瓦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-me",
+    "name": "黑山国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "黑山",
+      "ME"
+    ],
+    "description": "黑山国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mg",
+    "name": "马达加斯加国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马达加斯加",
+      "MG"
+    ],
+    "description": "马达加斯加国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mh",
+    "name": "马绍尔群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马绍尔群岛",
+      "MH"
+    ],
+    "description": "马绍尔群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mk",
+    "name": "北马其顿国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "北马其顿",
+      "MK"
+    ],
+    "description": "北马其顿国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ml",
+    "name": "马里国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马里",
+      "ML"
+    ],
+    "description": "马里国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mm",
+    "name": "缅甸国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "缅甸",
+      "MM"
+    ],
+    "description": "缅甸国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mn",
+    "name": "蒙古国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "蒙古",
+      "MN"
+    ],
+    "description": "蒙古国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mo",
+    "name": "中国澳门特别行政区国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "中国澳门特别行政区",
+      "MO"
+    ],
+    "description": "中国澳门特别行政区国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mr",
+    "name": "毛里塔尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "毛里塔尼亚",
+      "MR"
+    ],
+    "description": "毛里塔尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ms",
+    "name": "蒙特塞拉特国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "蒙特塞拉特",
+      "MS"
+    ],
+    "description": "蒙特塞拉特国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mt",
+    "name": "马耳他国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马耳他",
+      "MT"
+    ],
+    "description": "马耳他国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mu",
+    "name": "毛里求斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "毛里求斯",
+      "MU"
+    ],
+    "description": "毛里求斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mv",
+    "name": "马尔代夫国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马尔代夫",
+      "MV"
+    ],
+    "description": "马尔代夫国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mw",
+    "name": "马拉维国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马拉维",
+      "MW"
+    ],
+    "description": "马拉维国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mx",
+    "name": "墨西哥国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "墨西哥",
+      "MX"
+    ],
+    "description": "墨西哥国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-my",
+    "name": "马来西亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "马来西亚",
+      "MY"
+    ],
+    "description": "马来西亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-mz",
+    "name": "莫桑比克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "莫桑比克",
+      "MZ"
+    ],
+    "description": "莫桑比克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-na",
+    "name": "纳米比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "纳米比亚",
+      "NA"
+    ],
+    "description": "纳米比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ne",
+    "name": "尼日尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "尼日尔",
+      "NE"
+    ],
+    "description": "尼日尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ng",
+    "name": "尼日利亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "尼日利亚",
+      "NG"
+    ],
+    "description": "尼日利亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ni",
+    "name": "尼加拉瓜国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "尼加拉瓜",
+      "NI"
+    ],
+    "description": "尼加拉瓜国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-nl",
+    "name": "荷兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "荷兰",
+      "NL"
+    ],
+    "description": "荷兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-no",
+    "name": "挪威国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "挪威",
+      "NO"
+    ],
+    "description": "挪威国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-np",
+    "name": "尼泊尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "尼泊尔",
+      "NP"
+    ],
+    "description": "尼泊尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-nr",
+    "name": "瑙鲁国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "瑙鲁",
+      "NR"
+    ],
+    "description": "瑙鲁国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-nz",
+    "name": "新西兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "新西兰",
+      "NZ"
+    ],
+    "description": "新西兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-om",
+    "name": "阿曼国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "阿曼",
+      "OM"
+    ],
+    "description": "阿曼国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pa",
+    "name": "巴拿马国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴拿马",
+      "PA"
+    ],
+    "description": "巴拿马国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pe",
+    "name": "秘鲁国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "秘鲁",
+      "PE"
+    ],
+    "description": "秘鲁国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pf",
+    "name": "法属波利尼西亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "法属波利尼西亚",
+      "PF"
+    ],
+    "description": "法属波利尼西亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pg",
+    "name": "巴布亚新几内亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴布亚新几内亚",
+      "PG"
+    ],
+    "description": "巴布亚新几内亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ph",
+    "name": "菲律宾国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "菲律宾",
+      "PH"
+    ],
+    "description": "菲律宾国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pk",
+    "name": "巴基斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴基斯坦",
+      "PK"
+    ],
+    "description": "巴基斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pl",
+    "name": "波兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "波兰",
+      "PL"
+    ],
+    "description": "波兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pr",
+    "name": "波多黎各国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "波多黎各",
+      "PR"
+    ],
+    "description": "波多黎各国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ps",
+    "name": "巴勒斯坦领土国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴勒斯坦领土",
+      "PS"
+    ],
+    "description": "巴勒斯坦领土国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pt",
+    "name": "葡萄牙国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "葡萄牙",
+      "PT"
+    ],
+    "description": "葡萄牙国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-pw",
+    "name": "帕劳国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "帕劳",
+      "PW"
+    ],
+    "description": "帕劳国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-py",
+    "name": "巴拉圭国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "巴拉圭",
+      "PY"
+    ],
+    "description": "巴拉圭国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-qa",
+    "name": "卡塔尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "卡塔尔",
+      "QA"
+    ],
+    "description": "卡塔尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ro",
+    "name": "罗马尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "罗马尼亚",
+      "RO"
+    ],
+    "description": "罗马尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-rs",
+    "name": "塞尔维亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塞尔维亚",
+      "RS"
+    ],
+    "description": "塞尔维亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ru",
+    "name": "俄罗斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "俄罗斯",
+      "RU"
+    ],
+    "description": "俄罗斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-rw",
+    "name": "卢旺达国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "卢旺达",
+      "RW"
+    ],
+    "description": "卢旺达国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sa",
+    "name": "沙特阿拉伯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "沙特阿拉伯",
+      "SA"
+    ],
+    "description": "沙特阿拉伯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sb",
+    "name": "所罗门群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "所罗门群岛",
+      "SB"
+    ],
+    "description": "所罗门群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sc",
+    "name": "塞舌尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塞舌尔",
+      "SC"
+    ],
+    "description": "塞舌尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sd",
+    "name": "苏丹国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "苏丹",
+      "SD"
+    ],
+    "description": "苏丹国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-se",
+    "name": "瑞典国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "瑞典",
+      "SE"
+    ],
+    "description": "瑞典国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sg",
+    "name": "新加坡国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "新加坡",
+      "SG"
+    ],
+    "description": "新加坡国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-si",
+    "name": "斯洛文尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斯洛文尼亚",
+      "SI"
+    ],
+    "description": "斯洛文尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sj",
+    "name": "斯瓦尔巴和扬马延国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斯瓦尔巴和扬马延",
+      "SJ"
+    ],
+    "description": "斯瓦尔巴和扬马延国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sk",
+    "name": "斯洛伐克国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斯洛伐克",
+      "SK"
+    ],
+    "description": "斯洛伐克国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sl",
+    "name": "塞拉利昂国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塞拉利昂",
+      "SL"
+    ],
+    "description": "塞拉利昂国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sm",
+    "name": "圣马力诺国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣马力诺",
+      "SM"
+    ],
+    "description": "圣马力诺国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sn",
+    "name": "塞内加尔国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塞内加尔",
+      "SN"
+    ],
+    "description": "塞内加尔国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-so",
+    "name": "索马里国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "索马里",
+      "SO"
+    ],
+    "description": "索马里国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sr",
+    "name": "苏里南国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "苏里南",
+      "SR"
+    ],
+    "description": "苏里南国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ss",
+    "name": "南苏丹国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "南苏丹",
+      "SS"
+    ],
+    "description": "南苏丹国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-st",
+    "name": "圣多美和普林西比国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣多美和普林西比",
+      "ST"
+    ],
+    "description": "圣多美和普林西比国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sv",
+    "name": "萨尔瓦多国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "萨尔瓦多",
+      "SV"
+    ],
+    "description": "萨尔瓦多国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sx",
+    "name": "荷属圣马丁国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "荷属圣马丁",
+      "SX"
+    ],
+    "description": "荷属圣马丁国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sy",
+    "name": "叙利亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "叙利亚",
+      "SY"
+    ],
+    "description": "叙利亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-sz",
+    "name": "斯威士兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "斯威士兰",
+      "SZ"
+    ],
+    "description": "斯威士兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tc",
+    "name": "特克斯和凯科斯群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "特克斯和凯科斯群岛",
+      "TC"
+    ],
+    "description": "特克斯和凯科斯群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-td",
+    "name": "乍得国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "乍得",
+      "TD"
+    ],
+    "description": "乍得国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tg",
+    "name": "多哥国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "多哥",
+      "TG"
+    ],
+    "description": "多哥国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-th",
+    "name": "泰国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "泰国",
+      "TH"
+    ],
+    "description": "泰国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tj",
+    "name": "塔吉克斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "塔吉克斯坦",
+      "TJ"
+    ],
+    "description": "塔吉克斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tl",
+    "name": "东帝汶国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "东帝汶",
+      "TL"
+    ],
+    "description": "东帝汶国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tm",
+    "name": "土库曼斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "土库曼斯坦",
+      "TM"
+    ],
+    "description": "土库曼斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tn",
+    "name": "突尼斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "突尼斯",
+      "TN"
+    ],
+    "description": "突尼斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-to",
+    "name": "汤加国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "汤加",
+      "TO"
+    ],
+    "description": "汤加国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tr",
+    "name": "土耳其国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "土耳其",
+      "TR"
+    ],
+    "description": "土耳其国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tt",
+    "name": "特立尼达和多巴哥国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "特立尼达和多巴哥",
+      "TT"
+    ],
+    "description": "特立尼达和多巴哥国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tv",
+    "name": "图瓦卢国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "图瓦卢",
+      "TV"
+    ],
+    "description": "图瓦卢国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tw",
+    "name": "台湾国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "台湾",
+      "TW"
+    ],
+    "description": "台湾国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-tz",
+    "name": "坦桑尼亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "坦桑尼亚",
+      "TZ"
+    ],
+    "description": "坦桑尼亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ua",
+    "name": "乌克兰国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "乌克兰",
+      "UA"
+    ],
+    "description": "乌克兰国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ug",
+    "name": "乌干达国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "乌干达",
+      "UG"
+    ],
+    "description": "乌干达国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-un",
+    "name": "联合国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "联合国",
+      "UN"
+    ],
+    "description": "联合国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-us",
+    "name": "美国国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "美国",
+      "US"
+    ],
+    "description": "美国国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-uy",
+    "name": "乌拉圭国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "乌拉圭",
+      "UY"
+    ],
+    "description": "乌拉圭国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-uz",
+    "name": "乌兹别克斯坦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "乌兹别克斯坦",
+      "UZ"
+    ],
+    "description": "乌兹别克斯坦国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-va",
+    "name": "梵蒂冈国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "梵蒂冈",
+      "VA"
+    ],
+    "description": "梵蒂冈国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-vc",
+    "name": "圣文森特和格林纳丁斯国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "圣文森特和格林纳丁斯",
+      "VC"
+    ],
+    "description": "圣文森特和格林纳丁斯国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ve",
+    "name": "委内瑞拉国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "委内瑞拉",
+      "VE"
+    ],
+    "description": "委内瑞拉国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-vg",
+    "name": "英属维尔京群岛国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "英属维尔京群岛",
+      "VG"
+    ],
+    "description": "英属维尔京群岛国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-vn",
+    "name": "越南国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "越南",
+      "VN"
+    ],
+    "description": "越南国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-vu",
+    "name": "瓦努阿图国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "瓦努阿图",
+      "VU"
+    ],
+    "description": "瓦努阿图国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ws",
+    "name": "萨摩亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "萨摩亚",
+      "WS"
+    ],
+    "description": "萨摩亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-ye",
+    "name": "也门国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "也门",
+      "YE"
+    ],
+    "description": "也门国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-za",
+    "name": "南非国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "南非",
+      "ZA"
+    ],
+    "description": "南非国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-zm",
+    "name": "赞比亚国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "赞比亚",
+      "ZM"
+    ],
+    "description": "赞比亚国旗拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "flag-zw",
+    "name": "津巴布韦国旗",
+    "category": "国旗",
+    "difficulty": "简单",
+    "size": 16,
+    "tags": [
+      "国旗",
+      "津巴布韦",
+      "ZW"
+    ],
+    "description": "津巴布韦国旗拼豆图纸（Kenney CC0 素材像素化）"
   }
 ]
