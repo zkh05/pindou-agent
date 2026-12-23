@@ -111,9 +111,9 @@ Page({
     if (!this.data.imagePath || this.data.loading) return;
     this.setData({ loading: true });
     api.upload('/api/pattern', this.data.imagePath, {
-      size: this.data.size,
-      max_colors: this.data.setCount || 24,
-      fill_background: this.data.fillBg,
+      size: String(this.data.size),
+      max_colors: String(Math.min(this.data.setCount || 24, 64)),
+      fill_background: String(!!this.data.fillBg),
       sample_mode: this.data.sampleMode,
     })
       .then((result) => {
