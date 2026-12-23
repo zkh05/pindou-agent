@@ -1,1 +1,34 @@
-page { background: #fff8ee; font-size: 30rpx; color: #3d2c29; }
+page {
+  background: #F4F5F7;
+  font-size: 30rpx;
+  color: #17181A;
+  --sub: #5B6068;
+  --mute: #9AA0A8;
+  --line: #E7EAEE;
+}
+.mask {
+  position: fixed; inset: 0; background: rgba(23, 24, 26, .45);
+  display: flex; align-items: flex-end; justify-content: center; z-index: 99;
+}
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.sheet-title { font-size: 36rpx; font-weight: 700; }
+.sheet-close { font-size: 44rpx; color: var(--mute); padding: 0 8rpx; line-height: 1; }
+.seg {
+  display: flex; background: #EEF0F3; border-radius: 999rpx; padding: 6rpx;
+}
+.seg-item {
+  flex: 1; text-align: center; padding: 14rpx 0; font-size: 26rpx;
+  color: var(--sub); border-radius: 999rpx;
+}
+.seg-item.on { background: #fff; color: #17181A; font-weight: 600; box-shadow: 0 2rpx 8rpx rgba(23,24,26,.08); }
+.btn-primary {
+  background: #17181A; color: #fff; text-align: center; border-radius: 999rpx;
+  font-size: 28rpx; font-weight: 600;
+}
+.btn-ghost {
+  background: #EEF0F3; color: #17181A; text-align: center; border-radius: 999rpx;
+  font-size: 28rpx;
+}
+.btn-primary.disabled, .btn-ghost.disabled { opacity: .45; }
+.empty { text-align: center; color: var(--mute); font-size: 26rpx; padding: 60rpx 0; }
+.card { background: #fff; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(23,24,26,.04); }
