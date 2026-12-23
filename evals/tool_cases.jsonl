@@ -22,3 +22,29 @@
 {"input": "北京哪里有手工店", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "北京"}}
 {"input": "谢谢你", "expected_tool": null, "expected_args": null}
 {"input": "今天天气怎么样", "expected_tool": null, "expected_args": null}
+{"input": "F5 是什么颜色", "expected_tool": "lookup_bead_color", "expected_args": {"code": "F5"}}
+{"input": "查 G14", "expected_tool": "lookup_bead_color", "expected_args": {"code": "G14"}}
+{"input": "d3 色号长啥样", "expected_tool": "lookup_bead_color", "expected_args": {"code": "D3"}}
+{"input": "#FFA1C5 用哪个豆子", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#FFA1C5"}}
+{"input": "这个粉色 #FFC0CB 选什么色号", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#FFC0CB"}}
+{"input": "熨烫温度怎么控制", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "拼豆板怎么选购", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "豆子怎么保存", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "推荐适合情侣的图案", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "有没有猫咪图纸", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "找一张简单的图纸", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "上海有没有拼豆店", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "上海"}}
+{"input": "广州哪里有手工店", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "广州"}}
+{"input": "1000颗10种颜色多少钱", "expected_tool": "estimate_pattern_cost", "expected_args": null}
+{"input": "拼一张图成本多少", "expected_tool": "estimate_pattern_cost", "expected_args": null}
+{"input": "预算大概要多少", "expected_tool": "estimate_pattern_cost", "expected_args": null}
+{"input": "你是谁", "expected_tool": null, "expected_args": null}
+{"input": "讲个笑话", "expected_tool": null, "expected_args": null}
+{"input": "拼豆好玩吗", "expected_tool": null, "expected_args": null}
+{"input": "再见", "expected_tool": null, "expected_args": null}
+{"input": "A5 是黄色吗", "expected_tool": "lookup_bead_color", "expected_args": {"code": "A5"}}
+{"input": "烫豆子有什么技巧", "expected_tool": "search_pindou_knowledge", "expected_args": null}
+{"input": "推荐生日礼物图案", "expected_tool": "search_bead_patterns", "expected_args": null}
+{"input": "深圳有拼豆店吗", "expected_tool": "find_nearby_pindou_shops", "expected_args": {"city": "深圳"}}
+{"input": "#50A9F0 最接近哪个色号", "expected_tool": "find_nearest_bead_color", "expected_args": {"hex_color": "#50A9F0"}}
+{"input": "新手选购什么品牌", "expected_tool": "search_pindou_knowledge", "expected_args": null}

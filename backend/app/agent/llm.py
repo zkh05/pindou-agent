@@ -41,6 +41,13 @@ class MockChatModel(BaseChatModel):
                 if m:
                     reply = f"你刚才问的是 {m.group(1).upper()}（mock 模式从会话历史中回忆）。"
                     return ChatResult(generations=[ChatGeneration(message=AIMessage(content=reply))])
+        if any(k in text for k in ("多少钱", "成本", "预算")):
+            nums = [int(n) for n in re.findall(r"\d+", text)]
+            call = {"name": "estimate_pattern_cost",
+                    "args": {"total_beads": nums[0] if nums else 1000,
+                             "color_count": nums[1] if len(nums) > 1 else 10},
+                    "id": uuid.uuid4().hex, "type": "tool_call"}
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(content="", tool_calls=[call]))])
         # 知识/图纸/店铺意图（mock 规则，真实模型靠工具 docstring 判断）
         if any(k in text for k in ("熨", "烫", "保存", "品牌", "选购", "新手入门", "胶带")):
             call = {"name": "search_pindou_knowledge", "args": {"query": text},
