@@ -208,11 +208,11 @@ Component({
       }
 
       // 色号：格子够大才画，否则糊成一团
-      if (this.data.showCodes && cell >= 15) {
+      if (this.data.showCodes && cell >= 9) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = 'rgba(0,0,0,.62)';
-        ctx.font = `${Math.max(8, Math.min(13, Math.round(cell * 0.38)))}px sans-serif`;
+        ctx.font = `${Math.max(7, Math.min(13, Math.round(cell * 0.38)))}px sans-serif`;
         for (let r = r0; r <= r1; r++) {
           for (let c = c0; c <= c1; c++) {
             const code = this.flatCodes[r * size + c];
@@ -253,7 +253,7 @@ Component({
       ctx.stroke();
 
       ctx.fillStyle = '#3A2B00';
-      ctx.font = `${Math.max(8, Math.min(11, cell * 0.5))}px sans-serif`;
+      ctx.font = `${Math.max(7, Math.min(11, cell * 0.5))}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const cyTop = RULER / 2;
