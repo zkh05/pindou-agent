@@ -114,3 +114,13 @@ flowchart TD
 
 结论：免费小模型工具选择准确率与速度均明显不足，正式演示切 deepseek-flash；
 抽象层为 OpenAI 兼容接口，改 `.env` 三行即可切换（`evals/compare_models.py` 复现）。
+
+压力测试（`evals/load_test.py`，20 并发 / 200 请求，健康检查+图纸推荐+色号集）：
+
+| 版本 | QPS | 平均 | P95 |
+|---|---|---|---|
+| 优化前 | 7.8 | 2437 ms | 7145 ms |
+| 优化后 | 566.3 | 25 ms | 94 ms |
+
+瓶颈是推荐接口每张图重复读取 1MB 的 `patterns/grids.json`；
+给 grids 与 catalog 加进程内缓存后 QPS 提升约 72 倍。
