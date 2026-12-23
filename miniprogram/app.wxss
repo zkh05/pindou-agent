@@ -35,3 +35,22 @@ page {
 .card { background: #fff; border-radius: 24rpx; box-shadow: 0 8rpx 24rpx rgba(23,24,26,.04); }
 
 view, text, image, input { box-sizing: border-box; }
+.sheet {
+  width: 100%; background: #fff; border-radius: 36rpx 36rpx 0 0;
+  padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  max-height: 88vh; display: flex; flex-direction: column;
+}
+.sheet-body { overflow-y: auto; }
+.sheet-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 22rpx; border-top: 1rpx solid var(--line); margin-top: 10rpx;
+}
+.between { display: flex; align-items: center; justify-content: space-between; }
+.strip { display: flex; border-radius: 8rpx; overflow: hidden; }
+.strip-item { flex: 1; height: 100%; }
+.btn-dark {
+  background: #17181A; color: #fff; padding: 20rpx 44rpx; border-radius: 999rpx;
+  font-size: 27rpx; font-weight: 600;
+}
+.picked { color: var(--sub); font-size: 25rpx; }
+.picked-name { color: #17181A; font-weight: 700; }
