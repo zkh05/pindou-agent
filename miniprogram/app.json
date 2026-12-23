@@ -21,27 +21,19 @@
     "list": [
       {
         "pagePath": "pages/home/home",
-        "text": "首页",
-        "iconPath": "images/tab-home.png",
-        "selectedIconPath": "images/tab-home-on.png"
+        "text": "首页"
       },
       {
         "pagePath": "pages/works/works",
-        "text": "作品",
-        "iconPath": "images/tab-works.png",
-        "selectedIconPath": "images/tab-works-on.png"
+        "text": "作品"
       },
       {
         "pagePath": "pages/templates/templates",
-        "text": "图纸",
-        "iconPath": "images/tab-grid.png",
-        "selectedIconPath": "images/tab-grid-on.png"
+        "text": "图纸"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "我的",
-        "iconPath": "images/tab-me.png",
-        "selectedIconPath": "images/tab-me-on.png"
+        "text": "我的"
       }
     ],
     "color": "#9AA0A8",
