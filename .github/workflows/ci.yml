@@ -3,7 +3,9 @@ name: CI
 on:
   push:
     分支: [main]
+    paths: ["backend/**", "mcp-server/**", "evals/**", "ruff.toml", ".github/workflows/ci.yml"]
   pull_request:
+    paths: ["backend/**", "mcp-server/**", "evals/**", "ruff.toml", ".github/workflows/ci.yml"]
 
 jobs:
   backend:
