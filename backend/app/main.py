@@ -3,7 +3,7 @@
 运行：uvicorn app.main:app --reload --port 8000
 """
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
 from app.agent.graph import chat, delete_session
@@ -68,17 +68,27 @@ def api_nearest(hex_color: str) -> list[dict]:
 async def api_pattern(file: UploadFile = File(...), size: int = 29,
                       max_colors: int = 24, mirror: bool = False,
                       fill_background: bool = False,
-                      subject_only: bool = False) -> dict:
+                      subject_only: bool = False,
+                      sample_mode: str = "standard") -> dict:
     """上传图片生成图纸：网格色号 + 用量 + 采购清单。"""
     data = await file.read()
     try:
         return image_to_pattern(data, size=size, max_colors=max_colors,
                                 mirror=mirror, fill_background=fill_background,
-                                subject_only=subject_only)
+                                subject_only=subject_only,
+                                sample_mode=sample_mode)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
     except Exception as e:
         raise HTTPException(status_code=422, detail="图片无法解析，请换一张试试") from e
+
+
+@app.get("/api/palette")
+def api_palette() -> dict:
+    """MARD 色号集：全色 + 各套装子集（供选色板和套装选择器用）。"""
+    from app.tools.thumbs import palette_sets
+
+    return {"brand": "MARD", "sets": palette_sets()}
 
 
 @app.delete("/api/sessions/{session_id}")
@@ -120,7 +130,7 @@ def api_patterns_search(q: str, top_k: int = 5, category: str | None = None,
     """图纸语义搜索，可按分类/难度过滤。"""
     from app.rag.patterns import search_patterns
 
-    return search_patterns(q, top_k, category, difficulty)
+    return [_with_art_size(p) for p in search_patterns(q, top_k, category, difficulty)]
 
 
 @app.get("/api/patterns/recommend")
@@ -130,7 +140,15 @@ def api_patterns_recommend(category: str | None = None,
     """推荐页：按分类/难度浏览图纸。"""
     from app.rag.patterns import recommend
 
-    return recommend(category, difficulty, limit)
+    return [_with_art_size(p) for p in recommend(category, difficulty, limit)]
+
+
+def _with_art_size(pattern: dict) -> dict:
+    """补上像素画实际边长：目录里的 size 是建议成品尺寸，实际网格可能更小。"""
+    from app.tools.seed_art import seed_grid
+
+    grid = seed_grid(pattern["id"])
+    return {**pattern, "art_size": len(grid) if grid else pattern.get("size", 0)}
 
 
 @app.get("/api/shops")
@@ -164,6 +182,20 @@ def api_pattern_preview(pattern_id: str, category: str = "日常") -> dict:
                     for row in grid]
         return {"id": pattern_id, "grid": hex_grid, "codes": grid}
     return {"id": pattern_id, "grid": preview_grid(pattern_id, category)}
+
+
+@app.get("/api/patterns/{pattern_id}/preview.png")
+def api_pattern_preview_png(pattern_id: str, category: str = "日常",
+                            px: int = 240) -> Response:
+    """种子图纸缩略图：列表页直接显示，省掉前端渲染上千个单元格。"""
+    from app.tools.preview import preview_grid
+    from app.tools.seed_art import seed_grid
+    from app.tools.thumbs import render_thumb
+
+    grid = seed_grid(pattern_id) or preview_grid(pattern_id, category)
+    png = render_thumb(grid, target=max(64, min(px, 720)))
+    return Response(content=png, media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 class MemoryRequest(BaseModel):
@@ -248,39 +280,6 @@ async def api_recognize_color(file: UploadFile = File(...)) -> list[dict]:
     return results
 
 
-@app.get("/api/works/{work_id}/preview.png")
-def api_work_preview_png(work_id: int, user_id: str = "default", px: int = 240):
-    from fastapi import HTTPException, Response
-
-    from app.agent.works import get_work
-    from app.tools.thumbs import render_thumb
-
-    work = get_work(user_id, work_id)
-    grid = (work or {}).get("payload", {}).get("grid") if work else None
-    if not grid:
-        # 收藏的种子图纸 payload 里可能只有 id，按种子图渲染
-        pid = (work or {}).get("payload", {}).get("id") if work else None
-        if pid:
-            from app.tools.seed_art import seed_grid
-            grid = seed_grid(pid)
-    if not grid:
-        raise HTTPException(status_code=404, detail="无预览图")
-    return Response(content=render_thumb(grid, target=px), media_type="image/png")
-
-
-@app.get("/api/patterns/{pattern_id}/preview.png")
-def api_pattern_preview_png(pattern_id: str, category: str = "", px: int = 240):
-    from fastapi import HTTPException, Response
-
-    from app.tools.seed_art import seed_grid
-    from app.tools.thumbs import render_thumb
-
-    grid = seed_grid(pattern_id)
-    if not grid:
-        raise HTTPException(status_code=404, detail="无预览图")
-    return Response(content=render_thumb(grid, target=px), media_type="image/png")
-
-
 @app.get("/api/works/{work_id}")
 def api_get_work(work_id: int, user_id: str = "default") -> dict:
     from fastapi import HTTPException
@@ -291,6 +290,30 @@ def api_get_work(work_id: int, user_id: str = "default") -> dict:
     if not work:
         raise HTTPException(status_code=404, detail="作品不存在")
     return work
+
+
+@app.get("/api/works/{work_id}/preview.png")
+def api_work_preview_png(work_id: int, user_id: str = "default",
+                         px: int = 240) -> Response:
+    """作品缩略图：按作品里存下的色号/颜色渲染，列表页直接用图。"""
+    from app.agent.works import get_work
+    from app.tools.thumbs import hex_of, render_thumb, render_thumb_with_hex
+
+    work = get_work(user_id, work_id)
+    if not work:
+        raise HTTPException(status_code=404, detail="作品不存在")
+    payload = work.get("payload") or {}
+    grid = payload.get("grid") or []
+    hex_map = {u["code"]: u["hex"] for u in payload.get("usage") or [] if u.get("code")}
+    if not grid and payload.get("id"):
+        from app.tools.seed_art import seed_grid
+        grid = seed_grid(payload["id"]) or []
+    sizes = {len(row) for row in grid}
+    if not grid or len(sizes) != 1:
+        raise HTTPException(status_code=422, detail="作品网格不完整")
+    png = render_thumb_with_hex(grid, hex_map, target=max(64, min(px, 720)), fallback=hex_of)
+    return Response(content=png, media_type="image/png",
+                    headers={"Cache-Control": "public, max-age=60"})
 
 
 class RenameRequest(BaseModel):
