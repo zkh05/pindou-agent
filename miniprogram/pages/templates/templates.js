@@ -8,7 +8,7 @@ Page({
     loading: false,
     items: [],
     shown: [],
-    categories: ['全部', '动物', '食物', '植物', '节日', '风景', '人物', '日常'],
+    categories: ['全部', '动物', '食物', '植物', '节日', '风景', '人物', '日常', '国旗'],
     active: '全部',
     maxSize: 104,
     preview: null,
