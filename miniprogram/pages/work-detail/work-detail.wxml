@@ -1,41 +1,58 @@
 <view class="page">
-  <view class="title-row">
+  <view class="head">
     <view class="title">{{title}}</view>
-    <button class="mini" bindtap="openRename">改名</button>
-    <button class="mini danger" bindtap="onDelete">删除</button>
+    <view class="mini-actions">
+      <view class="mini-btn" bindtap="openRename">改名</view>
+      <view class="mini-btn danger" bindtap="onDelete">删除</view>
+    </view>
   </view>
-  <view class="zoom-btns">
-    <button class="mini light" bindtap="zoomOut">缩小</button>
-    <button class="mini light" bindtap="zoomIn">放大</button>
-    <button class="mini light" bindtap="zoomReset">还原</button>
+  <view class="meta">{{size}}×{{size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放查看</view>
+
+  <view class="canvas-wrap">
+    <view class="canvas-layer" hidden="{{showRename}}">
+      <pindou-grid
+        size="{{size}}"
+        codes="{{codes}}"
+        hexes="{{hexes}}"
+        showCodes="{{showCodes}}"
+        showGrid="{{showGrid}}" />
+    </view>
   </view>
-  <view wx:if="{{showRename}}" class="mask" bindtap="closeRename">
+
+  <view class="grid-actions">
+    <view class="ghost-chip" bindtap="toggleCodes">{{showCodes ? '隐藏色号' : '显示色号'}}</view>
+    <view class="ghost-chip" bindtap="onEdit">编辑调整</view>
+    <view class="ghost-chip strong" bindtap="exportImage">导出到相册</view>
+  </view>
+
+  <view class="card mat-card">
+    <view class="between">
+      <view class="mat-title">材料清单</view>
+      <view class="mat-meta">{{payload.color_count}} 色 · {{payload.total_beads}} 颗</view>
+    </view>
+    <view class="strip mat-strip">
+      <view wx:for="{{usage}}" wx:key="code" class="strip-item" style="background: {{item.hex}};"></view>
+    </view>
+    <view class="usage-list">
+      <view wx:for="{{usage}}" wx:key="code" class="usage-row">
+        <view class="swatch" style="background: {{item.hex}};"></view>
+        <view class="usage-code">{{item.code}}</view>
+        <view class="usage-count">{{item.count}} 颗</view>
+        <view class="usage-pack">约 {{item.packs}} 包</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showRename}}" class="mask center" bindtap="closeRename">
     <view class="dialog" catchtap="noop">
       <view class="dialog-title">修改作品名</view>
       <input class="dialog-input" value="{{draftTitle}}" bindinput="onDraft" placeholder="输入新名称" focus />
       <view class="dialog-btns">
-        <button class="mini light" bindtap="closeRename">取消</button>
-        <button class="mini" bindtap="onRename">确定</button>
+        <view class="btn-ghost" bindtap="closeRename">取消</view>
+        <view class="btn-primary" bindtap="onRename">确定</view>
       </view>
     </view>
   </view>
-  <view class="sub">{{payload.size}}×{{payload.size}} · {{payload.total_beads}} 颗 · {{payload.color_count}} 色 · 双指缩放拖动查看</view>
-  <view class="board">
-    <view class="ruler-x"><view wx:for="{{coords}}" wx:key="*this" class="ruler-num" style="width: {{cellW}}%;">{{item}}</view></view>
-  <movable-area class="zoom-area">
-    <movable-view class="zoom-view" direction="all" scale scale-min="1" scale-max="6" scale-value="{{scale}}">
-      <view class="grid">
-        <view wx:for="{{cells}}" wx:key="id" class="cell" style="background: {{item.hex}}; width: {{cellW}}%; height: {{cellW}}%;">
-          <text class="code">{{item.code}}</text>
-        </view>
-      </view>
-    </movable-view>
-  </movable-area>
-    <view class="ruler-x"><view wx:for="{{coords}}" wx:key="*this" class="ruler-num" style="width: {{cellW}}%;">{{item}}</view></view>
-  </view>
-  <view class="usage-title">材料清单</view>
-  <view wx:for="{{payload.usage}}" wx:key="code" class="usage-row">
-    <view class="swatch" style="background: {{item.hex}};"></view>
-    <text>{{item.code}} · {{item.count}} 颗 · 约 {{item.packs}} 包</text>
-  </view>
+
+  <canvas type="2d" id="exportCanvas" class="hidden-canvas"></canvas>
 </view>

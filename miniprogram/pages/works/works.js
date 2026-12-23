@@ -1,25 +1,70 @@
 const app = getApp();
+const api = require('../../utils/api');
+const { relTime } = require('../../utils/grid');
+
 Page({
-  data: { works: [], kind: "work" },
-  onLoad(options) { if (options.kind) this.setData({ kind: options.kind }); },
+  data: {
+    apiBase: '',
+    kind: 'work',
+    works: [],
+    favorites: [],
+    loading: false,
+    list: [],
+  },
+
+  onLoad() {
+    this.setData({ apiBase: app.globalData.apiBase });
+  },
+
   onShow() {
-    wx.request({
-      url: app.globalData.apiBase + "/api/works",
-      data: { kind: this.data.kind },
-      success: (res) => {
-        const works = (res.data || []).map((w) => {
-          const hexByCode = {};
-          ((w.payload || {}).usage || []).forEach((u) => { hexByCode[u.code] = u.hex; });
-          const cells = [];
-          ((w.payload || {}).grid || []).forEach((row) =>
-            row.forEach((code) => cells.push({ id: cells.length, c: code ? hexByCode[code] : null })));
-          w.cells = cells;
-          w.cellW = 100 / ((w.payload || {}).size || 29);
-          return w;
-        });
-        this.setData({ works });
-      },
+    if (app.globalData.worksKind) {
+      this.setData({ kind: app.globalData.worksKind });
+      app.globalData.worksKind = '';
+    }
+    this.loadAll();
+  },
+
+  loadAll() {
+    this.setData({ loading: true });
+    Promise.all([
+      api.get('/api/works', { kind: 'work' }).catch(() => []),
+      api.get('/api/works', { kind: 'favorite' }).catch(() => []),
+    ]).then(([works, favorites]) => {
+      this.setData({
+        works: (works || []).map(this.decorate),
+        favorites: (favorites || []).map(this.decorate),
+        loading: false,
+      });
+      this.syncList();
     });
   },
-  onOpen(e) { wx.navigateTo({ url: "/pages/work-detail/work-detail?id=" + this.data.works[e.currentTarget.dataset.index].id }); },
+
+  decorate(w) {
+    const payload = w.payload || {};
+    return {
+      id: w.id,
+      title: w.title,
+      size: payload.size || (payload.art_size || 29),
+      beads: payload.total_beads || 0,
+      colors: payload.color_count || 0,
+      time: relTime(w.created_at),
+      thumb: `${app.globalData.apiBase}/api/works/${w.id}/preview.png?px=240`,
+    };
+  },
+
+  syncList() {
+    this.setData({ list: this.data.kind === 'work' ? this.data.works : this.data.favorites });
+  },
+
+  onKind(e) {
+    this.setData({ kind: e.currentTarget.dataset.kind });
+    this.syncList();
+  },
+
+  newBlank() { wx.navigateTo({ url: '/pages/board/board?mode=blank' }); },
+  fromPhoto() { wx.navigateTo({ url: '/pages/pattern/pattern' }); },
+  openWork(e) {
+    const item = this.data.list[e.currentTarget.dataset.index];
+    wx.navigateTo({ url: `/pages/work-detail/work-detail?id=${item.id}&kind=${this.data.kind}` });
+  },
 });

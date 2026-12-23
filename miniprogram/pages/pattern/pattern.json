@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "图片转图纸" }
+{
+  "navigationBarTitleText": "照片转图纸",
+  "usingComponents": {
+    "pindou-grid": "/components/pindou-grid/pindou-grid"
+  }
+}

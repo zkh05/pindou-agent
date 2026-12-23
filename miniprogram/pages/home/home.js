@@ -1,29 +1,35 @@
 const app = getApp();
+const api = require('../../utils/api');
+
 Page({
-  data: { recommend: [] },
-  onShow() {
-    wx.request({
-      url: app.globalData.apiBase + "/api/patterns/recommend",
-      success: (res) => {
-        const items = (res.data || []).slice(0, 8);
-        this.setData({ recommend: items });
-        items.forEach((item, idx) => {
-          wx.request({
-            url: app.globalData.apiBase + "/api/patterns/" + item.id + "/preview",
-            data: { category: item.category },
-            success: (r) => {
-              const cells = [];
-              (r.data.grid || []).forEach((row) => row.forEach((c) => cells.push({ id: cells.length, c })));
-              this.setData({ [`recommend[${idx}].cells`]: cells });
-            },
-          });
-        });
-      },
-    });
+  data: { apiBase: "", recommend: [], navTop: 40 },
+
+  onLoad() {
+    const win = (wx.getWindowInfo && wx.getWindowInfo()) || wx.getSystemInfoSync();
+    // 自定义导航：让品牌头从状态栏下方开始，避开右上角胶囊
+    this.setData({ apiBase: app.globalData.apiBase, navTop: win.statusBarHeight + 8 });
   },
-  goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
-  goChat() { wx.switchTab({ url: "/pages/chat/chat" }); },
-  goBoard() { wx.navigateTo({ url: "/pages/board/board" }); },
-  goColor() { wx.navigateTo({ url: "/pages/color/color" }); },
-  goTemplates() { wx.switchTab({ url: "/pages/templates/templates" }); },
+
+  onShow() {
+    if (!this.data.recommend.length) this.loadRecommend();
+  },
+
+  loadRecommend() {
+    api.get('/api/patterns/recommend', { limit: 8 })
+      .then((list) => this.setData({ recommend: (list || []).slice(0, 8) }))
+      .catch(() => {});
+  },
+
+  goPattern() { wx.navigateTo({ url: '/pages/pattern/pattern' }); },
+  goBoard() { wx.navigateTo({ url: '/pages/board/board?mode=blank' }); },
+  goColor() { wx.navigateTo({ url: '/pages/color/color' }); },
+  goChat() { wx.navigateTo({ url: '/pages/chat/chat' }); },
+  goTemplates() { wx.switchTab({ url: '/pages/templates/templates' }); },
+  goMap() { wx.navigateTo({ url: '/pages/map/map' }); },
+  onRecTap(e) {
+    const item = this.data.recommend[e.currentTarget.dataset.index];
+    // tabBar 页面不能带参数跳转，用 globalData 传「要定位的图纸」
+    app.globalData.templateFocus = item.id;
+    wx.switchTab({ url: '/pages/templates/templates' });
+  },
 });

@@ -1,15 +1,40 @@
 <view class="page">
-  <button class="pick" bindtap="onPick">拍一张 / 选图片识别色号</button>
-  <view wx:if="{{loading}}" class="tip">识别中…</view>
-  <view wx:if="{{results.length}}" class="list">
-    <view class="title">图片主色与最接近的豆子</view>
-    <view wx:for="{{results}}" wx:key="code" class="row">
-      <view class="swatch" style="background: {{item.hex}};"></view>
-      <text class="arrow">→</text>
-      <view class="swatch" style="background: {{item.bead_hex}};"></view>
-      <text class="code">{{item.code}}</text>
-      <text class="share">{{item.share * 100}}%</text>
+  <view class="pick-card" bindtap="onPick">
+    <image wx:if="{{imagePath}}" class="picked" src="{{imagePath}}" mode="aspectFill" />
+    <view wx:else class="pick-empty">
+      <view class="pick-ico"></view>
+      <view class="pick-title">拍一张 / 选一张图片</view>
+      <view class="pick-sub">识别图片主色，找到最接近的 MARD 色号</view>
+      <view class="pick-btn">选择图片</view>
     </view>
-    <view class="note">屏幕颜色与实物豆子有偏差，以色号为准</view>
+    <view wx:if="{{imagePath}}" class="pick-change">换一张</view>
   </view>
+
+  <view wx:if="{{loading}}" class="empty">识别中…</view>
+
+  <block wx:if="{{results.length}}">
+    <view class="result-head">
+      <text class="result-title">主色 → 最接近的豆子</text>
+      <text class="result-tip">长按色号可复制</text>
+    </view>
+    <view class="result-list">
+      <view wx:for="{{results}}" wx:key="code" class="result-row" bindlongpress="onCopy" data-code="{{item.code}}">
+        <view class="pair">
+          <view class="swatch big" style="background: {{item.hex}};"></view>
+          <view class="pair-arrow">→</view>
+          <view class="swatch big bead" style="background: {{item.bead_hex}};"></view>
+        </view>
+        <view class="row-main">
+          <view class="row-code">{{item.code}}</view>
+          <view class="row-share">占比 {{item.shareText}}%</view>
+        </view>
+        <view class="bar">
+          <view class="bar-fill" style="width: {{item.shareText}}%; background: {{item.bead_hex}};"></view>
+        </view>
+      </view>
+    </view>
+    <view class="note">屏幕颜色受拍照光线影响，实物以色号为准</view>
+  </block>
+
+  <view wx:if="{{!results.length && !loading}}" class="note top">适合识别纯色布料、墙纸和实物拼豆的色号</view>
 </view>

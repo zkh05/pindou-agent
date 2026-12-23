@@ -1,125 +1,243 @@
 const app = getApp();
+const api = require('../../utils/api');
+const { exportPattern } = require('../../utils/exporter');
+const { fromPatternResult, toGrid } = require('../../utils/grid');
 
 Page({
-  data: { loading: false, result: null, cells: [], size: 52, showCode: true, mirror: false, fillBg: true, subjectOnly: false, coords: [], maxColors: 48, view: "pattern", originalPath: "" },
-  onSize(e) { this.setData({ size: Number(e.currentTarget.dataset.size) }); },
-  onColors(e) { this.setData({ maxColors: Number(e.currentTarget.dataset.n) }); },
-  onToggleCode() { this.setData({ showCode: !this.data.showCode }); },
-  onMirror() { this.setData({ mirror: !this.data.mirror }); },
-  onFillBg() { this.setData({ fillBg: !this.data.fillBg }); },
-  onSubject() { this.setData({ subjectOnly: !this.data.subjectOnly }); },
-  saveWork() {
-    if (!this.data.result) return;
-    wx.request({
-      url: app.globalData.apiBase + "/api/works",
-      method: "POST",
-      data: { kind: "work", title: "图纸 " + this.data.result.size + "x" + this.data.result.size,
-              payload: this.data.result },
-      success: () => wx.showToast({ title: "已保存" }),
-    });
+  data: {
+    apiBase: '',
+    step: 'config',
+    imagePath: '',
+    size: 50,
+    sizes: [
+      { n: 29, label: '29×29', desc: '一块标准拼豆板，做钥匙扣刚好' },
+      { n: 50, label: '50×50', desc: '常用尺寸，头像和插画都合适' },
+      { n: 64, label: '64×64', desc: '细节更多，适合做挂画' },
+      { n: 80, label: '80×80', desc: '大幅作品，建议用 4 块板拼' },
+      { n: 104, label: '104×104', desc: '海报级，需要耐心' },
+    ],
+    sets: [],
+    setIndex: 0,
+    setName: 'MARD 全色',
+    setCount: 221,
+    setStrip: [],
+    fillBg: true,
+    sampleMode: 'standard',
+    loading: false,
+    result: null,
+    codes: [],
+    hexes: [],
+    view: 'pattern',
+    showCodes: true,
+    showSizeSheet: false,
+    showSetSheet: false,
+    showMaterials: false,
+    showExport: false,
+    pendingSet: 0,
+    exportOpts: {
+      quality: 'high',
+      showName: true,
+      title: '',
+      gridColor: 'dark',
+      sortBy: 'code',
+      flipH: false,
+      flipV: false,
+    },
+    previewPath: '',
+    showPreview: false,
   },
-  exportImage() {
-    const { result, cells } = this.data;
-    if (!result) return;
-    const query = wx.createSelectorQuery();
-    query.select("#exportCanvas").fields({ node: true, size: true }).exec((res) => {
-      const canvas = res[0].node;
-      const ctx = canvas.getContext("2d");
-      const size = result.size;
-      const cell = 36, ruler = 40, titleH = 60, legendH = 110;
-      const W = ruler * 2 + size * cell;
-      const H = titleH + ruler * 2 + size * cell + legendH;
-      canvas.width = W; canvas.height = H;
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#3d2c29"; ctx.font = "bold 34px sans-serif";
-      ctx.textAlign = "left"; ctx.textBaseline = "middle";
-      ctx.fillText("拼豆图纸 " + size + "x" + size, 24, titleH / 2);
-      const ox = ruler, oy = titleH + ruler;
-      // 坐标尺
-      ctx.fillStyle = "#ffd60a";
-      ctx.fillRect(ox, titleH, size * cell, ruler);
-      ctx.fillRect(ox, oy + size * cell, size * cell, ruler);
-      ctx.fillRect(0, oy, ruler, size * cell);
-      ctx.fillRect(ox + size * cell, oy, ruler, size * cell);
-      ctx.fillStyle = "#3d2c29"; ctx.font = "20px sans-serif"; ctx.textAlign = "center";
-      for (let i = 0; i < size; i++) {
-        const cx = ox + i * cell + cell / 2, cy = oy + i * cell + cell / 2;
-        ctx.fillText(String(i + 1), cx, titleH + ruler / 2);
-        ctx.fillText(String(i + 1), cx, oy + size * cell + ruler / 2);
-        ctx.fillText(String(i + 1), ruler / 2, cy);
-        ctx.fillText(String(i + 1), ox + size * cell + ruler / 2, cy);
-      }
-      // 网格 + 色号，5格虚线 10格实线
-      cells.forEach((cellData, i) => {
-        const col = i % size, row = Math.floor(i / size);
-        const x = ox + col * cell, y = oy + row * cell;
-        ctx.fillStyle = cellData.hex === "transparent" ? "#ffffff" : cellData.hex;
-        ctx.fillRect(x, y, cell, cell);
-        ctx.strokeStyle = "rgba(0,0,0,.15)"; ctx.lineWidth = 1;
-        ctx.strokeRect(x, y, cell, cell);
-        if (cellData.code) {
-          ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.font = "17px sans-serif";
-          ctx.fillText(cellData.code, x + cell / 2, y + cell / 2);
-        }
-      });
-      ctx.strokeStyle = "rgba(0,0,0,.55)";
-      for (let i = 0; i <= size; i += 5) {
-        ctx.lineWidth = i % 10 === 0 ? 3 : 1.5;
-        ctx.setLineDash(i % 10 === 0 ? [] : [8, 6]);
-        ctx.beginPath(); ctx.moveTo(ox + i * cell, oy); ctx.lineTo(ox + i * cell, oy + size * cell); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(ox, oy + i * cell); ctx.lineTo(ox + size * cell, oy + i * cell); ctx.stroke();
-      }
-      ctx.setLineDash([]);
-      // 底部色表
-      let lx = 24; const ly = oy + size * cell + ruler + 18;
-      ctx.textAlign = "center";
-      result.usage.forEach((u) => {
-        if (lx > W - 110) return;
-        ctx.fillStyle = u.hex; ctx.fillRect(lx, ly, 84, 56);
-        ctx.strokeStyle = "#ddd"; ctx.strokeRect(lx, ly, 84, 56);
-        ctx.fillStyle = "#3d2c29"; ctx.font = "bold 22px sans-serif";
-        ctx.fillText(u.code, lx + 42, ly + 30);
-        ctx.font = "18px sans-serif"; ctx.fillText(String(u.count), lx + 42, ly + 78);
-        lx += 96;
-      });
-      wx.canvasToTempFilePath({
-        canvas,
-        success: (r) => wx.saveImageToPhotosAlbum({
-          filePath: r.tempFilePath,
-          success: () => wx.showToast({ title: "已保存到相册" }),
-          fail: () => wx.showToast({ title: "保存失败，检查相册权限", icon: "none" }),
-        }),
-      });
-    });
+
+  onLoad() {
+    this.setData({ apiBase: app.globalData.apiBase });
+    api.get('/api/palette')
+      .then((res) => {
+        const sets = res.sets || [];
+        const all = sets[0] || { name: 'MARD 全色', count: 0, colors: [] };
+        this.setData({
+          sets,
+          setName: all.name,
+          setCount: all.count,
+          setStrip: (all.colors || []).filter((_, i) => i % Math.max(1, Math.floor(all.count / 12)) === 0).slice(0, 12).map((c) => c.hex),
+        });
+      })
+      .catch(() => {});
   },
-  onView(e) { this.setData({ view: e.currentTarget.dataset.view }); },
-  onPick() {
+
+  /* ---------- 配置 ---------- */
+
+  noop() {},
+
+  onPickImage() {
     wx.chooseMedia({
-      count: 1, mediaType: ["image"],
-      success: (res) => { this.setData({ originalPath: res.tempFiles[0].tempFilePath }); this.upload(res.tempFiles[0].tempFilePath); },
+      count: 1,
+      mediaType: ['image'],
+      sizeType: ['compressed'],
+      success: (res) => this.setData({ imagePath: res.tempFiles[0].tempFilePath }),
     });
   },
-  upload(filePath) {
-    this.setData({ loading: true, result: null });
-    wx.uploadFile({
-      url: app.globalData.apiBase + "/api/pattern",
-      filePath, name: "file",
-      formData: { size: this.data.size, max_colors: this.data.maxColors, mirror: this.data.mirror, fill_background: this.data.fillBg, subject_only: this.data.subjectOnly },
-      success: (res) => {
-        const result = JSON.parse(res.data);
-        const hexByCode = {};
-        result.usage.forEach((u) => { hexByCode[u.code] = u.hex; });
-        const cells = [];
-        result.grid.forEach((row) => row.forEach((code) => cells.push({
-          id: cells.length, code: code || "", hex: code ? hexByCode[code] : "transparent",
-        })));
-        const coords = Array.from({ length: result.size }, (_, i) => i + 1);
-        this.setData({ result, cells, coords, cellW: 100 / result.size, loading: false });
-      },
-      fail: () => {
+
+  openSize() { this.setData({ showSizeSheet: true }); },
+  closeSize() { this.setData({ showSizeSheet: false }); },
+  onSize(e) {
+    this.setData({ size: e.currentTarget.dataset.n, showSizeSheet: false });
+  },
+
+  openSets() { this.setData({ showSetSheet: true, pendingSet: this.data.setIndex }); },
+  closeSets() { this.setData({ showSetSheet: false }); },
+  onPendingSet(e) { this.setData({ pendingSet: e.currentTarget.dataset.index }); },
+  confirmSet() {
+    const idx = this.data.pendingSet;
+    const set = this.data.sets[idx];
+    if (!set) return;
+    this.setData({
+      setIndex: idx,
+      setName: set.name,
+      setCount: set.count,
+      setStrip: this.stripOf(set),
+      showSetSheet: false,
+    });
+  },
+  /** 色号集色条：均匀抽 12 个颜色，避免全画上去像噪点 */
+  stripOf(set) {
+    const colors = set.colors || [];
+    const step = Math.max(1, Math.floor(colors.length / 12));
+    return colors.filter((_, i) => i % step === 0).slice(0, 12).map((c) => c.hex);
+  },
+
+  onFillBg(e) { this.setData({ fillBg: e.detail.value }); },
+  onMode(e) { this.setData({ sampleMode: e.currentTarget.dataset.mode }); },
+
+  convert() {
+    if (!this.data.imagePath || this.data.loading) return;
+    this.setData({ loading: true });
+    api.upload('/api/pattern', this.data.imagePath, {
+      size: this.data.size,
+      max_colors: this.data.setCount || 24,
+      fill_background: this.data.fillBg,
+      sample_mode: this.data.sampleMode,
+    })
+      .then((result) => {
+        const { codes, hexes } = fromPatternResult(result);
+        this.setData({
+          result,
+          codes,
+          hexes,
+          step: 'result',
+          view: 'pattern',
+          loading: false,
+          'exportOpts.title': `拼豆图纸_${result.size}x${result.size}`,
+        });
+        wx.pageScrollTo({ scrollTop: 0, duration: 0 });
+      })
+      .catch((err) => {
         this.setData({ loading: false });
-        wx.showToast({ title: "连不上后端", icon: "none" });
+        api.toast(err.message);
+      });
+  },
+
+  backToConfig() { this.setData({ step: 'config', result: null }); },
+  onView(e) {
+    const view = e.currentTarget.dataset.view;
+    this.setData({ view });
+  },
+  onToggleCodes() { this.setData({ showCodes: !this.data.showCodes }); },
+
+  openMaterials() { this.setData({ showMaterials: true }); },
+  closeMaterials() { this.setData({ showMaterials: false }); },
+
+  /* ---------- 编辑 / 导出 ---------- */
+
+  editInBoard() {
+    const { result, codes, hexes } = this.data;
+    if (!result) return;
+    wx.setStorageSync('pindou-board-draft', {
+      size: result.size,
+      codes,
+      hexes,
+      usage: result.usage,
+      title: this.data.exportOpts.title,
+    });
+    wx.navigateTo({ url: '/pages/board/board?mode=edit' });
+  },
+
+  saveWork() {
+    const { result, codes, exportOpts } = this.data;
+    if (!result) return Promise.resolve(null);
+    const grid = toGrid(result.size, (codes || []).map((c) => c || null));
+    return api.post('/api/works', {
+      kind: 'work',
+      title: exportOpts.title || `拼豆图纸_${result.size}x${result.size}`,
+      payload: {
+        size: result.size,
+        grid,
+        usage: result.usage,
+        total_beads: result.total_beads,
+        color_count: result.color_count,
       },
     });
+  },
+
+  openExport() {
+    this.setData({ showExport: true });
+  },
+  closeExport() { this.setData({ showExport: false }); },
+  onExportOpt(e) {
+    const key = e.currentTarget.dataset.key;
+    const value = e.detail && e.detail.value !== undefined ? e.detail.value : e.currentTarget.dataset.value;
+    this.setData({ [`exportOpts.${key}`]: value });
+  },
+  onExportTitle(e) { this.setData({ 'exportOpts.title': e.detail.value }); },
+  onQuality(e) { this.setData({ 'exportOpts.quality': e.currentTarget.dataset.value }); },
+  onSort(e) { this.setData({ 'exportOpts.sortBy': e.currentTarget.dataset.value }); },
+  onGridColor(e) { this.setData({ 'exportOpts.gridColor': e.currentTarget.dataset.value }); },
+
+  buildExport() {
+    if (!this.data.result) return;
+    wx.showLoading({ title: '生成中', mask: true });
+    const query = wx.createSelectorQuery();
+    query.select('#exportCanvas').fields({ node: true, size: true }).exec((res) => {
+      const canvas = res[0] && res[0].node;
+      if (!canvas) {
+        wx.hideLoading();
+        api.toast('画布初始化失败');
+        return;
+      }
+      exportPattern(canvas, {
+        size: this.data.result.size,
+        codes: this.data.codes,
+        hexes: this.data.hexes,
+        usage: this.data.result.usage,
+        title: this.data.exportOpts.title,
+        showName: this.data.exportOpts.showName,
+        quality: this.data.exportOpts.quality,
+        gridColor: this.data.exportOpts.gridColor,
+        sortBy: this.data.exportOpts.sortBy,
+        flipH: this.data.exportOpts.flipH,
+        flipV: this.data.exportOpts.flipV,
+      })
+        .then((path) => {
+          this.setData({ previewPath: path, showExport: false, showPreview: true });
+          wx.hideLoading();
+          return this.saveWork();
+        })
+        .catch((err) => {
+          wx.hideLoading();
+          api.toast(err.message);
+        });
+    });
+  },
+
+  closePreview() { this.setData({ showPreview: false }); },
+  saveToAlbum() {
+    if (!this.data.previewPath) return;
+    wx.saveImageToPhotosAlbum({
+      filePath: this.data.previewPath,
+      success: () => wx.showToast({ title: '已保存到相册' }),
+      fail: () => wx.showToast({ title: '保存失败，检查相册权限', icon: 'none' }),
+    });
+  },
+  previewImage() {
+    if (!this.data.previewPath) return;
+    wx.previewImage({ urls: [this.data.previewPath] });
   },
 });

@@ -1,18 +1,29 @@
 <view class="page">
-  <scroll-view class="messages" scroll-y scroll-top="{{scrollTop}}">
+  <scroll-view class="messages" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation>
     <view class="welcome">
-      <view class="welcome-title">AI 拼豆助手</view>
+      <view class="welcome-badge">AI</view>
+      <view class="welcome-title">拼豆助手</view>
       <view class="welcome-sub">查色号 · 问技巧 · 找图纸 · 附近店铺</view>
       <view class="chips">
         <view wx:for="{{quick}}" wx:key="*this" class="chip" bindtap="onQuick" data-text="{{item}}">{{item}}</view>
       </view>
     </view>
+
     <view wx:for="{{messages}}" wx:key="id" class="row {{item.role}}">
-      <view class="bubble">{{item.text}}</view>
-      <view wx:if="{{item.tools}}" class="tools">已调用：{{item.tools}}</view>
+      <view wx:if="{{item.role === 'assistant'}}" class="avatar-mini">豆</view>
+      <view class="bubble-wrap">
+        <view class="bubble">{{item.text}}</view>
+        <view wx:if="{{item.tools}}" class="tools">已调用：{{item.tools}}</view>
+      </view>
     </view>
-    <view wx:if="{{loading}}" class="row assistant"><view class="bubble typing">思考中…</view></view>
+
+    <view wx:if="{{loading}}" class="row assistant">
+      <view class="avatar-mini">豆</view>
+      <view class="bubble-wrap"><view class="bubble typing">思考中…</view></view>
+    </view>
+    <view class="bottom-spacer"></view>
   </scroll-view>
+
   <view class="inputbar">
     <input class="input" value="{{input}}" bindinput="onInput" placeholder="问点什么…" confirm-type="send" bindconfirm="onSend" />
     <button class="send" bindtap="onSend" disabled="{{loading}}">发送</button>

@@ -1,38 +1,69 @@
 <view class="page">
   <view class="searchbar">
-    <input class="search" value="{{query}}" bindinput="onInput" placeholder="搜图纸，如：送女朋友的礼物" confirm-type="search" bindconfirm="onSearch" />
-    <button class="search-btn" bindtap="onSearch">搜索</button>
+    <view class="search-ico"></view>
+    <input class="search" value="{{query}}" bindinput="onInput" placeholder="搜索图纸、主题或标签"
+           confirm-type="search" bindconfirm="onSearch" />
   </view>
-  <scroll-view class="cats" scroll-x>
-    <view wx:for="{{categories}}" wx:key="*this" class="cat {{item === active ? 'on' : ''}}" bindtap="onCat" data-cat="{{item}}">{{item}}</view>
+
+  <scroll-view class="cats" scroll-x enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{categories}}" wx:key="*this" class="chip {{item === active ? 'on' : ''}}"
+          bindtap="onCat" data-cat="{{item}}">{{item}}</view>
   </scroll-view>
-  <view wx:if="{{loading}}" class="tip">加载中…</view>
-  <view wx:elif="{{!items.length}}" class="tip">没有找到图纸，换个说法试试（语义搜索能懂意思）</view>
-  <view class="grid">
-    <view wx:for="{{items}}" wx:key="id" class="card">
-      <view class="cover" bindtap="onPreview" data-index="{{index}}">
-        <view wx:for="{{item.cells}}" wx:key="id" class="px" style="background: {{item.c || 'transparent'}};"></view>
+
+  <view class="size-filter">
+    <text class="sf-label">最大尺寸</text>
+    <text class="sf-value">{{maxSize}}</text>
+    <slider class="sf-slider" min="16" max="104" value="{{maxSize}}" activeColor="#17181A"
+            backgroundColor="#E7EAEE" block-size="20" bindchange="onSlider" />
+    <text class="sf-count">共 {{shown.length}} 个</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{!shown.length}}" class="empty">没有找到图纸，换个说法试试（语义搜索能懂意思）</view>
+
+  <view class="lib-grid">
+    <view wx:for="{{shown}}" wx:key="id" class="lib-card" data-index="{{index}}" bindtap="openPreview">
+      <view class="lib-cover">
+        <image class="lib-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?category={{item.category}}&px=240" mode="aspectFit" />
       </view>
-      <view class="name">{{item.name}}</view>
-      <view class="meta">{{item.difficulty}} · {{item.size}}×{{item.size}} · {{item.colors}}色</view>
-      <view class="desc">{{item.description}}</view>
-      <view class="actions"><button class="same" bindtap="onMake" data-index="{{index}}">照着拼</button><button class="fav" bindtap="onFavorite" data-index="{{index}}">收藏</button></view>
+      <view class="lib-name">{{item.name}}</view>
+      <view class="lib-meta">{{item.category}} · {{item.art_size}}×{{item.art_size}}</view>
     </view>
   </view>
 </view>
 
+<!-- 图纸预览 -->
 <view wx:if="{{preview}}" class="mask" bindtap="closePreview">
   <view class="preview-box" catchtap="noop">
-    <view class="preview-title">{{preview.name}}</view>
-    <movable-area class="zoom-area">
-      <movable-view class="zoom-view" scale scale-min="1" scale-max="4" scale-value="{{previewScale}}" direction="all">
-        <view class="preview-grid">
-          <view wx:for="{{preview.cells}}" wx:key="id" class="px" style="background: {{item.c || 'transparent'}};"></view>
-        </view>
-      </movable-view>
-    </movable-area>
-    <view class="zoom-btns">
-      <button bindtap="zoomOut">缩小</button><button bindtap="zoomReset">还原</button><button bindtap="zoomIn">放大</button>
+    <view class="sheet-head">
+      <view>
+        <view class="sheet-title">{{preview.name}}</view>
+        <view class="preview-sub">{{preview.category}} · {{preview.difficulty}} · {{preview.art_size}}×{{preview.art_size}}</view>
+      </view>
+      <view class="sheet-close" bindtap="closePreview">×</view>
+    </view>
+
+    <view class="preview-canvas">
+      <view wx:if="{{previewLoading}}" class="empty">加载中…</view>
+      <pindou-grid wx:else
+        id="previewGrid"
+        size="{{preview.art_size}}"
+        codes="{{previewCodes}}"
+        hexes="{{previewHexes}}"
+        showCodes="{{previewView === 'pattern'}}"
+        showGrid="{{previewView === 'pattern'}}" />
+    </view>
+
+    <view class="seg preview-seg">
+      <view class="seg-item {{previewView === 'effect' ? 'on' : ''}}" bindtap="onPreviewView" data-view="effect">效果图</view>
+      <view class="seg-item {{previewView === 'pattern' ? 'on' : ''}}" bindtap="onPreviewView" data-view="pattern">图纸</view>
+    </view>
+
+    <view class="preview-desc">{{preview.description}}</view>
+
+    <view class="preview-btns">
+      <view class="btn-ghost" bindtap="onFavorite">收藏</view>
+      <view class="btn-primary" bindtap="onMake">照着拼 →</view>
     </view>
   </view>
 </view>

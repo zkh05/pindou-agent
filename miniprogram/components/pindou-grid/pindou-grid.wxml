@@ -1,0 +1,3 @@
+<canvas type="2d" id="gridCanvas" class="cv" disable-scroll="{{editable}}"
+  bindtouchstart="onTouchStart" bindtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>

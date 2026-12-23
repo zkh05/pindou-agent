@@ -1,45 +1,90 @@
-<view class="page">
+<view class="page" style="padding-top: {{navTop}}px;">
   <view class="brand">
-    <view class="logo">豆</view>
-    <view>
+    <view class="logo">
+      <view class="logo-dots">
+        <view class="ld" style="background:#FFD60A"></view>
+        <view class="ld" style="background:#FF7A45"></view>
+        <view class="ld" style="background:#3D6BF6"></view>
+      </view>
+    </view>
+    <view class="brand-text">
       <view class="brand-name">拼豆助手</view>
-      <view class="brand-slogan">AI 帮你找图纸、配颜色、查店铺</view>
+      <view class="brand-slogan">让你的每一个拼豆创意都能轻松实现</view>
     </view>
   </view>
 
   <view class="hero" bindtap="goPattern">
-    <view class="hero-tag">MAKE</view>
+    <view class="hero-badge">MAKE</view>
     <view class="hero-title">照片转图纸</view>
-    <view class="hero-sub">一键生成拼豆图纸和采购清单</view>
+    <view class="hero-sub">一键生成拼豆图纸</view>
     <view class="hero-btn">选择照片 →</view>
+    <image class="hero-art" src="{{apiBase}}/api/patterns/strawberry/preview.png?px=200" mode="aspectFit" />
   </view>
 
   <view class="duo">
-    <view class="card green" bindtap="goColor">
-      <view class="card-tag">SCAN</view>
-      <view class="card-title">识别色号</view>
-      <view class="card-sub">拍照找最接近的豆子</view>
-      <view class="dots"><view class="dot" style="background:#f5c542"></view><view class="dot" style="background:#e5484d"></view><view class="dot" style="background:#3e63dd"></view><view class="dot" style="background:#333"></view></view>
+    <view class="mini-card" bindtap="goBoard">
+      <view class="mini-badge green">DRAW</view>
+      <view class="mini-title">画板创作</view>
+      <view class="mini-sub">从零开始拼出灵感</view>
+      <view class="mini-foot">
+        <view class="mini-dots">
+          <view class="md" style="background:#F5C542"></view>
+          <view class="md" style="background:#30A46C"></view>
+          <view class="md" style="background:#3E63DD"></view>
+          <view class="md" style="background:#E93D82"></view>
+        </view>
+        <view class="mini-arrow">→</view>
+      </view>
     </view>
-    <view class="card purple" bindtap="goChat">
-      <view class="card-tag">AI</view>
-      <view class="card-title">AI 助手</view>
-      <view class="card-sub">技巧问答 · 附近拼豆店</view>
-      <view class="dots"><view class="dot" style="background:#8e4ec6"></view><view class="dot" style="background:#e93d82"></view><view class="dot" style="background:#30a46c"></view><view class="dot" style="background:#f76b15"></view></view>
+
+    <view class="mini-card" bindtap="goColor">
+      <view class="mini-badge">SCAN</view>
+      <view class="mini-title">识别色号</view>
+      <view class="mini-sub">找到最接近的颜色</view>
+      <view class="mini-foot">
+        <view class="mini-dots">
+          <view class="md" style="background:#E5484D"></view>
+          <view class="md" style="background:#F76B15"></view>
+          <view class="md" style="background:#333333"></view>
+          <view class="md" style="background:#8A8F98"></view>
+        </view>
+        <view class="mini-arrow">→</view>
+      </view>
     </view>
+  </view>
+
+  <view class="ai-card" bindtap="goChat">
+    <view class="ai-badge">AI Art</view>
+    <view class="ai-title">AI 拼豆助手</view>
+    <view class="ai-sub">问技巧、查色号、找图纸、找门店</view>
+    <view class="ai-btn">立即体验 →</view>
+    <image class="ai-art" src="{{apiBase}}/api/patterns/lucky-cat/preview.png?px=200" mode="aspectFit" />
+  </view>
+
+  <view class="map-entry" bindtap="goMap">
+    <view class="map-pin"></view>
+    <view class="map-text">
+      <view class="map-title">附近拼豆店</view>
+      <view class="map-sub">定位查看离你最近的线下店</view>
+    </view>
+    <view class="map-arrow">›</view>
   </view>
 
   <view class="section-head">
     <text class="section-title">推荐图纸</text>
     <text class="more" bindtap="goTemplates">查看更多 ›</text>
   </view>
-  <scroll-view class="rec-row" scroll-x>
-    <view wx:for="{{recommend}}" wx:key="id" class="rec-card">
+
+  <scroll-view class="rec-row" scroll-x enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{recommend}}" wx:key="id" class="rec-card" bindtap="onRecTap" data-index="{{index}}">
       <view class="rec-cover">
-        <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="id" class="px" style="background: {{cell.c || 'transparent'}};"></view>
+        <image class="rec-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?category={{item.category}}&px=200" mode="aspectFit" />
       </view>
       <view class="rec-name">{{item.name}}</view>
-      <view class="rec-meta">{{item.difficulty}} · {{item.size}}×{{item.size}}</view>
+      <view class="rec-meta">{{item.art_size}}×{{item.art_size}}</view>
+    </view>
+    <view wx:if="{{!recommend.length}}" class="rec-skeleton">
+      <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="sk-card"></view>
     </view>
   </scroll-view>
 </view>

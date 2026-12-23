@@ -1,86 +1,245 @@
 const app = getApp();
-const SIZE = 29;
-const PALETTE = [
-  { code: "H7", hex: "#222222" }, { code: "H2", hex: "#FFFFFF" },
-  { code: "F2", hex: "#E5484D" }, { code: "A1", hex: "#F9F0CD" },
-  { code: "B2", hex: "#F5C542" }, { code: "C2", hex: "#30A46C" },
-  { code: "D2", hex: "#3E63DD" }, { code: "E2", hex: "#8E4EC6" },
-  { code: "F5", hex: "#E93D82" }, { code: "G2", hex: "#F76B15" },
-  { code: "H4", hex: "#8D6E63" }, { code: "D5", hex: "#7CC4FF" },
+const api = require('../../utils/api');
+const { exportPattern } = require('../../utils/exporter');
+const { toGrid, usageOf } = require('../../utils/grid');
+
+const TOOLS = [
+  { id: 'move', label: '移动' },
+  { id: 'brush', label: '画笔' },
+  { id: 'eraser', label: '擦除' },
+  { id: 'fill', label: '填充' },
+  { id: 'picker', label: '取色' },
 ];
+
+// 画板顶部常用色：黑、白、灰、红、橙、黄、绿、蓝、紫、粉、棕、肤色等 16 色
+const QUICK_CODES = ['H7', 'H2', 'H3', 'F2', 'G6', 'A5', 'B2', 'B5',
+  'C4', 'C6', 'C8', 'D6', 'E12', 'E5', 'G14', 'A1'];
+
 Page({
-  data: { palette: PALETTE, current: "H7", cells: [], tool: "brush", history: [] },
-  onLoad() { this.onClear(); },
-  onClear() {
-    const cells = Array.from({ length: SIZE * SIZE }, (_, i) => ({ id: i, code: "", hex: "#ffffff" }));
-    this.setData({ cells });
+  data: {
+    mode: 'blank',
+    size: 50,
+    codes: [],
+    hexes: [],
+    tools: TOOLS,
+    tool: 'brush',
+    showCodes: true,
+    showGrid: true,
+    brush: { code: 'H7', hex: '#222222' },
+    palette: [],
+    paletteAll: [],
+    showPalette: false,
+    showExport: false,
+    exportOpts: {
+      quality: 'high',
+      showName: true,
+      title: '画板作品',
+      gridColor: 'dark',
+      sortBy: 'count',
+      flipH: false,
+      flipV: false,
+    },
+    previewPath: '',
+    showPreview: false,
+    saving: false,
+    dirty: false,
   },
-  onColor(e) { this.setData({ current: e.currentTarget.dataset.code, tool: "brush" }); },
-  onTool(e) { this.setData({ tool: e.currentTarget.dataset.tool }); },
-  snapshot() {
-    const history = [...this.data.history.slice(-29), JSON.stringify(this.data.cells)];
-    this.setData({ history });
-  },
-  onUndo() {
-    const history = [...this.data.history];
-    const last = history.pop();
-    if (last) this.setData({ cells: JSON.parse(last), history });
-  },
-  onCell(e) {
-    const index = e.currentTarget.dataset.index;
-    if (this.data.tool === "picker") {
-      this.setData({ current: this.data.cells[index].code, tool: "brush" });
-      return;
-    }
-    this.snapshot();
-    if (this.data.tool === "fill") this.fill(index);
-    else this.paint(index);
-  },
-  paint(index) {
-    const color = PALETTE.find((c) => c.code === this.data.current);
-    this.setData({ [`cells[${index}]`]: { id: index, code: this.data.current, hex: color ? color.hex : "#ffffff" } });
-  },
-  fill(index) {
-    const target = this.data.cells[index].code;
-    if (target === this.data.current) return;
-    const cells = [...this.data.cells];
-    const color = PALETTE.find((c) => c.code === this.data.current);
-    const stack = [index];
-    while (stack.length) {
-      const i = stack.pop();
-      if (cells[i].code !== target) continue;
-      cells[i] = { id: i, code: this.data.current, hex: color ? color.hex : "#ffffff" };
-      const x = i % SIZE, y = Math.floor(i / SIZE);
-      if (x > 0) stack.push(i - 1);
-      if (x < SIZE - 1) stack.push(i + 1);
-      if (y > 0) stack.push(i - SIZE);
-      if (y < SIZE - 1) stack.push(i + SIZE);
-    }
-    this.setData({ cells });
-  },
-  onSave() {
-    const grid = [];
-    const counts = {};
-    for (let r = 0; r < SIZE; r++) {
-      const row = [];
-      for (let c = 0; c < SIZE; c++) {
-        const code = this.data.cells[r * SIZE + c].code || null;
-        row.push(code);
-        if (code) counts[code] = (counts[code] || 0) + 1;
+
+  onLoad(options) {
+    const mode = options.mode || 'blank';
+    const palette = app.globalData.palette;
+    if (palette) this.applyPalette(palette);
+    else api.get('/api/palette').then((res) => {
+      app.globalData.palette = res;
+      this.applyPalette(res);
+    }).catch(() => {});
+
+    if (mode === 'edit') {
+      const draft = wx.getStorageSync('pindou-board-draft');
+      if (draft && draft.codes && draft.codes.length) {
+        this.setData({
+          mode,
+          size: draft.size,
+          codes: draft.codes,
+          hexes: draft.hexes,
+          'exportOpts.title': draft.title || `拼豆图纸_${draft.size}x${draft.size}`,
+        });
+        return;
       }
-      grid.push(row);
     }
-    const usage = Object.entries(counts).map(([code, count]) => ({
-      code, count, packs: Math.ceil(count / 1000),
-      hex: (PALETTE.find((p) => p.code === code) || {}).hex || "#ffffff",
-    }));
-    wx.request({
-      url: app.globalData.apiBase + "/api/works", method: "POST",
-      data: { kind: "work", title: "画板作品", payload: {
-        size: SIZE, grid, usage,
-        total_beads: usage.reduce((s, u) => s + u.count, 0), color_count: usage.length,
-      } },
-      success: () => wx.showToast({ title: "已保存" }),
+    const size = 50;
+    this.setData({
+      mode,
+      size,
+      codes: new Array(size * size).fill(''),
+      hexes: new Array(size * size).fill(''),
+      'exportOpts.title': `画板作品_${size}x${size}`,
     });
   },
+
+  applyPalette(res) {
+    const sets = (res && res.sets) || [];
+    const all = sets[0] || { colors: [] };
+    const colors = all.colors || [];
+    const byCode = {};
+    colors.forEach((c) => { byCode[c.code] = c; });
+    let quick = QUICK_CODES.map((code) => byCode[code]).filter(Boolean);
+    if (quick.length < 12) quick = colors.slice(0, 16);
+    this.setData({ paletteAll: colors, palette: quick });
+    // 默认选黑色画笔，和参考里的画板一致
+    const first = byCode.H7 || quick[0];
+    if (first) this.setData({ brush: { code: first.code, hex: first.hex } });
+  },
+
+  /* ---------- 画布 ---------- */
+  onGridChange() { this.setData({ dirty: true }); },
+  onPickColor(e) {
+    const { code, hex } = e.detail;
+    if (!code) return;
+    this.setData({ brush: { code, hex }, tool: 'brush' });
+  },
+  onTool(e) {
+    this.setData({ tool: e.currentTarget.dataset.tool });
+  },
+  onBrush(e) {
+    const item = this.data.palette[e.currentTarget.dataset.index];
+    this.setData({ brush: item, tool: 'brush' });
+  },
+  openPalette() { this.setData({ showPalette: true }); },
+  closePalette() { this.setData({ showPalette: false }); },
+  onPalettePick(e) {
+    const item = this.data.paletteAll[e.currentTarget.dataset.index];
+    this.setData({ brush: item, tool: 'brush', showPalette: false });
+  },
+
+  toggleGrid() { this.setData({ showGrid: !this.data.showGrid }); },
+  toggleCodes() { this.setData({ showCodes: !this.data.showCodes }); },
+  resetView() {
+    const grid = this.selectComponent('#grid');
+    if (grid) grid.resetView();
+  },
+  undo() {
+    const grid = this.selectComponent('#grid');
+    if (grid && grid.undo()) this.setData({ dirty: true });
+  },
+  redo() {
+    const grid = this.selectComponent('#grid');
+    if (grid && grid.redo()) this.setData({ dirty: true });
+  },
+
+  /* ---------- 保存 / 导出 ---------- */
+  currentData() {
+    const grid = this.selectComponent('#grid');
+    const codes = grid ? grid.getFlatCodes() : this.data.codes.map((c) => c || '');
+    const hexes = grid ? grid.getFlatHexes() : this.data.hexes;
+    const size = this.data.size;
+    const grid2d = toGrid(size, codes.map((c) => c || null));
+    const usage = usageOf(grid2d, this.hexMapOf(hexes, codes));
+    return { codes, hexes, grid: grid2d, usage };
+  },
+
+  /** 组件里的颜色按格子存，这里按色号取一份代表色给用量清单 */
+  hexMapOf(hexes, codes) {
+    const map = {};
+    (codes || []).forEach((code, i) => {
+      if (code && !map[code]) map[code] = hexes[i];
+    });
+    return map;
+  },
+
+  onSave() {
+    if (this.data.saving) return;
+    const { grid, usage } = this.currentData();
+    if (!usage.length) {
+      api.toast('画布还是空的，先画点东西吧');
+      return;
+    }
+    this.setData({ saving: true });
+    api.post('/api/works', {
+      kind: 'work',
+      title: this.data.exportOpts.title || '画板作品',
+      payload: {
+        size: this.data.size,
+        grid,
+        usage,
+        total_beads: usage.reduce((s, u) => s + u.count, 0),
+        color_count: usage.length,
+      },
+    })
+      .then(() => {
+        this.setData({ saving: false, dirty: false });
+        wx.showToast({ title: '已保存到作品' });
+      })
+      .catch((err) => {
+        this.setData({ saving: false });
+        api.toast(err.message);
+      });
+  },
+
+  openExport() { this.setData({ showExport: true }); },
+  closeExport() { this.setData({ showExport: false }); },
+  onExportOpt(e) {
+    const key = e.currentTarget.dataset.key;
+    this.setData({ [`exportOpts.${key}`]: e.detail.value });
+  },
+  onExportTitle(e) { this.setData({ 'exportOpts.title': e.detail.value }); },
+  onQuality(e) { this.setData({ 'exportOpts.quality': e.currentTarget.dataset.value }); },
+  onSort(e) { this.setData({ 'exportOpts.sortBy': e.currentTarget.dataset.value }); },
+  onGridColor(e) { this.setData({ 'exportOpts.gridColor': e.currentTarget.dataset.value }); },
+
+  buildExport() {
+    const { codes, hexes, usage } = this.currentData();
+    if (!usage.length) {
+      api.toast('画布还是空的');
+      return;
+    }
+    wx.showLoading({ title: '生成中', mask: true });
+    wx.createSelectorQuery()
+      .select('#exportCanvas')
+      .fields({ node: true, size: true })
+      .exec((res) => {
+        const canvas = res[0] && res[0].node;
+        if (!canvas) {
+          wx.hideLoading();
+          api.toast('画布初始化失败');
+          return;
+        }
+        exportPattern(canvas, {
+          size: this.data.size,
+          codes,
+          hexes,
+          usage,
+          title: this.data.exportOpts.title,
+          showName: this.data.exportOpts.showName,
+          quality: this.data.exportOpts.quality,
+          gridColor: this.data.exportOpts.gridColor,
+          sortBy: this.data.exportOpts.sortBy,
+          flipH: this.data.exportOpts.flipH,
+          flipV: this.data.exportOpts.flipV,
+        })
+          .then((path) => {
+            wx.hideLoading();
+            this.setData({ previewPath: path, showExport: false, showPreview: true });
+          })
+          .catch((err) => {
+            wx.hideLoading();
+            api.toast(err.message);
+          });
+      });
+  },
+
+  closePreview() { this.setData({ showPreview: false }); },
+  saveToAlbum() {
+    if (!this.data.previewPath) return;
+    wx.saveImageToPhotosAlbum({
+      filePath: this.data.previewPath,
+      success: () => wx.showToast({ title: '已保存到相册' }),
+      fail: () => wx.showToast({ title: '保存失败，检查相册权限', icon: 'none' }),
+    });
+  },
+  previewImage() {
+    if (!this.data.previewPath) return;
+    wx.previewImage({ urls: [this.data.previewPath] });
+  },
+  noop() {},
 });

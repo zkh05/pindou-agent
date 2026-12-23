@@ -1,1 +1,4 @@
-{ "navigationBarTitleText": "拼豆助手" }
+{
+  "navigationBarTitleText": "AI 拼豆助手",
+  "usingComponents": {}
+}

@@ -1,12 +1,36 @@
 <view class="page">
-  <view wx:if="{{!works.length}}" class="empty">还没有作品，去首页把照片转成图纸并保存吧</view>
-  <view wx:for="{{works}}" wx:key="id" class="card" bindtap="onOpen" data-index="{{index}}">
-    <view class="grid">
-      <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="id" class="px" style="background: {{cell.c || 'transparent'}}; width: {{item.cellW}}%; height: {{item.cellW}}%;"></view>
+  <view class="create-row">
+    <view class="create-card" bindtap="newBlank">
+      <view class="cc-ico blue"></view>
+      <view class="cc-title">新建空白画板</view>
+      <view class="cc-sub">手绘像素图案</view>
     </view>
-    <view class="meta">
-      <view class="title">{{item.title}}</view>
-      <view class="sub">{{item.payload.total_beads}} 颗 · {{item.payload.color_count}} 色</view>
+    <view class="create-card" bindtap="fromPhoto">
+      <view class="cc-ico yellow"></view>
+      <view class="cc-title">从图片开始</view>
+      <view class="cc-sub">导入照片自动生成</view>
+    </view>
+  </view>
+
+  <view class="seg kind-seg">
+    <view class="seg-item {{kind === 'work' ? 'on' : ''}}" bindtap="onKind" data-kind="work">我的作品</view>
+    <view class="seg-item {{kind === 'favorite' ? 'on' : ''}}" bindtap="onKind" data-kind="favorite">收藏图纸</view>
+  </view>
+
+  <view wx:if="{{!loading && !list.length}}" class="empty">
+    {{kind === 'work' ? '还没有作品，去「从图片开始」生成第一张拼豆图纸吧' : '还没有收藏，去图纸库看看喜欢的图案'}}
+  </view>
+
+  <view class="work-grid">
+    <view wx:for="{{list}}" wx:key="id" class="work-card" data-index="{{index}}" bindtap="openWork">
+      <view class="work-cover">
+        <image class="work-img" src="{{item.thumb}}" mode="aspectFit" />
+      </view>
+      <view class="work-title">{{item.title}}</view>
+      <view class="work-meta">
+        <text>{{item.size}}×{{item.size}}</text>
+        <text>{{item.time}}</text>
+      </view>
     </view>
   </view>
 </view>

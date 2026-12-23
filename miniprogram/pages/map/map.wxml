@@ -3,12 +3,15 @@
        markers="{{markers}}" show-location bindmarkertap="onMarkerTap" bindtap="onMapTap"></map>
   <view class="panel">
     <view class="panel-head">
-      <text class="title">附近拼豆店 {{shops.length}} 家</text>
-      <text class="refresh" bindtap="locate">回到我的位置</text>
+      <view class="panel-title">
+        <view class="title">附近拼豆店</view>
+        <view class="sub">已找到 {{shops.length}} 家 · 点地图任意位置换一片区域</view>
+      </view>
+      <view class="refresh" bindtap="locate">回到我的位置</view>
     </view>
     <scroll-view class="list" scroll-y>
       <view wx:if="{{loading}}" class="tip">搜索中…</view>
-      <view wx:elif="{{!shops.length}}" class="tip">没搜到，确认后端已启动且配了高德 Key</view>
+      <view wx:elif="{{!shops.length}}" class="tip">这片区域没搜到拼豆店，换个位置或稍后再试</view>
       <view wx:for="{{shops}}" wx:key="name" class="shop {{index === active ? 'on' : ''}}"
             bindtap="onShopTap" data-index="{{index}}">
         <view class="shop-name">{{item.name}}</view>

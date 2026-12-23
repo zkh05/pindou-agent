@@ -1,8 +1,40 @@
-.page { padding: 28rpx; }
-.empty { color: #b8a89f; text-align: center; margin-top: 120rpx; }
-.card { background: #fff; border-radius: 24rpx; padding: 24rpx; margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(61,44,41,.06); }
-.grid { display: flex; flex-wrap: wrap; background: #fff8ee; border-radius: 16rpx; padding: 12rpx; aspect-ratio: 1; align-content: flex-start; }
-.px { border-radius: 2rpx; }
-.meta { margin-top: 16rpx; display: flex; justify-content: space-between; }
-.title { font-weight: 600; }
-.sub { color: #b8a89f; font-size: 26rpx; }
+.page { padding: 20rpx 24rpx 60rpx; }
+
+.create-row { display: flex; gap: 20rpx; }
+.create-card {
+  flex: 1; background: #fff; border-radius: 26rpx; padding: 26rpx 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(23, 24, 26, .04);
+}
+.cc-ico {
+  width: 56rpx; height: 56rpx; border-radius: 16rpx; position: relative;
+}
+.cc-ico.blue { background: #3D6BF6; }
+.cc-ico.blue::after {
+  content: ''; position: absolute; left: 18rpx; top: 16rpx; width: 20rpx; height: 24rpx;
+  border-left: 4rpx solid #fff; border-bottom: 4rpx solid #fff; transform: rotate(-45deg);
+}
+.cc-ico.yellow { background: #FFD60A; }
+.cc-ico.yellow::after {
+  content: ''; position: absolute; left: 16rpx; top: 18rpx; width: 24rpx; height: 20rpx;
+  border: 3rpx solid #17181A; border-radius: 4rpx; box-sizing: border-box;
+}
+.cc-title { font-size: 27rpx; font-weight: 700; margin-top: 18rpx; }
+.cc-sub { color: var(--mute); font-size: 21rpx; margin-top: 6rpx; }
+
+.kind-seg { margin: 24rpx 0 20rpx; background: #fff; }
+
+.work-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.work-card {
+  width: calc((100% - 32rpx) / 3); background: #fff; border-radius: 22rpx;
+  padding: 12rpx 12rpx 18rpx; box-shadow: 0 8rpx 22rpx rgba(23, 24, 26, .04);
+}
+.work-cover {
+  height: 190rpx; border-radius: 16rpx; background: #F7F8FA; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.work-img { width: 168rpx; height: 168rpx; }
+.work-title {
+  font-size: 23rpx; font-weight: 600; margin-top: 12rpx;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.work-meta { display: flex; justify-content: space-between; color: var(--mute); font-size: 19rpx; margin-top: 6rpx; }

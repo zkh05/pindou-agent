@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "图纸库" }
+{
+  "navigationBarTitleText": "图纸素材库",
+  "usingComponents": {
+    "pindou-grid": "/components/pindou-grid/pindou-grid"
+  }
+}

@@ -1,90 +1,164 @@
 const app = getApp();
+const api = require('../../utils/api');
+
 Page({
   data: {
-    query: "", loading: false, items: [],
-    categories: ["全部", "动物", "食物", "植物", "节日", "风景", "人物", "日常"],
-    active: "全部", preview: null, previewScale: 1,
+    apiBase: '',
+    query: '',
+    loading: false,
+    items: [],
+    shown: [],
+    categories: ['全部', '动物', '食物', '植物', '节日', '风景', '人物', '日常'],
+    active: '全部',
+    maxSize: 104,
+    preview: null,
+    previewCodes: [],
+    previewHexes: [],
+    previewView: 'effect',
+    previewLoading: false,
   },
-  onShow() { if (!this.data.items.length) this.loadRecommend(); },
-  onInput(e) { this.setData({ query: e.detail.value }); },
-  loadRecommend() {
+
+  onLoad() {
+    this.setData({ apiBase: app.globalData.apiBase });
+  },
+
+  onShow() {
+    if (!this.data.items.length) {
+      this.load();
+      return;
+    }
+    const focus = app.globalData.templateFocus;
+    if (focus) {
+      app.globalData.templateFocus = '';
+      const idx = this.data.items.findIndex((it) => it.id === focus);
+      if (idx >= 0) this.openPreview({ currentTarget: { dataset: { index: idx } } });
+    }
+  },
+
+  load() {
     this.setData({ loading: true });
-    const cat = this.data.active === "全部" ? "" : this.data.active;
-    wx.request({
-      url: app.globalData.apiBase + "/api/patterns/recommend",
-      data: { category: cat || undefined, limit: 24 },
-      success: (res) => { this.setData({ items: res.data || [], loading: false }); this.attachPreviews(res.data || []); },
-      fail: () => this.setData({ loading: false }),
-    });
+    const cat = this.data.active === '全部' ? undefined : this.data.active;
+    api.get('/api/patterns/recommend', { category: cat, limit: 60 })
+      .then((list) => {
+        this.setData({ items: list || [], loading: false });
+        this.applyFilter();
+        const focus = app.globalData.templateFocus;
+        if (focus) {
+          app.globalData.templateFocus = '';
+          const idx = (list || []).findIndex((it) => it.id === focus);
+          if (idx >= 0) this.openPreview({ currentTarget: { dataset: { index: idx } } });
+        }
+      })
+      .catch(() => this.setData({ loading: false }));
   },
-  onCat(e) {
-    this.setData({ active: e.currentTarget.dataset.cat, query: "" });
-    this.loadRecommend();
+
+  applyFilter() {
+    const { items, maxSize } = this.data;
+    const shown = items.filter((it) => (it.art_size || it.size) <= maxSize);
+    this.setData({ shown });
   },
+
+  onInput(e) { this.setData({ query: e.detail.value }); },
   onSearch() {
     const q = this.data.query.trim();
-    if (!q) return this.loadRecommend();
+    if (!q) {
+      this.load();
+      return;
+    }
     this.setData({ loading: true });
-    wx.request({
-      url: app.globalData.apiBase + "/api/patterns/search",
-      data: { q, top_k: 12 },
-      success: (res) => { this.setData({ items: res.data || [], loading: false }); this.attachPreviews(res.data || []); },
-      fail: () => this.setData({ loading: false }),
-    });
+    api.get('/api/patterns/search', { q, top_k: 24 })
+      .then((list) => {
+        this.setData({ items: list || [], loading: false, active: '全部' });
+        this.applyFilter();
+      })
+      .catch(() => this.setData({ loading: false }));
   },
-  onPreview(e) { this.setData({ preview: this.data.items[e.currentTarget.dataset.index], previewScale: 1 }); },
-  closePreview() { this.setData({ preview: null }); },
-  noop() {},
-  zoomIn() { this.setData({ previewScale: Math.min(4, this.data.previewScale + 0.5) }); },
-  zoomOut() { this.setData({ previewScale: Math.max(1, this.data.previewScale - 0.5) }); },
-  zoomReset() { this.setData({ previewScale: 1 }); },
-  goPattern() { wx.navigateTo({ url: "/pages/pattern/pattern" }); },
-  onMake(e) {
-    const item = this.data.items[e.currentTarget.dataset.index];
-    wx.request({
-      url: app.globalData.apiBase + "/api/patterns/" + item.id + "/preview",
-      data: { category: item.category },
-      success: (res) => {
-        const codes = res.data.codes || [];
-        const counts = {};
-        codes.forEach((row) => row.forEach((c) => { if (c) counts[c] = (counts[c] || 0) + 1; }));
+  onCat(e) {
+    this.setData({ active: e.currentTarget.dataset.cat, query: '' });
+    this.load();
+  },
+  onSlider(e) {
+    this.setData({ maxSize: e.detail.value || 104 });
+    this.applyFilter();
+  },
+
+  openPreview(e) {
+    const item = this.data.shown[e.currentTarget.dataset.index];
+    if (!item) return;
+    this.setData({ preview: item, previewLoading: true, previewView: 'effect' });
+    api.get(`/api/patterns/${item.id}/preview`, { category: item.category })
+      .then((res) => {
         const hexByCode = {};
-        codes.forEach((row, r) => row.forEach((c, col) => {
-          if (c) hexByCode[c] = res.data.grid[r][col];
+        (res.grid || []).forEach((row, r) => row.forEach((hex, c) => {
+          const code = (res.codes || [])[r] && res.codes[r][c];
+          if (code) hexByCode[code] = hex;
         }));
-        const usage = Object.entries(counts).map(([code, count]) => ({
-          code, count, packs: Math.ceil(count / 1000), hex: hexByCode[code],
+        const codes = [];
+        const hexes = [];
+        (res.codes || []).forEach((row) => row.forEach((code) => {
+          codes.push(code || '');
+          hexes.push(code ? (hexByCode[code] || '#ffffff') : '');
         }));
-        wx.request({
-          url: app.globalData.apiBase + "/api/works", method: "POST",
-          data: { kind: "work", title: item.name, payload: {
-            size: codes.length, grid: codes, usage,
-            total_beads: usage.reduce((s, u) => s + u.count, 0), color_count: usage.length,
-          } },
-          success: (r) => wx.navigateTo({ url: "/pages/work-detail/work-detail?id=" + r.data.id }),
-        });
+        this.setData({ previewCodes: codes, previewHexes: hexes, previewLoading: false });
+        // 弹层布局在这一帧才完成，下一帧让画布重新量尺寸
+        setTimeout(() => {
+          const grid = this.selectComponent('#previewGrid');
+          if (grid) grid.refresh();
+        }, 80);
+      })
+      .catch(() => this.setData({ previewLoading: false }));
+  },
+  closePreview() { this.setData({ preview: null, previewCodes: [], previewHexes: [] }); },
+  onPreviewView(e) { this.setData({ previewView: e.currentTarget.dataset.view }); },
+
+  /** 照着拼：把种子图纸存成自己的作品，进入作品详情继续编辑 */
+  onMake() {
+    const item = this.data.preview;
+    const codes = this.data.previewCodes;
+    if (!item || !codes.length) return;
+    const size = item.art_size || Math.round(Math.sqrt(codes.length));
+    const grid = [];
+    for (let r = 0; r < size; r++) {
+      grid.push(codes.slice(r * size, (r + 1) * size).map((c) => c || null));
+    }
+    const hexMap = {};
+    codes.forEach((code, i) => { if (code && !hexMap[code]) hexMap[code] = this.data.previewHexes[i]; });
+    const usage = [];
+    const counts = {};
+    codes.forEach((code) => { if (code) counts[code] = (counts[code] || 0) + 1; });
+    Object.keys(counts).forEach((code) => usage.push({
+      code, count: counts[code], packs: Math.ceil(counts[code] / 1000), hex: hexMap[code],
+    }));
+    wx.showLoading({ title: '生成中' });
+    api.post('/api/works', {
+      kind: 'work',
+      title: item.name,
+      payload: {
+        size,
+        grid,
+        usage,
+        total_beads: usage.reduce((s, u) => s + u.count, 0),
+        color_count: usage.length,
       },
-    });
-  },
-  onFavorite(e) {
-    const item = this.data.items[e.currentTarget.dataset.index];
-    wx.request({
-      url: app.globalData.apiBase + "/api/works", method: "POST",
-      data: { kind: "favorite", title: item.name, payload: item },
-      success: () => wx.showToast({ title: "已收藏" }),
-    });
-  },
-  attachPreviews(items) {
-    items.forEach((item, idx) => {
-      wx.request({
-        url: app.globalData.apiBase + "/api/patterns/" + item.id + "/preview",
-        data: { category: item.category },
-        success: (res) => {
-          const cells = [];
-          (res.data.grid || []).forEach((row) => row.forEach((c) => cells.push({ id: cells.length, c })));
-          this.setData({ [`items[${idx}].cells`]: cells });
-        },
+    })
+      .then((res) => {
+        wx.hideLoading();
+        this.closePreview();
+        wx.navigateTo({ url: `/pages/work-detail/work-detail?id=${res.id}` });
+      })
+      .catch((err) => {
+        wx.hideLoading();
+        api.toast(err.message);
       });
-    });
   },
+
+  onFavorite() {
+    const item = this.data.preview;
+    if (!item) return;
+    api.post('/api/works', { kind: 'favorite', title: item.name, payload: item })
+      .then(() => wx.showToast({ title: '已收藏' }))
+      .catch(() => api.toast('收藏失败'));
+  },
+
+  noop() {},
 });

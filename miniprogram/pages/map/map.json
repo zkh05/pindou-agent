@@ -1,1 +1,4 @@
-{ "navigationBarTitleText": "附近拼豆店" }
+{
+  "navigationBarTitleText": "附近拼豆店",
+  "usingComponents": {}
+}

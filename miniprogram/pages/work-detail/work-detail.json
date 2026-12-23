@@ -1,1 +1,6 @@
-{"navigationBarTitleText": "图纸详情"}
+{
+  "navigationBarTitleText": "作品详情",
+  "usingComponents": {
+    "pindou-grid": "/components/pindou-grid/pindou-grid"
+  }
+}

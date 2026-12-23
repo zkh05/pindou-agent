@@ -1,1 +1,7 @@
-{"navigationBarTitleText": "画板创作"}
+{
+  "navigationBarTitleText": "画板创作",
+  "disableScroll": true,
+  "usingComponents": {
+    "pindou-grid": "/components/pindou-grid/pindou-grid"
+  }
+}
