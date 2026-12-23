@@ -3790,5 +3790,701 @@
       "南瓜"
     ],
     "description": "南瓜拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-ambulance",
+    "name": "救护车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "救护车"
+    ],
+    "description": "救护车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-buggy",
+    "name": "越野车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "越野车"
+    ],
+    "description": "越野车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-bus",
+    "name": "公交车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "公交车"
+    ],
+    "description": "公交车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-bus_school",
+    "name": "校车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "校车"
+    ],
+    "description": "校车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-convertible",
+    "name": "敞篷车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "敞篷车"
+    ],
+    "description": "敞篷车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-cycle",
+    "name": "摩托车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "摩托车"
+    ],
+    "description": "摩托车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-cycle_low",
+    "name": "低座摩托",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "低座摩托"
+    ],
+    "description": "低座摩托拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-firetruck",
+    "name": "消防车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "消防车"
+    ],
+    "description": "消防车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-formula",
+    "name": "方程式赛车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "方程式赛车"
+    ],
+    "description": "方程式赛车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-hotdog",
+    "name": "热狗车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "热狗车"
+    ],
+    "description": "热狗车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-kart",
+    "name": "卡丁车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "卡丁车"
+    ],
+    "description": "卡丁车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-police",
+    "name": "警车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "警车"
+    ],
+    "description": "警车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-riot",
+    "name": "防暴车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "防暴车"
+    ],
+    "description": "防暴车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-rounded_green",
+    "name": "绿色小车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "绿色小车"
+    ],
+    "description": "绿色小车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-rounded_red",
+    "name": "红色小车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "红色小车"
+    ],
+    "description": "红色小车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-rounded_yellow",
+    "name": "黄色小车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "黄色小车"
+    ],
+    "description": "黄色小车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-scooter",
+    "name": "踏板车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "踏板车"
+    ],
+    "description": "踏板车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sedan",
+    "name": "轿车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "轿车"
+    ],
+    "description": "轿车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sedan_blue",
+    "name": "蓝色轿车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "蓝色轿车"
+    ],
+    "description": "蓝色轿车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sedan_vintage",
+    "name": "复古轿车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "复古轿车"
+    ],
+    "description": "复古轿车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sports_convertible",
+    "name": "跑车敞篷",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "跑车敞篷"
+    ],
+    "description": "跑车敞篷拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sports_green",
+    "name": "绿色跑车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "绿色跑车"
+    ],
+    "description": "绿色跑车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sports_race",
+    "name": "赛车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "赛车"
+    ],
+    "description": "赛车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sports_red",
+    "name": "红色跑车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "红色跑车"
+    ],
+    "description": "红色跑车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-sports_yellow",
+    "name": "黄色跑车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "黄色跑车"
+    ],
+    "description": "黄色跑车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-station",
+    "name": "旅行车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "旅行车"
+    ],
+    "description": "旅行车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv",
+    "name": "SUV",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "SUV"
+    ],
+    "description": "SUV拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv_closed",
+    "name": "封闭SUV",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "封闭SUV"
+    ],
+    "description": "封闭SUV拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv_green",
+    "name": "绿色SUV",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "绿色SUV"
+    ],
+    "description": "绿色SUV拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv_large",
+    "name": "大型SUV",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "大型SUV"
+    ],
+    "description": "大型SUV拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv_military",
+    "name": "军用车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "军用车"
+    ],
+    "description": "军用车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-suv_travel",
+    "name": "房车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "房车"
+    ],
+    "description": "房车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-taxi",
+    "name": "出租车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "出租车"
+    ],
+    "description": "出租车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-towtruck",
+    "name": "拖车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "拖车"
+    ],
+    "description": "拖车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-tractor",
+    "name": "拖拉机",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "拖拉机"
+    ],
+    "description": "拖拉机拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-transport",
+    "name": "运输车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "运输车"
+    ],
+    "description": "运输车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truck",
+    "name": "卡车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "卡车"
+    ],
+    "description": "卡车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truck_trailer",
+    "name": "挂车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "挂车"
+    ],
+    "description": "挂车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truckcabin",
+    "name": "卡车头",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "卡车头"
+    ],
+    "description": "卡车头拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truckcabin_vintage",
+    "name": "复古卡车头",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "复古卡车头"
+    ],
+    "description": "复古卡车头拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truckdark",
+    "name": "黑色卡车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "黑色卡车"
+    ],
+    "description": "黑色卡车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-truckdelivery",
+    "name": "快递车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "快递车"
+    ],
+    "description": "快递车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-trucktank",
+    "name": "油罐车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "油罐车"
+    ],
+    "description": "油罐车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-trucktank_trailer",
+    "name": "油罐挂车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "油罐挂车"
+    ],
+    "description": "油罐挂车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-van",
+    "name": "面包车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "面包车"
+    ],
+    "description": "面包车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-van_flat",
+    "name": "平板面包车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "平板面包车"
+    ],
+    "description": "平板面包车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-van_large",
+    "name": "大面包车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "大面包车"
+    ],
+    "description": "大面包车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-van_small",
+    "name": "小面包车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "小面包车"
+    ],
+    "description": "小面包车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-vendor",
+    "name": "售货车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "售货车"
+    ],
+    "description": "售货车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "vehicle-vintage",
+    "name": "老爷车",
+    "category": "车辆",
+    "difficulty": "中等",
+    "size": 29,
+    "tags": [
+      "车辆",
+      "老爷车"
+    ],
+    "description": "老爷车拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-climb1",
+    "name": "小人攀爬",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "攀爬"
+    ],
+    "description": "小人攀爬拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-climb2",
+    "name": "小人攀爬2",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "攀爬2"
+    ],
+    "description": "小人攀爬2拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-duck",
+    "name": "小人蹲下",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "蹲下"
+    ],
+    "description": "小人蹲下拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-happy",
+    "name": "小人开心",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "开心"
+    ],
+    "description": "小人开心拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-idle",
+    "name": "小人站立",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "站立"
+    ],
+    "description": "小人站立拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-jump",
+    "name": "小人跳跃",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "跳跃"
+    ],
+    "description": "小人跳跃拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-walk1",
+    "name": "小人行走",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "行走"
+    ],
+    "description": "小人行走拼豆图纸（Kenney CC0 素材像素化）"
+  },
+  {
+    "id": "char-walk2",
+    "name": "小人行走2",
+    "category": "人物",
+    "difficulty": "简单",
+    "size": 29,
+    "tags": [
+      "人物",
+      "行走2"
+    ],
+    "description": "小人行走2拼豆图纸（Kenney CC0 素材像素化）"
   }
 ]
