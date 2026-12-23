@@ -301,6 +301,24 @@ def api_get_work(work_id: int, user_id: str = "default") -> dict:
     work = get_work(user_id, work_id)
     if not work:
         raise HTTPException(status_code=404, detail="作品不存在")
+    payload = work.get("payload") or {}
+    if not payload.get("grid") and payload.get("id"):
+        from app.tools.colors import load_palette
+        from app.tools.seed_art import seed_grid
+        grid = seed_grid(payload["id"])
+        if grid:
+            palette = load_palette()
+            counts = {}
+            for row in grid:
+                for code in row:
+                    if code:
+                        counts[code] = counts.get(code, 0) + 1
+            payload = {**payload, "grid": grid, "size": len(grid),
+                       "usage": [{"code": c, "hex": palette[c]["hex"], "count": n,
+                                  "packs": 1} for c, n in counts.items()],
+                       "total_beads": sum(counts.values()),
+                       "color_count": len(counts)}
+            work = {**work, "payload": payload}
     return work
 
 
@@ -317,6 +335,9 @@ def api_work_preview_png(work_id: int, user_id: str = "default",
     payload = work.get("payload") or {}
     grid = payload.get("grid") or []
     hex_map = {u["code"]: u["hex"] for u in payload.get("usage") or [] if u.get("code")}
+    if not grid and payload.get("id"):
+        from app.tools.seed_art import seed_grid
+        grid = seed_grid(payload["id"]) or []
     sizes = {len(row) for row in grid}
     if not grid or len(sizes) != 1:
         raise HTTPException(status_code=422, detail="作品网格不完整")
