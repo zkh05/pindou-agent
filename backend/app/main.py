@@ -248,6 +248,39 @@ async def api_recognize_color(file: UploadFile = File(...)) -> list[dict]:
     return results
 
 
+@app.get("/api/works/{work_id}/preview.png")
+def api_work_preview_png(work_id: int, user_id: str = "default", px: int = 240):
+    from fastapi import HTTPException, Response
+
+    from app.agent.works import get_work
+    from app.tools.thumbs import render_thumb
+
+    work = get_work(user_id, work_id)
+    grid = (work or {}).get("payload", {}).get("grid") if work else None
+    if not grid:
+        # 收藏的种子图纸 payload 里可能只有 id，按种子图渲染
+        pid = (work or {}).get("payload", {}).get("id") if work else None
+        if pid:
+            from app.tools.seed_art import seed_grid
+            grid = seed_grid(pid)
+    if not grid:
+        raise HTTPException(status_code=404, detail="无预览图")
+    return Response(content=render_thumb(grid, target=px), media_type="image/png")
+
+
+@app.get("/api/patterns/{pattern_id}/preview.png")
+def api_pattern_preview_png(pattern_id: str, category: str = "", px: int = 240):
+    from fastapi import HTTPException, Response
+
+    from app.tools.seed_art import seed_grid
+    from app.tools.thumbs import render_thumb
+
+    grid = seed_grid(pattern_id)
+    if not grid:
+        raise HTTPException(status_code=404, detail="无预览图")
+    return Response(content=render_thumb(grid, target=px), media_type="image/png")
+
+
 @app.get("/api/works/{work_id}")
 def api_get_work(work_id: int, user_id: str = "default") -> dict:
     from fastapi import HTTPException
