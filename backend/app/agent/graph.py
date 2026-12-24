@@ -135,3 +135,31 @@ def chat(message: str, session_id: str | None = None) -> dict:
     return {"reply": str(result["messages"][-1].content), "tool_calls": tool_calls,
             "request_id": request_id, "duration_ms": duration_ms, "status": "ok",
             "session_id": session_id, "history_messages": len(result["messages"])}
+
+
+def chat_stream(message: str, session_id: str | None = None):
+    """流式版 chat：逐 token 产出 {type: token/tool/done/error} 事件。"""
+    graph = _get_graph()
+    thread_id = session_id or f"oneshot-{uuid.uuid4().hex[:12]}"
+    if session_id:
+        _sessions[session_id] = time.perf_counter()
+    config = {"recursion_limit": settings.agent_recursion_limit,
+              "configurable": {"thread_id": thread_id}}
+    try:
+        for chunk, _meta in graph.stream(
+                {"messages": [HumanMessage(content=message)]},
+                config=config, stream_mode="messages"):
+            for call in getattr(chunk, "tool_calls", None) or []:
+                if call.get("name"):
+                    yield {"type": "tool", "name": call["name"]}
+            text = chunk.content if isinstance(chunk.content, str) else ""
+            if text and getattr(chunk, "type", "") == "ai":
+                yield {"type": "token", "text": text}
+        yield {"type": "done"}
+    except Exception as exc:
+        _type, reply, _retry = _classify_error(exc)
+        logger.exception("stream error type=%s", _type)
+        yield {"type": "error", "reply": reply}
+    finally:
+        if not session_id:
+            graph.checkpointer.delete_thread(thread_id)

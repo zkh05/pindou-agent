@@ -8,7 +8,7 @@ from functools import lru_cache
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
-from app.agent.graph import chat, delete_session
+from app.agent.graph import chat, chat_stream, delete_session
 from app.config import settings
 from app.tools.colors import lookup_color, nearest_colors
 from app.tools.pattern import image_to_pattern
@@ -48,6 +48,20 @@ def health() -> dict:
 @app.post("/api/chat")
 def api_chat(req: ChatRequest) -> dict:
     return chat(req.message, session_id=req.session_id)
+
+
+@app.post("/api/chat/stream")
+def api_chat_stream(req: ChatRequest):
+    """SSE 流式对话：逐 token 推送，前端边收边显示。"""
+    import json
+
+    from fastapi.responses import StreamingResponse
+
+    def gen():
+        for event in chat_stream(req.message, session_id=req.session_id):
+            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(gen(), media_type="text/event-stream")
 
 
 @app.get("/api/colors/{code}")
