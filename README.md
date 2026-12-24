@@ -120,6 +120,7 @@ flowchart TD
 |---|---|---|
 | glm-4.7-flash（免费档） | 14/24（58%） | 10619 ms |
 | deepseek-flash | 23/24（96%） | 2762 ms |
+| qwen-plus | 39/50（78%） | 3997 ms |
 
 结论：免费小模型工具选择准确率与速度均明显不足，正式演示切 deepseek-flash；
 抽象层为 OpenAI 兼容接口，改 `.env` 三行即可切换（`evals/compare_models.py` 复现）。
