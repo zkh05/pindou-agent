@@ -34,7 +34,7 @@
   height: 190rpx; border-radius: 16rpx; background: #F7F8FA;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.lib-img { width: 160rpx; height: 160rpx; }
+.lib-img { width: 100%; height: 190rpx; }
 .lib-name { font-size: 24rpx; font-weight: 600; margin-top: 12rpx; }
 .lib-meta { font-size: 19rpx; color: var(--mute); margin-top: 4rpx; }
 
