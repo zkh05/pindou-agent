@@ -22,7 +22,7 @@
       <view class="label">收藏图纸</view>
     </view>
     <view class="stat" bindtap="goTemplates">
-      <view class="num">24</view>
+      <view class="num">{{stats.patterns}}</view>
       <view class="label">图纸库</view>
     </view>
   </view>

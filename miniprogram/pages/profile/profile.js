@@ -5,7 +5,7 @@ const VERSION = '0.2.0';
 
 Page({
   data: {
-    stats: { works: 0, favorites: 0 },
+    stats: { works: 0, favorites: 0, patterns: 0 },
     version: VERSION,
     cacheSize: '—',
     menus: [],
@@ -18,7 +18,7 @@ Page({
 
   loadStats() {
     api.get('/api/profile/stats')
-      .then((res) => this.setData({ stats: { works: res.works || 0, favorites: res.favorites || 0 } }))
+      .then((res) => this.setData({ stats: { works: res.works || 0, favorites: res.favorites || 0, patterns: res.patterns || 0 } }))
       .catch(() => {});
   },
 

@@ -48,3 +48,11 @@ def test_pattern_preview_png_non_empty():
     assert resp.status_code == 200
     assert resp.headers["content-type"] == "image/png"
     assert len(resp.content) > 200
+
+
+def test_profile_stats_pattern_count_matches_catalog():
+    from app.rag.patterns import load_catalog
+
+    resp = client.get("/api/profile/stats")
+    assert resp.status_code == 200
+    assert resp.json()["patterns"] == len(load_catalog())

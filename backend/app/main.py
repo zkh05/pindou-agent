@@ -261,9 +261,11 @@ def api_list_works(user_id: str = "default", kind: str = "work") -> list[dict]:
 def api_profile_stats(user_id: str = "default") -> dict:
     from app.agent.memory import list_memories
     from app.agent.works import stats
+    from app.rag.patterns import load_catalog
 
     result = stats(user_id)
     result["memories"] = len(list_memories(user_id))
+    result["patterns"] = len(load_catalog())
     return result
 
 
