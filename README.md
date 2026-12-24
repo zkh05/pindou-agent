@@ -134,3 +134,13 @@ flowchart TD
 
 瓶颈是推荐接口每张图重复读取 1MB 的 `patterns/grids.json`；
 给 grids 与 catalog 加进程内缓存后 QPS 提升约 72 倍。
+
+## 演示
+
+![演示](docs/images/demo.gif)
+
+## 图纸导出示例
+
+![大象图纸](docs/images/chart-elephant.jpg)
+
+![64x64 图纸](docs/images/chart-64.jpg)
