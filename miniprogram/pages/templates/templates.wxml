@@ -24,7 +24,7 @@
   <view class="lib-grid">
     <view wx:for="{{shown}}" wx:key="id" class="lib-card" data-index="{{index}}" bindtap="openPreview">
       <view class="lib-cover">
-        <image class="lib-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?category={{item.category}}&px=240" mode="aspectFit" />
+        <image class="lib-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?px=240" mode="aspectFit" />
       </view>
       <view class="lib-name">{{item.name}}</view>
       <view class="lib-meta">{{item.category}} · {{item.art_size}}×{{item.art_size}}</view>

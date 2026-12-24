@@ -78,7 +78,7 @@
   <scroll-view class="rec-row" scroll-x enhanced show-scrollbar="{{false}}">
     <view wx:for="{{recommend}}" wx:key="id" class="rec-card" bindtap="onRecTap" data-index="{{index}}">
       <view class="rec-cover">
-        <image class="rec-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?category={{item.category}}&px=200" mode="aspectFit" />
+        <image class="rec-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?px=200" mode="aspectFit" />
       </view>
       <view class="rec-name">{{item.name}}</view>
       <view class="rec-meta">{{item.art_size}}×{{item.art_size}}</view>
