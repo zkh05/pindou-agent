@@ -83,7 +83,7 @@ def render_thumb_with_hex(grid: list[list[str | None]], hex_map: dict[str, str],
             if hex_color:
                 px[x, y] = tuple(int(hex_color[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
     factor = max(1, target // size)
-    img = img.resize((size * factor, size * factor), Image.NEAREST)
+    img = img.resize((size * factor, size * factor), Image.NEAREST).convert("RGB")
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
