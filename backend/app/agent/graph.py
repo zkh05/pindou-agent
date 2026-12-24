@@ -36,6 +36,14 @@ def build_graph():
     def agent_node(state: MessagesState) -> dict:
         # 历史裁剪：只带最近 N 条给模型，控制 token 成本与上下文长度。
         history = state["messages"][-settings.session_history_limit:]
+        # 裁剪可能切断 tool_calls 与 tool 结果的配对，模型接口会 400；
+        # 从头部丢掉孤儿 tool 消息和未配对的 tool_calls 消息。
+        while history and getattr(history[0], "type", "") == "tool":
+            history = history[1:]
+        if history and getattr(history[0], "tool_calls", None):
+            history = history[1:]
+            while history and getattr(history[0], "type", "") == "tool":
+                history = history[1:]
         from app.agent.memory import memory_prompt
 
         prompt = SYSTEM_PROMPT + memory_prompt("default")
