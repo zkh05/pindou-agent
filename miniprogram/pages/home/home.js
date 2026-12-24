@@ -1,8 +1,9 @@
 const app = getApp();
 const api = require('../../utils/api');
+const { loadRemoteImage } = require('../../utils/image');
 
 Page({
-  data: { apiBase: "", recommend: [], navTop: 40 },
+  data: { apiBase: "", recommend: [], thumbs: {}, navTop: 40 },
 
   onLoad() {
     const win = (wx.getWindowInfo && wx.getWindowInfo()) || wx.getSystemInfoSync();
@@ -16,7 +17,16 @@ Page({
 
   loadRecommend() {
     api.get('/api/patterns/recommend', { limit: 8 })
-      .then((list) => this.setData({ recommend: (list || []).slice(0, 8) }))
+      .then((list) => {
+        const recommend = (list || []).slice(0, 8);
+        this.setData({ recommend });
+        recommend.forEach((item) => {
+          const url = `${app.globalData.apiBase}/api/patterns/${item.id}/preview.png?px=200`;
+          loadRemoteImage(url)
+            .then((path) => this.setData({ [`thumbs.${item.id}`]: path }))
+            .catch(() => {});
+        });
+      })
       .catch(() => {});
   },
 

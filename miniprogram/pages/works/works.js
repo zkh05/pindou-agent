@@ -1,6 +1,7 @@
 const app = getApp();
 const api = require('../../utils/api');
 const { relTime } = require('../../utils/grid');
+const { loadRemoteImage } = require('../../utils/image');
 
 Page({
   data: {
@@ -10,6 +11,7 @@ Page({
     favorites: [],
     loading: false,
     list: [],
+    thumbs: {},
   },
 
   onLoad() {
@@ -33,12 +35,23 @@ Page({
       api.get('/api/works', { kind: 'favorite' }).catch(() => []),
     ]).then(([works, favorites]) => {
       if (this._loadToken !== token) return;
-      this.setData({
-        works: (works || []).map(this.decorate),
-        favorites: (favorites || []).map(this.decorate),
-        loading: false,
-      });
+      const workList = (works || []).map(this.decorate);
+      const favList = (favorites || []).map(this.decorate);
+      this.setData({ works: workList, favorites: favList, loading: false });
       this.syncList();
+      this.loadThumbs(workList.concat(favList));
+    });
+  },
+
+  /** 缩略图先下载成临时文件再显示，规避真机 <image> 直连 PNG 空白 */
+  loadThumbs(list) {
+    const done = {};
+    list.forEach((w) => {
+      if (!w.thumbUrl || done[w.id] || this.data.thumbs[w.id]) return;
+      done[w.id] = 1;
+      loadRemoteImage(w.thumbUrl)
+        .then((path) => this.setData({ [`thumbs.${w.id}`]: path }))
+        .catch(() => {});
     });
   },
 
@@ -51,7 +64,7 @@ Page({
       beads: payload.total_beads || 0,
       colors: payload.color_count || 0,
       time: relTime(w.created_at),
-      thumb: `${app.globalData.apiBase}/api/works/${w.id}/preview.png?px=240`,
+      thumbUrl: `${app.globalData.apiBase}/api/works/${w.id}/preview.png?px=240`,
     };
   },
 

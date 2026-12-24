@@ -24,7 +24,8 @@
   <view class="lib-grid">
     <view wx:for="{{shown}}" wx:key="id" class="lib-card" data-index="{{index}}" bindtap="openPreview">
       <view class="lib-cover">
-        <image class="lib-img" src="{{apiBase}}/api/patterns/{{item.id}}/preview.png?px=241" mode="aspectFit" />
+        <image wx:if="{{thumbs[item.id]}}" class="lib-img" src="{{thumbs[item.id]}}" mode="aspectFit" />
+        <view wx:else class="lib-img img-ph"></view>
       </view>
       <view class="lib-name">{{item.name}}</view>
       <view class="lib-meta">{{item.category}} · {{item.art_size}}×{{item.art_size}}</view>
@@ -44,9 +45,9 @@
     </view>
 
     <view class="preview-canvas">
-      <view wx:if="{{previewLoading}}" class="empty">加载中…</view>
-      <image wx:elif="{{previewView === 'effect'}}" class="preview-img" src="{{apiBase}}/api/patterns/{{preview.id}}/preview.png?px=480" mode="aspectFit" />
-      <image wx:else class="preview-img" src="{{apiBase}}/api/patterns/{{preview.id}}/chart.png" mode="aspectFit" />
+      <view wx:if="{{previewLoading || previewImgLoading}}" class="empty">加载中…</view>
+      <image wx:elif="{{previewImg}}" class="preview-img" src="{{previewImg}}" mode="aspectFit" />
+      <view wx:else class="empty">图片加载失败</view>
     </view>
 
     <view class="seg preview-seg">

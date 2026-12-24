@@ -24,7 +24,8 @@
   <view class="work-grid">
     <view wx:for="{{list}}" wx:key="id" class="work-card" data-index="{{index}}" bindtap="openWork">
       <view class="work-cover">
-        <image class="work-img" src="{{item.thumb}}" mode="aspectFit" />
+        <image wx:if="{{thumbs[item.id]}}" class="work-img" src="{{thumbs[item.id]}}" mode="aspectFit" />
+        <view wx:else class="work-img img-ph"></view>
       </view>
       <view class="work-title">{{item.title}}</view>
       <view class="work-meta">
