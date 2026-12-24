@@ -60,14 +60,14 @@ def hex_of(code: str) -> str | None:
 
 
 def render_thumb(grid: list[list[str | None]], target: int = 240,
-                 background: tuple[int, int, int, int] = (255, 255, 255, 0)) -> bytes:
+                 background: tuple[int, int, int, int] = (247, 248, 250, 255)) -> bytes:
     """把色号网格画成 PNG：先 1 格 1 像素，再按整数倍放大到 target 附近。"""
     return render_thumb_with_hex(grid, {}, target, background, fallback=hex_of)
 
 
 def render_thumb_with_hex(grid: list[list[str | None]], hex_map: dict[str, str],
                           target: int = 240,
-                          background: tuple[int, int, int, int] = (255, 255, 255, 0),
+                          background: tuple[int, int, int, int] = (247, 248, 250, 255),
                           fallback=None) -> bytes:
     """同 render_thumb，但颜色来自传入映射（作品里存的自定义色号）。"""
     size = len(grid)
